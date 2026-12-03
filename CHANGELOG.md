@@ -2,6 +2,25 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
+## v0.10.0
+**Downloads**
+- `iPreent-v0.10.0.apk`: Android app (Android 8+). Installs over v0.9.0. Also available through Obtainium (see README).
+- `iPreent-v0.10.0-portable.exe`: Windows app. One file, no install, no Python.
+- `ipreent-cli-v0.10.0.zip`: command line for Windows, Linux and macOS. Needs Python 3.10+; see `INSTALL.txt`.
+
+**Measuring templates in the Ruler tool**: pick what to print in the Android app, the Windows app or the command
+line. Each one is as accurate as the ruler and uses its feed correction too:
+- **Grid**: graph paper across the whole print head, any length (`ipreent ruler grid 150`). Dotted every millimetre,
+  solid every 5 mm, thick and numbered every centimetre.
+- **Rectangle**: an outline of exactly W × H mm, up to the print head across (48 mm on 58 mm paper) and up to a metre
+  along, with a centre cross (`ipreent ruler rect 30 50`). For cutting, marking out or checking a size.
+- **Hole & bolt gauge**: circles from 1 to 24 mm for drill bits, bolts (M6 = 6 mm), pins and tubes
+  (`ipreent ruler holes`).
+- **Ring sizer**: circles for US sizes 3 to 13 in half sizes, each with its EU size (`ipreent ruler rings`).
+- **Protractor**: a half protractor about 9 cm across, a tick every degree (`ipreent ruler protractor`).
+
+On circles, the white inside the line is the size: lay the bolt, bit or ring on it and find the one it just covers.
+
 ## v0.9.0
 **Downloads**
 - `iPreent-v0.9.0.apk`: Android app (Android 8+). Installs over v0.8.1. Also available through Obtainium (see README).

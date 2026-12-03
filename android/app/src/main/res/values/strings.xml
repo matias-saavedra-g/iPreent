@@ -23,7 +23,7 @@
     <string name="tool_banner">Banner</string>
     <string name="tool_banner_blurb">Big text along the paper</string>
     <string name="tool_ruler">Ruler</string>
-    <string name="tool_ruler_blurb">Millimetres, also to time the printer</string>
+    <string name="tool_ruler_blurb">Millimetres, grid, gauges, protractor</string>
 
     <!-- Navigation -->
     <string name="nav_create">Create</string>
@@ -179,6 +179,25 @@
     <string name="ruler_measured_hint">Empty = no correction</string>
     <string name="ruler_help">A tick every millimetre, placed one by one so the error never builds up (under 1/16 mm). To time the printer, film the paper coming out and count millimetres between frames: speed = mm ÷ (frames ÷ frame rate). If a printed 100 mm measures differently on a good ruler, enter what you read.</string>
     <string name="job_ruler">ruler %1$d mm</string>
+    <string name="ruler_kind_ruler">Ruler</string>
+    <string name="ruler_kind_grid">Grid</string>
+    <string name="ruler_kind_rectangle">Rectangle</string>
+    <string name="ruler_kind_holes">Holes &amp; bolts</string>
+    <string name="ruler_kind_rings">Ring sizer</string>
+    <string name="ruler_kind_protractor">Protractor</string>
+    <string name="ruler_rect_w">Width across</string>
+    <string name="ruler_rect_h">Length along</string>
+    <string name="ruler_rect_range">%1$s to %2$s mm</string>
+    <string name="ruler_help_grid">Graph paper across the whole print head: dotted lines every millimetre, solid every 5 mm, thick and numbered every centimetre.</string>
+    <string name="ruler_help_rectangle">Outer edges exactly this size, with a centre cross: for cutting, marking out or checking a size. Up to %1$s mm across (the print head), any length along the paper.</string>
+    <string name="ruler_help_holes">Circles of 1 to 24 mm for drill bits, bolts (M6 = 6 mm), pins and tubes: the white inside the line is the size, so lay the part on it and find the circle it just covers.</string>
+    <string name="ruler_help_rings">Lay a ring that fits on the circles: the right one fills the white inside the line exactly. Each shows its US size and its EU size (the inside circumference in mm).</string>
+    <string name="ruler_help_protractor">A half protractor: put the corner on the centre and one side along the straight edge, then read the angle where the other side crosses the scale. A tick every degree.</string>
+    <string name="job_grid">grid %1$d mm</string>
+    <string name="job_rectangle">rectangle %1$s × %2$s mm</string>
+    <string name="job_holes">hole &amp; bolt gauge</string>
+    <string name="job_rings">ring sizer</string>
+    <string name="job_protractor">protractor</string>
     <string name="code_qr" translatable="false">QR</string>
     <string name="code_barcode">Barcode</string>
     <string name="code_content">Link or text</string>

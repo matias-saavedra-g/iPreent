@@ -857,23 +857,90 @@ class MainWindow(QMainWindow):
             self.load_templates(select=added)
 
     def _ruler_editor(self):
-        """Ruler: length, and the feed correction measured from a printed 100 mm (both remembered)."""
+        """Ruler and measuring templates: what to print, its sizes, and the feed correction measured from a
+        printed 100 mm (all remembered)."""
         s = self.settings
+        self.ruler_kind = QComboBox()
+        for key, name in (("ruler", tr("Ruler")), ("grid", tr("Grid (graph paper)")), ("rectangle", tr("Rectangle")),
+                          ("holes", tr("Hole & bolt gauge")), ("rings", tr("Ring sizer")),
+                          ("protractor", tr("Protractor"))):
+            self.ruler_kind.addItem(name, key)
+        i = self.ruler_kind.findData(s.value("ruler_kind", "ruler"))
+        self.ruler_kind.setCurrentIndex(max(0, i))
         self.ruler_mm = QSpinBox(minimum=ruler.MIN_MM, maximum=ruler.MAX_MM, singleStep=10, suffix=" mm")
         self.ruler_mm.setValue(int(s.value("ruler_mm", ruler.DEFAULT_MM)))
+        self.rect_w = QDoubleSpinBox(minimum=ruler.MIN_SIDE, maximum=200, decimals=1, singleStep=1, suffix=" mm")
+        self.rect_w.setValue(float(s.value("ruler_rect_w", ruler.DEFAULT_RECT[0])))
+        self.rect_h = QDoubleSpinBox(minimum=ruler.MIN_SIDE, maximum=ruler.MAX_MM, decimals=1, singleStep=1,
+                                     suffix=" mm")
+        self.rect_h.setValue(float(s.value("ruler_rect_h", ruler.DEFAULT_RECT[1])))
         self.ruler_measured = QDoubleSpinBox(minimum=ruler.MIN_MEASURED, maximum=ruler.MAX_MEASURED, decimals=1,
                                              singleStep=0.1, suffix=" mm")
         self.ruler_measured.setValue(ruler.clamp_measured(s.value("ruler_100mm", ruler.DEFAULT_MEASURED)))
-        help_ = QLabel(tr("A tick every millimetre, placed one by one so the error never builds up (under 1/16 mm). "
-                          "To time the printer, film the paper coming out and count millimetres between frames: "
-                          "speed = mm ÷ (frames ÷ frame rate). If a printed 100 mm measures differently on a good "
-                          "ruler, enter what you read below."), wordWrap=True)
-        help_.setStyleSheet("color: palette(placeholder-text)")
-        w = self._editor(help_, (tr("Length"), self.ruler_mm), (tr("A printed 100 mm measures"), self.ruler_measured))
-        w.layout().addStretch(1)
-        for spin in (self.ruler_mm, self.ruler_measured):
+        self.ruler_help = QLabel(wordWrap=True)
+        self.ruler_help.setStyleSheet("color: palette(placeholder-text)")
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.ruler_rows = {}
+        for key, label, field in (("kind", tr("Print"), self.ruler_kind), ("length", tr("Length"), self.ruler_mm),
+                                  ("width", tr("Width across"), self.rect_w), ("height", tr("Length along"), self.rect_h),
+                                  ("measured", tr("A printed 100 mm measures"), self.ruler_measured)):
+            row = QWidget()
+            h = QHBoxLayout(row)
+            h.setContentsMargins(0, 0, 0, 0)
+            h.addWidget(QLabel(label))
+            h.addWidget(field)
+            h.addStretch(1)
+            lay.addWidget(row)
+            self.ruler_rows[key] = row
+        lay.addWidget(self.ruler_help)
+        lay.addStretch(1)
+        self._ruler_kind_changed()                       # before the signals: nothing to save yet
+        self.ruler_kind.currentIndexChanged.connect(lambda *_: (self._ruler_kind_changed(), self.schedule()))
+        for spin in (self.ruler_mm, self.rect_w, self.rect_h, self.ruler_measured):
             spin.valueChanged.connect(self.schedule)
         return w
+
+    RULER_HELP = {
+        "ruler": "A tick every millimetre, placed one by one so the error never builds up (under 1/16 mm). "
+                 "To time the printer, film the paper coming out and count millimetres between frames: "
+                 "speed = mm ÷ (frames ÷ frame rate). If a printed 100 mm measures differently on a good "
+                 "ruler, enter what you read below.",
+        "grid": "Graph paper across the whole print head: dotted lines every millimetre, solid every 5 mm, "
+                "thick and numbered every centimetre.",
+        "rectangle": "Outer edges exactly this size, with a centre cross: for cutting, marking out or checking "
+                     "a size. Up to {0} mm across (the print head), any length along the paper.",
+        "holes": "Circles of 1 to 24 mm for drill bits, bolts (M6 = 6 mm), pins and tubes: the white inside the "
+                 "line is the size, so lay the part on it and find the circle it just covers.",
+        "rings": "Lay a ring that fits on the circles: the right one fills the white inside the line exactly. "
+                 "Each shows its US size and its EU size (the inside circumference in mm).",
+        "protractor": "A half protractor: put the corner on the centre and one side along the straight edge, "
+                      "then read the angle where the other side crosses the scale. A tick every degree.",
+    }
+
+    def _ruler_kind_changed(self, *_):
+        kind = self.ruler_kind.currentData()
+        shown = {"ruler": ("length",), "grid": ("length",), "rectangle": ("width", "height")}.get(kind, ())
+        for key in ("length", "width", "height"):
+            self.ruler_rows[key].setVisible(key in shown)
+        m = self.model()
+        widest = ruler.clamp_side(1e9, ruler.head_mm(m.width, m.dpi))
+        self.rect_w.setMaximum(widest)                   # the print head; the drawing clamps it too
+        head = ruler.mm_text(widest)
+        self.ruler_help.setText(tr(self.RULER_HELP[kind], head) if kind == "rectangle" else tr(self.RULER_HELP[kind]))
+
+    def ruler_label(self):
+        kind = self.ruler_kind.currentData()
+        if kind == "ruler":
+            return tr("Ruler {0} mm", self.ruler_mm.value())
+        if kind == "grid":
+            return tr("Grid {0} mm", self.ruler_mm.value())
+        if kind == "rectangle":
+            m = self.model()
+            w, h = ruler.clamp_rect(self.rect_w.value(), self.rect_h.value(), m.width, m.dpi)
+            return tr("Rectangle {0} x {1} mm", ruler.mm_text(w), ruler.mm_text(h))
+        return self.ruler_kind.currentText()
 
     def _editor(self, widget, *extra):
         w = QWidget()
@@ -989,7 +1056,10 @@ class MainWindow(QMainWindow):
         s.setValue("doc_look", self.doc_look.currentData())
         s.setValue("mode_key", self.mode())
         if hasattr(self, "ruler_mm"):
+            s.setValue("ruler_kind", self.ruler_kind.currentData())
             s.setValue("ruler_mm", self.ruler_mm.value())
+            s.setValue("ruler_rect_w", self.rect_w.value())
+            s.setValue("ruler_rect_h", self.rect_h.value())
             s.setValue("ruler_100mm", self.ruler_measured.value())
         if getattr(self, "tpl_current", None) is not None:
             s.setValue("template_id", self.tpl_current.id)
@@ -1095,7 +1165,8 @@ class MainWindow(QMainWindow):
             return [(r.image(width), True)] if r else []
         if mode == "ruler":
             m = self.model()
-            return [(ruler.image(width, m.dpi, self.ruler_mm.value(), self.ruler_measured.value()), True)]
+            return [(ruler.shape_image(self.ruler_kind.currentData(), width, m.dpi, self.ruler_mm.value(),
+                                       (self.rect_w.value(), self.rect_h.value()), self.ruler_measured.value()), True)]
         if mode == "template":
             t = self.tpl_current
             if t is None:
@@ -1226,7 +1297,7 @@ class MainWindow(QMainWindow):
         if mode == "template" and self.tpl_current is not None:
             label = self.tpl_current.name
         if mode == "ruler":
-            label = tr("Ruler {0} mm", self.ruler_mm.value())
+            label = self.ruler_label()
         if not self.confirm_busy(label):
             return
 

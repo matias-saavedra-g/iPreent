@@ -26,7 +26,7 @@ notification. Everything prints by turning content into a list of rows (0/1 per 
 | `imaging.py` | Images → gray → 1-bit rows (Floyd–Steinberg, Atkinson, threshold), text with emoji fallback, checklist, banner, QR (segno), Code 128 | `Imaging.kt` |
 | `receipt.py` | Receipts (BOLETA): CLP parsing/formatting, totals, layout, receipt number = print time | `Receipt.kt` |
 | `templates.py` + `templates/*.svg` + `fonts/` | Templates (docs/TEMPLATES.md): SVG designs with `ip:` text boxes; `parse`, `wrap`/`fit`/`layout` (shrink to fit, stretch at `ip:stretch`), `gallery_order`/`category_order` (`ip:season`: in-season templates and chips first), `render` (art with resvg_py, text with `imaging.draw_text` and the bundled Fredoka/Pacifico fonts), user SVGs from `<config dir>/templates` (Mine) | `Templates.kt` (layout) + `TemplateArt.kt` (AndroidSVG drawing; `assets/templates`, `assets/fonts`) |
-| `ruler.py` | Millimetre ruler along the paper as pure geometry (seven-segment digits, no fonts, so both apps print identical dots): ticks each rounded on their own from mm × rows per mm, scale across the paper, timing track for filming; `measured` = feed correction (what a printed 100 mm measured, 90-110) | `Ruler.kt` |
+| `ruler.py` | Millimetre ruler along the paper as pure geometry (seven-segment digits, no fonts, so both apps print identical dots): ticks each rounded on their own from mm × rows per mm, scale across the paper, timing track for filming; `measured` = feed correction (what a printed 100 mm measured, 90-110). **Measuring templates** (`KINDS`, `shape_rows`/`shape_image`): grid, rectangle (`clamp_rect`: up to the head across, `head_mm` = width ÷ dots per mm), hole & bolt gauge (`HOLES`), ring sizer (`RING_SIZES`, US → 11.63 + 0.8128 × US mm, EU = circumference), protractor. Drawn in mm on `_Sheet` (x = dots, y = rows × feed correction); circles and protractor ticks are tested per pixel with only + − × ÷ √ (and sin/cos for the 181 tick directions), so Python and Kotlin give identical dots; the inner edge of a circle's line is its size | `Ruler.kt` |
 | `convert.py` | File type detection, PDF pages (pypdfium2), text files → images | `Sources.kt` (Android loading) |
 | `features.py` | Tool weights + decayed usage → home-screen order (`DESKTOP`, `CLI` tables) | `Features.kt` (`ANDROID` table) |
 | `busy.py` | One print at a time across programs on a PC: OS lock on `print.lock` + `busy.json` (label, start, estimate, queue behind) | none (Android is one app) |
@@ -46,7 +46,8 @@ fails if the copies differ.
 - Subcommands, listed in `--help` by `features.CLI` weight: `print`, `text`, `receipt`, `status`, `template`
   (list, `--fields`, print or `--preview` a template; texts in field order or `--set KEY=TEXT`), `preview`,
   `queue`, `scan`, `feed`, `settings` (darkness; `paper-speed` = the debug speed for estimates, `reset` = 10 mm/s),
-  `forget`, `ruler` (`ipreent ruler [MM] [--preview PNG]`; feed correction in `settings ruler-100mm`), `bench` (one short strip per darkness level, timed, to measure the real speed and show how much
+  `forget`, `ruler` (`ipreent ruler [MM | grid [MM] | rect W H | holes | rings | protractor] [--preview PNG]`;
+  feed correction in `settings ruler-100mm`), `bench` (one short strip per darkness level, timed, to measure the real speed and show how much
   darkness slows the printer; it doesn't change the estimates). Plain `ipreent` shows an overview (printer, settings, queue,
   three most used commands by weight + usage).
 - Connection options (`-a/-p/--rfcomm/--ble/-m`) and tuning (`--width/--energy/--speed/--rle`) work before or
@@ -116,10 +117,10 @@ fails if the copies differ.
 | | `timing.json` | `debug_mm_per_s` (debug speed for estimates; absent = 10 mm/s), number of timed prints, `log` of the last 100 timed prints (energy, lines, seconds, black share, whether the printer said "printing"); older files' learnt `speeds` are ignored and dropped |
 | | `print.lock`, `busy.json` | cross-program lock and the job holding it |
 | CLI | `receipt.json`, `settings.json`, `usage.json` | receipt header; default darkness, `ruler_100mm` (ruler feed correction); command usage |
-| Windows | registry `HKCU\Software\iPreent\iPreent` (QSettings) | print settings, mode, receipt form, template texts (`template_values`, `template_id`), ruler (`ruler_mm`, `ruler_100mm`), API settings + token, usage, `debug_unlocked` |
+| Windows | registry `HKCU\Software\iPreent\iPreent` (QSettings) | print settings, mode, receipt form, template texts (`template_values`, `template_id`), ruler (`ruler_kind`, `ruler_mm`, `ruler_rect_w`, `ruler_rect_h`, `ruler_100mm`), API settings + token, usage, `debug_unlocked` |
 | | `HKCU\...\CurrentVersion\Run` | "Start with Windows" |
 | CLI + Windows | config dir: `templates/*.svg` | the user's own templates (Mine) |
-| Android | SharedPreferences `printer`, `receipt`, `usage`, `templates`, `ruler` (`mm`, `measured_100mm`); `filesDir/history/*.png`, `filesDir/templates/*.svg` | printer, darkness, `debug_mm_per_s`, `debug_unlocked`, `language`, `last_measured_mm_per_s` (shown in the debug settings only); receipt form; tool usage; template texts (id → JSON); print history; own templates (Mine) |
+| Android | SharedPreferences `printer`, `receipt`, `usage`, `templates`, `ruler` (`kind`, `mm`, `rect_w`, `rect_h`, `measured_100mm`); `filesDir/history/*.png`, `filesDir/templates/*.svg` | printer, darkness, `debug_mm_per_s`, `debug_unlocked`, `language`, `last_measured_mm_per_s` (shown in the debug settings only); receipt form; tool usage; template texts (id → JSON); print history; own templates (Mine) |
 
 ## Checking changes without hardware
 - `pytest -q` (two known Linux failures: no emoji font; `winreg`). Tests never touch the real config dir

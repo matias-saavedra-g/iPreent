@@ -555,3 +555,34 @@ Robolectric test (home, busy home, tool screen, printer sheet, busy dialog, queu
 - [ ] Print `ipreent ruler 200` on the SC03h, measure 100 mm against a steel ruler, and film it to get the real speed.
 - [ ] Look at the Android Ruler screen on a phone (two number fields side by side may be tight on small screens).
 - [ ] On the SC03h: check the countdown now stays until the paper stops (Windows queue, Android queue, CLI).
+
+## 2026-12-03
+- **Measuring templates in the Ruler tool** (v0.10.0). The user asked for a rectangle of custom size (up to the
+  print head across, any length along) and for research into other useful measuring shapes, then approved all four
+  proposals: rectangle, grid, hole & bolt gauge, ring sizer + protractor; metric only (no inch ruler).
+- Research (GitHub sorted by stars, plus Reddit and maker sites): the main cat-printer projects (rbaron/catprinter
+  ~860★, NaitLee/Cat-Printer ~670★, Dejniel/TiMini-Print ~160★) have no measuring templates; ruler/graph generators
+  on GitHub are tiny (≤3★). No relevant Reddit threads turned up. The useful patterns came from maker and vendor
+  sources: paper thread/bolt gauges (Bolt Depot), ring sizers by inner diameter (Printables, jewellers' PDFs),
+  printable protractors/calipers (MakerWorld), and "check a known size first" (all of them: printers scale).
+  Rejected: thread-pitch combs (0.5-1.5 mm pitches are 4-12 dots: too coarse to read on 8 dots/mm).
+- Geometry: same rules as the ruler (no fonts, seven-segment text with `.`, space and U/S/E for the ring labels).
+  Everything is in mm on `_Sheet`: across = dots ÷ 8, along = rows ÷ rows_per_mm, so the feed correction keeps
+  circles round. Circles are tested per pixel centre in mm (row spans via √), the protractor's ticks with a
+  distance-to-ray test; only IEEE-exact operations plus sin/cos of 181 angles, and the Kotlin hashes matched on the
+  first run (Java's Math.sin/cos and glibc agree here). Python's `//` with possibly negative numbers is `floorDiv` in
+  Kotlin. Circles: the **inner** edge of the 1/4 mm line is the size (the part covers the white exactly).
+  Ring sizes: inner diameter = 11.63 + 0.8128 × US mm (US 7 = 17.32 mm), EU = π × d rounded (US 7 → 54).
+- Sizes on 58 mm paper (384 dots): rectangle up to 48 mm across; hole gauge 192 mm long; ring sizer 373 mm (21
+  circles two per row: long, but half sizes matter); protractor radius = floor(head − 5) = 43 mm.
+- CLI: `ipreent ruler [MM | grid [MM] | rect W H | rect WxH | holes | rings | protractor]`, aliases box/bolts/
+  gauge/ring/angles. Windows: a *Print* combo in the Ruler mode shows only the fields the template uses. Android:
+  filter chips above the fields. Each app remembers the choice (ARCHITECTURE.md, state table).
+- Checked: pytest (only the two known Linux failures), Android `testDebugUnitTest assembleRelease`, the CLI in
+  English and Spanish, the Windows Ruler mode offscreen (rectangle and ring sizer). Not checked: the Android screen
+  on a phone, a real print.
+
+### Open
+- [ ] Print the rectangle 40 × 60 and the hole gauge on the SC03h and measure them with a caliper (across: dots;
+  along: feed). Check that 1-1.5 mm holes are still readable.
+- [ ] Ring sizer: compare with a real ring of known size.

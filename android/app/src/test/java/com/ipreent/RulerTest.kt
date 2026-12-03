@@ -54,4 +54,38 @@ class RulerTest {
         assertEquals(listOf(3, 86, 204, 677), listOf(lay.thick, lay.origin, lay.tick(10), lay.tick(50)))
         assertEquals(Triple(774, 42189, 186042080L), summary(Ruler.rows(576, 300, 50)))
     }
+
+    // ---- Measuring templates (same cases as tests/test_ruler.py) ----
+
+    @Test fun shapesSameDotsAsPython() {
+        fun s(kind: String, w: Int = 384, dpi: Int = 200, mm: Int = Ruler.DEFAULT_MM, rw: Double = Ruler.DEFAULT_RECT_W,
+              rh: Double = Ruler.DEFAULT_RECT_H, m: Double = 100.0) = summary(Ruler.shapeRows(kind, w, dpi, mm, rw, rh, m))
+        assertEquals(Triple(432, 3004, 534690550L), s("rectangle", rw = 30.0, rh = 50.0))
+        assertEquals(Triple(238, 2856, 318893795L), s("rectangle", rw = 48.0, rh = 25.4, m = 98.5))
+        assertEquals(Triple(514, 30410, 890772562L), s("grid", mm = 60))
+        assertEquals(Triple(1536, 14660, 761672650L), s("holes"))
+        assertEquals(Triple(2946, 31575, 641416291L), s("rings", m = 101.5))
+        assertEquals(Triple(722, 13732, 235183974L), s("protractor"))
+        assertEquals(Triple(1067, 30578, 517015834L), s("protractor", 576, 300))
+        assertEquals(Triple(2273, 32539, 488642942L), s("holes", 576, 300))
+        assertEquals(summary(Ruler.rows(384, 200, 25, 98.5)), s("ruler", mm = 25, m = 98.5))
+    }
+
+    @Test fun rectangleLimits() {
+        assertEquals(Pair(48.0, 1000.0), Ruler.clampRect(100.0, 5000.0, 384, 200))
+        assertEquals(Pair(Ruler.MIN_SIDE, Ruler.MIN_SIDE), Ruler.clampRect(1.0, null, 384, 200))
+        assertEquals(Pair(25.4, 60.1), Ruler.clampRect(25.44, 60.06, 576, 300))
+        assertEquals(48.7, Ruler.clampRect(99.0, 50.0, 576, 300).first, 0.0)
+        assertEquals(listOf("40", "25.4", "7.5"), listOf(40.0, 25.4, 7.5).map(Ruler::mmText))
+        assertEquals(17.32, Ruler.ringDiameter(7.0), 0.005)
+        assertEquals(21, Ruler.RING_SIZES.size)
+    }
+
+    @Test fun everyKindFitsAnyHead() {
+        for ((w, dpi) in listOf(384 to 200, 576 to 300, 576 to 200, 96 to 200))
+            for (kind in Ruler.KINDS) {
+                val rows = Ruler.shapeRows(kind, w, dpi, 20)
+                assertTrue(rows.isNotEmpty() && rows.all { it.size == w })
+            }
+    }
 }

@@ -21,7 +21,7 @@
     <string name="tool_banner">Letrero</string>
     <string name="tool_banner_blurb">Texto grande a lo largo del papel</string>
     <string name="tool_ruler">Regla</string>
-    <string name="tool_ruler_blurb">Milímetros, también para cronometrar la impresora</string>
+    <string name="tool_ruler_blurb">Milímetros, cuadrícula, galgas, transportador</string>
 
     <!-- Navegación -->
     <string name="nav_create">Crear</string>
@@ -175,6 +175,25 @@
     <string name="ruler_measured_hint">Vacío = sin corrección</string>
     <string name="ruler_help">Una marca por milímetro, cada una ubicada por separado para que el error nunca se acumule (menos de 1/16 mm). Para cronometrar la impresora, graba el papel mientras sale y cuenta los milímetros entre cuadros: velocidad = mm ÷ (cuadros ÷ cuadros por segundo). Si 100 mm impresos miden distinto con una buena regla, ingresa lo que mediste.</string>
     <string name="job_ruler">regla %1$d mm</string>
+    <string name="ruler_kind_ruler">Regla</string>
+    <string name="ruler_kind_grid">Cuadrícula</string>
+    <string name="ruler_kind_rectangle">Rectángulo</string>
+    <string name="ruler_kind_holes">Agujeros y pernos</string>
+    <string name="ruler_kind_rings">Medidor de anillos</string>
+    <string name="ruler_kind_protractor">Transportador</string>
+    <string name="ruler_rect_w">Ancho</string>
+    <string name="ruler_rect_h">Largo</string>
+    <string name="ruler_rect_range">%1$s a %2$s mm</string>
+    <string name="ruler_help_grid">Papel milimetrado a todo el ancho del cabezal: líneas punteadas cada milímetro, continuas cada 5 mm, gruesas y numeradas cada centímetro.</string>
+    <string name="ruler_help_rectangle">Bordes exteriores de esta medida exacta, con una cruz al centro: para cortar, trazar o comprobar una medida. Hasta %1$s mm a lo ancho (el cabezal) y cualquier largo a lo largo del papel.</string>
+    <string name="ruler_help_holes">Círculos de 1 a 24 mm para brocas, pernos (M6 = 6 mm), pasadores y tubos: el blanco dentro de la línea es la medida; apoya la pieza encima y busca el círculo que cubre justo.</string>
+    <string name="ruler_help_rings">Apoya sobre los círculos un anillo que te quede bien: el correcto llena justo el blanco dentro de la línea. Cada uno muestra su talla US y su talla EU (la circunferencia interior en mm).</string>
+    <string name="ruler_help_protractor">Un transportador de media vuelta: pon el vértice en el centro y un lado sobre el borde recto, y lee el ángulo donde el otro lado cruza la escala. Una marca por grado.</string>
+    <string name="job_grid">cuadrícula %1$d mm</string>
+    <string name="job_rectangle">rectángulo %1$s × %2$s mm</string>
+    <string name="job_holes">galga de agujeros y pernos</string>
+    <string name="job_rings">medidor de anillos</string>
+    <string name="job_protractor">transportador</string>
     <string name="code_barcode">Código de barras</string>
     <string name="code_content">Enlace o texto</string>
     <string name="code_caption">Leyenda (opcional)</string>

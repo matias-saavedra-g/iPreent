@@ -55,3 +55,58 @@ def test_image_prints_exactly_the_rows():
     from ipreent import api
     rows, mode = api.rows_for([(ruler.image(384, 200, 20), True)], 384, dither=False)
     assert rows == ruler.rows(384, 200, 20) and mode == protocol.MODE_TEXT
+
+
+# ---- Measuring templates (same cases in RulerTest.kt) ----------------------------------------------------------
+def test_shapes_same_dots_as_android():
+    s = ruler.shape_rows
+    assert summary(s("rectangle", 384, 200, rect=(30, 50))) == (432, 3004, 534690550)
+    assert summary(s("rectangle", 384, 200, rect=(48, 25.4), measured=98.5)) == (238, 2856, 318893795)
+    assert summary(s("grid", 384, 200, 60)) == (514, 30410, 890772562)
+    assert summary(s("holes", 384, 200)) == (1536, 14660, 761672650)
+    assert summary(s("rings", 384, 200, measured=101.5)) == (2946, 31575, 641416291)
+    assert summary(s("protractor", 384, 200)) == (722, 13732, 235183974)
+    assert summary(s("protractor", 576, 300)) == (1067, 30578, 517015834)
+    assert summary(s("holes", 576, 300)) == (2273, 32539, 488642942)
+    assert s("ruler", 384, 200, 25, measured=98.5) == ruler.rows(384, 200, 25, 98.5)
+
+
+def test_rectangle_is_the_size_asked():
+    rows = ruler.shape_rows("rectangle", 384, 200, rect=(30, 50))
+    black = [x for x, v in enumerate(rows[100]) if v]
+    assert black[-1] + 1 - black[0] == 240                 # 30 mm × 8 dots per mm, outer edge to outer edge
+    tall = [y for y, row in enumerate(rows) if row[black[0]]]
+    assert tall[-1] + 1 - tall[0] == 400                   # 50 mm × 8 rows per mm
+    # The feed correction stretches only the length along the paper.
+    rows = ruler.shape_rows("rectangle", 384, 200, rect=(30, 50), measured=98.5)
+    tall = [y for y, row in enumerate(rows) if row[black[0]]]
+    assert tall[-1] + 1 - tall[0] == round(50 * 8 * 100 / 98.5)
+
+
+def test_rectangle_limits():
+    assert ruler.clamp_rect(100, 5000, 384, 200) == (48.0, 1000.0)       # the head is 48 mm wide
+    assert ruler.clamp_rect(1, "x", 384, 200) == (ruler.MIN_SIDE, ruler.MIN_SIDE)
+    assert ruler.clamp_rect(25.44, 60.06, 576, 300) == (25.4, 60.1)
+    assert ruler.clamp_rect(99, 50, 576, 300)[0] == 48.7                  # 576 dots at 11.81 per mm
+    assert ruler.mm_text(40.0) == "40" and ruler.mm_text(25.4) == "25.4" and ruler.mm_text(7.5) == "7.5"
+
+
+def test_circles_are_the_size_asked():
+    # The last hole is 24 mm: on its widest row the white inside the line is 24 mm (192 dots) across.
+    def inside(row):
+        xs = [x for x, v in enumerate(row) if v]
+        if not xs:
+            return 0
+        a = next(x for x in xs if not row[x + 1])                     # end of the left line
+        b = max(x for x in xs if not row[x - 1])                      # start of the right line
+        return b - a - 1
+    assert max(inside(row) for row in ruler.shape_rows("holes", 384, 200)[-300:]) == 192
+    assert round(ruler.ring_diameter(7), 2) == 17.32                       # US 7, EU 54
+    assert len(ruler.RING_SIZES) == 21 and ruler.RING_SIZES[-1] == 13
+
+
+def test_every_kind_fits_any_head():
+    for width, dpi in ((384, 200), (576, 300), (576, 200), (96, 200)):
+        for kind in ruler.KINDS:
+            rows = ruler.shape_rows(kind, width, dpi, 20)
+            assert rows and all(len(r) == width for r in rows)

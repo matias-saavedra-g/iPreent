@@ -541,26 +541,73 @@ def _ruler_measured():
     return ruler.clamp_measured(_settings().get("ruler_100mm", ruler.DEFAULT_MEASURED))
 
 
+SHAPE_WORDS = {"ruler": "ruler", "rect": "rectangle", "rectangle": "rectangle", "box": "rectangle",
+               "grid": "grid", "holes": "holes", "bolts": "holes", "gauge": "holes", "rings": "rings",
+               "ring": "rings", "protractor": "protractor", "angles": "protractor"}
+
+
+def _parse_shape(words):
+    """`ipreent ruler [150 | grid [MM] | rect W H | rect WxH | holes | rings | protractor]` → (kind, mm, (w, h))."""
+    words = [w.lower() for w in words]
+    kind = "ruler"
+    if words and not words[0].replace(".", "", 1).isdigit():
+        kind = SHAPE_WORDS.get(words.pop(0))
+        if kind is None:
+            sys.exit(tr("Error: what to print: a length in mm, or one of grid, rect, holes, rings, protractor"))
+    nums = [n for w in words for n in w.replace("×", "x").split("x") if n]
+    try:
+        nums = [float(n) for n in nums]
+    except ValueError:
+        sys.exit(tr("Error: sizes are numbers in mm, like: ipreent ruler rect 30 50"))
+    length, rect = ruler.DEFAULT_MM, ruler.DEFAULT_RECT
+    if kind in ("ruler", "grid") and nums:
+        if len(nums) > 1 or not ruler.MIN_MM <= nums[0] <= ruler.MAX_MM or nums[0] != int(nums[0]):
+            sys.exit(tr("Error: the ruler can be {0} to {1} mm long", ruler.MIN_MM, ruler.MAX_MM))
+        length = int(nums[0])
+    elif kind == "rectangle" and nums:
+        if len(nums) != 2:
+            sys.exit(tr("Error: a rectangle needs its width and length in mm, like: ipreent ruler rect 30 50"))
+        rect = tuple(nums)
+    elif nums:
+        sys.exit(tr("Error: {0} has a fixed size; leave out the numbers", kind))
+    return kind, length, rect
+
+
+def _shape_label(kind, length, rect):
+    return {"ruler": lambda: tr("ruler {0} mm", length), "grid": lambda: tr("grid {0} mm", length),
+            "rectangle": lambda: tr("rectangle {0} x {1} mm", ruler.mm_text(rect[0]), ruler.mm_text(rect[1])),
+            "holes": lambda: tr("hole & bolt gauge"), "rings": lambda: tr("ring sizer"),
+            "protractor": lambda: tr("protractor")}[kind]()
+
+
 async def cmd_ruler(args):
-    if not ruler.MIN_MM <= args.mm <= ruler.MAX_MM:
-        sys.exit(tr("Error: the ruler can be {0} to {1} mm long", ruler.MIN_MM, ruler.MAX_MM))
+    kind, length, rect = _parse_shape(args.what)
     measured = _ruler_measured()
 
     def items(width, dpi):
-        return [(ruler.image(width, dpi, args.mm, measured), True)]
+        return [(ruler.shape_image(kind, width, dpi, length, rect, measured), True)]
+    m = _offline_model(args)
+    width = args.width or m.width
+    if kind == "rectangle":
+        w, h = ruler.clamp_rect(rect[0], rect[1], width, m.dpi)
+        if (w, h) != tuple(ruler._half_up(v * 10) / 10 for v in rect):
+            print(tr("Rectangle {0} x {1} mm: sides go from {2:g} mm, up to {3} mm across (the print head) "
+                     "and {4} mm along.", ruler.mm_text(w), ruler.mm_text(h), ruler.MIN_SIDE,
+                     ruler.mm_text(ruler.clamp_side(1e9, ruler.head_mm(width, m.dpi))), ruler.MAX_MM),
+                  file=sys.stderr)
+        rect = (w, h)
+    label = _shape_label(kind, length, rect)
     if args.preview:
-        m = _offline_model(args)
-        width = args.width or m.width
         rows, _ = api.rows_for(items(width, m.dpi), width, dither=False)
         img = Image.new("1", (width, len(rows)), 1)
         img.putdata([0 if px else 1 for row in rows for px in row])
         img.save(args.preview)
-        print(tr("Wrote {0}: {1} mm ruler, {2}x{3} dots", args.preview, args.mm, width, len(rows)))
+        print(tr("Wrote {0}: {1}, {2}x{3} dots", args.preview, label, width, len(rows)))
         return
     if measured != ruler.DEFAULT_MEASURED:
         print(tr("Feed correction: a printed 100 mm measured {0:g} mm (ipreent settings ruler-100mm).", measured),
               file=sys.stderr)
-    await _print_items(args, items, tr("ruler {0} mm", args.mm), with_dpi=True)
+    await _print_items(args, items, label, with_dpi=True)
 
 
 HOME = {
@@ -575,7 +622,7 @@ HOME = {
     "feed": ("ipreent feed", tr("feed blank paper")),
     "settings": ("ipreent settings", tr("darkness and other defaults")),
     "bench": ("ipreent bench", tr("time a few short strips to measure the speed")),
-    "ruler": ("ipreent ruler 150", tr("a millimetre ruler (also to time the printer on video)")),
+    "ruler": ("ipreent ruler 150", tr("a millimetre ruler, grid, rectangle, gauges, protractor")),
     "forget": ("ipreent forget", tr("forget the remembered printer")),
 }
 
@@ -773,20 +820,33 @@ def main(argv=None):
     s.set_defaults(fn=cmd_bench)
 
     s = sub.add_parser(
-        "ruler", help=tr("print a millimetre ruler (also to time the printer on video)"),
+        "ruler", help=tr("print a millimetre ruler or a measuring template (grid, rectangle, gauges, protractor)"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=tr("Prints a ruler along the paper: a tick every millimetre, numbers every centimetre, a "
                        "scale across\nthe paper and a timing track whose blocks switch every millimetre. Each "
                        "tick is placed on its\nown, so the error stays under 1/16 mm however long it is. To "
                        "time the printer, film the paper\ncoming out and count millimetres between frames: "
                        "speed = mm / (frames / frame rate).\nIf a printed 100 mm measures differently on a good "
-                       "ruler: ipreent settings ruler-100mm MM."),
+                       "ruler: ipreent settings ruler-100mm MM.\n\n"
+                       "Measuring templates, as accurate as the ruler (the print head is about 48 mm wide on "
+                       "58 mm paper):\n"
+                       "  grid [MM]        1 mm graph paper, solid every 5 mm, numbered every cm\n"
+                       "  rect W H         a rectangle W mm across (up to the head) and H mm along, with a "
+                       "centre cross\n"
+                       "  holes            circles of 1 to 24 mm for drill bits and bolts (M6 = 6 mm)\n"
+                       "  rings            ring sizer: circles for US 3 to 13 with their EU size\n"
+                       "  protractor       a half protractor, a tick every degree\n"
+                       "Circles: the white inside the line is the size, so lay the bolt, bit or ring on it."),
         epilog=tr("examples:\n"
                   "  ipreent ruler                    # 10 cm\n"
                   "  ipreent ruler 300 --preview r.png\n"
+                  "  ipreent ruler rect 30 50\n"
+                  "  ipreent ruler grid 150\n"
+                  "  ipreent ruler rings\n"
                   "  ipreent settings ruler-100mm 98.5"))
-    s.add_argument("mm", nargs="?", type=int, default=ruler.DEFAULT_MM,
-                   help=tr("length in mm, {0}-{1} (default {2})", ruler.MIN_MM, ruler.MAX_MM, ruler.DEFAULT_MM))
+    s.add_argument("what", nargs="*", metavar="WHAT",
+                   help=tr("length in mm, {0}-{1} (default {2}), or a template: grid [MM], rect W H, holes, rings, "
+                           "protractor", ruler.MIN_MM, ruler.MAX_MM, ruler.DEFAULT_MM))
     s.add_argument("--preview", metavar="PNG", help=tr("save a picture instead of printing"))
     s.add_argument("-n", "--copies", type=int, default=1)
     s.add_argument("--feed", type=int, help=tr("blank lines after the print (default ~96)"))

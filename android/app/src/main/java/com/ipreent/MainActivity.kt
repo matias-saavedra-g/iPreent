@@ -26,6 +26,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -848,41 +849,96 @@ private fun BannerTab(print: (Job) -> Unit) {
     }
 }
 
-/** Ruler: a millimetre ruler along the paper (Ruler.kt), also for timing the printer on video. Length and the
- *  feed correction (what a printed 100 mm measured) are remembered in SharedPreferences `ruler`. */
+/** Ruler and measuring templates (Ruler.kt): ruler, grid, rectangle, hole & bolt gauge, ring sizer, protractor. The
+ *  template, its sizes and the feed correction (what a printed 100 mm measured) are remembered in SharedPreferences
+ *  `ruler` (`kind`, `mm`, `rect_w`, `rect_h`, `measured_100mm`). */
 @Composable
 private fun RulerTab(print: (Job) -> Unit) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("ruler", Context.MODE_PRIVATE) }
+    var kind by remember { mutableStateOf(prefs.getString("kind", "ruler")?.takeIf { it in Ruler.KINDS } ?: "ruler") }
     var length by remember { mutableStateOf(prefs.getInt("mm", Ruler.DEFAULT_MM).toString()) }
+    fun mmField(key: String, default: Double) = Ruler.mmText(prefs.getFloat(key, default.toFloat()).toDouble())
+    var rectW by remember { mutableStateOf(mmField("rect_w", Ruler.DEFAULT_RECT_W)) }
+    var rectH by remember { mutableStateOf(mmField("rect_h", Ruler.DEFAULT_RECT_H)) }
     var measured by remember { mutableStateOf(prefs.getFloat("measured_100mm", Ruler.DEFAULT_MEASURED.toFloat()).toDouble().let {
         if (it == Ruler.DEFAULT_MEASURED) "" else "%.1f".format(java.util.Locale.ROOT, it) }) }
+    val dpi = Printers.model().dpi
+    val head = Math.floor(Ruler.headMm(Printers.width, dpi) * 10) / 10
     val mm = length.toIntOrNull()?.takeIf { it in Ruler.MIN_MM..Ruler.MAX_MM }
+    val w = rectW.replace(',', '.').toDoubleOrNull()?.takeIf { it in Ruler.MIN_SIDE..head }
+    val h = rectH.replace(',', '.').toDoubleOrNull()?.takeIf { it in Ruler.MIN_SIDE..Ruler.MAX_MM.toDouble() }
     val m100 = measured.replace(',', '.').toDoubleOrNull()
     val correction = if (measured.isBlank()) Ruler.DEFAULT_MEASURED else m100?.takeIf { it in Ruler.MIN_MEASURED..Ruler.MAX_MEASURED }
-    LaunchedEffect(mm, correction) {
-        prefs.edit().apply { mm?.let { putInt("mm", it) }; correction?.let { putFloat("measured_100mm", it.toFloat()) } }.apply()
+    LaunchedEffect(kind, mm, w, h, correction) {
+        prefs.edit().apply {
+            putString("kind", kind)
+            mm?.let { putInt("mm", it) }; w?.let { putFloat("rect_w", it.toFloat()) }; h?.let { putFloat("rect_h", it.toFloat()) }
+            correction?.let { putFloat("measured_100mm", it.toFloat()) }
+        }.apply()
     }
-    val dpi = Printers.model().dpi
-    val rows = rememberRows(mm, correction, dpi) { w -> if (mm != null && correction != null) Ruler.rows(w, dpi, mm, correction) else null }
+    val ready = correction != null && when (kind) { "ruler", "grid" -> mm != null; "rectangle" -> w != null && h != null; else -> true }
+    val rows = rememberRows(kind, mm, w, h, correction, dpi) { width ->
+        if (ready) Ruler.shapeRows(kind, width, dpi, mm ?: Ruler.DEFAULT_MM, w ?: Ruler.DEFAULT_RECT_W, h ?: Ruler.DEFAULT_RECT_H,
+            correction ?: Ruler.DEFAULT_MEASURED) else null
+    }
+    val kinds = listOf("ruler" to R.string.ruler_kind_ruler, "grid" to R.string.ruler_kind_grid,
+        "rectangle" to R.string.ruler_kind_rectangle, "holes" to R.string.ruler_kind_holes,
+        "rings" to R.string.ruler_kind_rings, "protractor" to R.string.ruler_kind_protractor)
+    val help = when (kind) {
+        "grid" -> stringResource(R.string.ruler_help_grid)
+        "rectangle" -> stringResource(R.string.ruler_help_rectangle, Ruler.mmText(head))
+        "holes" -> stringResource(R.string.ruler_help_holes)
+        "rings" -> stringResource(R.string.ruler_help_rings)
+        "protractor" -> stringResource(R.string.ruler_help_protractor)
+        else -> stringResource(R.string.ruler_help)
+    }
+    val decimal = KeyboardOptions(keyboardType = KeyboardType.Decimal)
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                kinds.forEach { (k, label) -> FilterChip(kind == k, { kind = k }, { Text(stringResource(label)) }) }
+            }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(length, { length = it.filter(Char::isDigit).take(4) }, Modifier.weight(1f),
-                    label = { Text(stringResource(R.string.ruler_length)) }, suffix = { Text("mm") }, singleLine = true,
-                    isError = mm == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    supportingText = { Text(stringResource(R.string.ruler_length_range, Ruler.MIN_MM, Ruler.MAX_MM)) })
+                when (kind) {
+                    "ruler", "grid" -> OutlinedTextField(length, { length = it.filter(Char::isDigit).take(4) }, Modifier.weight(1f),
+                        label = { Text(stringResource(R.string.ruler_length)) }, suffix = { Text("mm") }, singleLine = true,
+                        isError = mm == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        supportingText = { Text(stringResource(R.string.ruler_length_range, Ruler.MIN_MM, Ruler.MAX_MM)) })
+                    "rectangle" -> {
+                        OutlinedTextField(rectW, { rectW = it.take(6) }, Modifier.weight(1f),
+                            label = { Text(stringResource(R.string.ruler_rect_w)) }, suffix = { Text("mm") }, singleLine = true,
+                            isError = w == null, keyboardOptions = decimal,
+                            supportingText = { Text(stringResource(R.string.ruler_rect_range, Ruler.mmText(Ruler.MIN_SIDE), Ruler.mmText(head))) })
+                        OutlinedTextField(rectH, { rectH = it.take(6) }, Modifier.weight(1f),
+                            label = { Text(stringResource(R.string.ruler_rect_h)) }, suffix = { Text("mm") }, singleLine = true,
+                            isError = h == null, keyboardOptions = decimal,
+                            supportingText = { Text(stringResource(R.string.ruler_rect_range, Ruler.mmText(Ruler.MIN_SIDE), Ruler.MAX_MM.toString())) })
+                    }
+                }
                 OutlinedTextField(measured, { measured = it.take(6) }, Modifier.weight(1f),
                     label = { Text(stringResource(R.string.ruler_measured)) }, suffix = { Text("mm") }, singleLine = true,
-                    placeholder = { Text("100.0") }, isError = correction == null,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    placeholder = { Text("100.0") }, isError = correction == null, keyboardOptions = decimal,
                     supportingText = { Text(stringResource(R.string.ruler_measured_hint)) })
             }
-            Text(stringResource(R.string.ruler_help), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall,
+            Text(help, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             Preview(rows?.let { Imaging.preview(it, Printers.width) }, Modifier.heightIn(max = 600.dp))
         }
-        PrintBar(rows?.size) { n -> rows?.let { print(Job(ctx.getString(R.string.job_ruler, mm ?: 0), it, Printers.width, Protocol.MODE_TEXT, n)) } }
+        PrintBar(rows?.size) { n ->
+            rows?.let {
+                val name = when (kind) {
+                    "grid" -> ctx.getString(R.string.job_grid, mm ?: 0)
+                    "rectangle" -> ctx.getString(R.string.job_rectangle, Ruler.mmText(w ?: 0.0), Ruler.mmText(h ?: 0.0))
+                    "holes" -> ctx.getString(R.string.job_holes)
+                    "rings" -> ctx.getString(R.string.job_rings)
+                    "protractor" -> ctx.getString(R.string.job_protractor)
+                    else -> ctx.getString(R.string.job_ruler, mm ?: 0)
+                }
+                print(Job(name, it, Printers.width, Protocol.MODE_TEXT, n))
+            }
+        }
     }
 }
 

@@ -64,6 +64,10 @@ These printers don't show that they're working unless you look at the paper slot
   coming out: the big centimetre numbers and the timing track (blocks that switch every millimetre) let you count
   millimetres between two frames, and speed = mm ÷ (frames ÷ frame rate). If a printed 100 mm measures differently
   on a good ruler, enter what you read (*A printed 100 mm measures*; `ipreent settings ruler-100mm 98.5`).
+  The same tool prints **measuring templates**, just as accurate: a **grid** (graph paper, any length), a **rectangle**
+  of any size up to the print head across (48 mm on 58 mm paper) and a metre along, a **hole & bolt gauge** (circles
+  of 1 to 24 mm), a **ring sizer** (US 3 to 13 with EU sizes) and a **protractor**. On circles, the white inside the
+  line is the size.
 - **Debug settings** change the speed the estimates use, only to test another figure (on Android they also hold the
   **Language** override): on Android tap the
   printer's name in the printer sheet 7 times; on Windows hold **Shift** while opening the printer menu
@@ -157,6 +161,7 @@ ipreent queue --watch               # what is printing (here or in the Windows a
 ipreent settings darkness darker    # default darkness; `ipreent settings` lists all settings and printer details
 ipreent bench                       # time short strips at 3 darkness levels to measure the real speed
 ipreent ruler 150                   # a 15 cm millimetre ruler (film it printing to measure the speed)
+ipreent ruler rect 30 50            # measuring templates: grid [MM], rect W H, holes, rings, protractor
 ipreent receipt -b "My shop" -i "Coffee" 1800 2 -i "Bread" 1.200   # see Receipts below
 ipreent template                    # cute designs: hearts, frames, lists, cards, tags, Christmas (docs/TEMPLATES.md)
 ipreent template big-heart "Te quiero"              # print one with your text

@@ -15,6 +15,9 @@ Accuracy:
 Timing on video: the "timing track" (two columns of blocks that switch every millimetre) and the big
 centimetre numbers make it easy to read, frame by frame, how many millimetres came out between two
 frames: speed = mm / (frame difference / frame rate).
+
+Below the ruler are the measuring templates (grid, rectangle, hole & bolt gauge, ring sizer, protractor), drawn
+with the same rules: shape_rows(kind, ...).
 """
 import math
 
@@ -160,6 +163,304 @@ def rows(width, dpi, length_mm=DEFAULT_MM, measured=DEFAULT_MEASURED):
 def image(width, dpi, length_mm=DEFAULT_MM, measured=DEFAULT_MEASURED):
     """The ruler as a black-and-white PIL image ("L"), for the print and preview paths."""
     rs = rows(width, dpi, length_mm, measured)
+    img = Image.new("L", (width, len(rs)), 255)
+    img.putdata([0 if v else 255 for row in rs for v in row])
+    return img
+
+
+# ---- Measuring templates: rectangle, grid, hole gauge, ring sizer, protractor -------------------------------
+# Same rules as the ruler: plain geometry, no fonts, mm across = dots / dots_per_mm, mm along = rows / rows_per_mm
+# (so the feed correction applies to them too), and only + - * / sqrt on doubles, which IEEE rounds the same in
+# Python and Kotlin, so both apps print the same dots. Circles and the protractor are tested pixel by pixel in mm.
+
+KINDS = ("ruler", "rectangle", "grid", "holes", "rings", "protractor")
+MIN_SIDE = 5.0                             # smallest rectangle side, mm
+DEFAULT_RECT = (40.0, 60.0)                # width across × length along the paper, mm
+# Hole & bolt gauge: drill bits and metric bolts (M3 = 3 mm), diameter in mm.
+HOLES = (1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24)
+# Ring sizer: US sizes; inner diameter = 11.63 + 0.8128 × US mm, EU (ISO 8653) = inner circumference in mm.
+RING_SIZES = tuple(3 + i / 2 for i in range(21))      # US 3 to 13 in half sizes
+GLYPHS = {**{str(d): s for d, s in enumerate(SEGMENTS)}, "U": "bcdef", "S": "afgcd", "E": "adefg"}
+
+
+def ring_diameter(us):
+    return 11.63 + 0.8128 * us
+
+
+def head_mm(width, dpi):
+    """How wide the print head prints, in mm (the ruler's scale across the paper shows the same)."""
+    return width / dots_per_mm(dpi)
+
+
+def clamp_side(v, hi):
+    """A side in mm, to 0.1 mm, between MIN_SIDE and hi."""
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        v = MIN_SIDE
+    if v != v:
+        v = MIN_SIDE
+    v = _half_up(min(max(v, 0.0), 10000.0) * 10) / 10
+    return min(max(v, MIN_SIDE), math.floor(hi * 10) / 10)
+
+
+def clamp_rect(w, h, width, dpi):
+    """Width across (up to the print head) and length along the paper (up to MAX_MM)."""
+    return clamp_side(w, head_mm(width, dpi)), clamp_side(h, MAX_MM)
+
+
+def mm_text(v):
+    """25.4 → "25.4", 40.0 → "40" (to 0.1 mm, the same in both apps)."""
+    t = _half_up(v * 10)
+    return str(t // 10) + ("" if t % 10 == 0 else "." + str(t % 10))
+
+
+class _Sheet(_Canvas):
+    """A canvas that knows millimetres: x = dots across, y = rows along the paper from `origin`."""
+
+    def __init__(self, width, dpi, measured):
+        self.dpmm = dots_per_mm(dpi)
+        self.k = rows_per_mm(dpi, measured)
+        s = self.dpmm / 8.0
+        self.r = lambda v: max(1, _half_up(v * s))
+        self.thick = self.r(2)
+        self.origin = self.r(16)                         # 2 mm of white before the drawing
+        self.bottom = self.r(16)
+        self.dw, self.dh, self.ds, self.gap = self.r(10), self.r(16), self.r(2), self.r(4)   # small digits, 2 mm tall
+        super().__init__(width, 0)
+
+    def size(self, height):
+        self.h = height
+        self.px = [bytearray(self.w) for _ in range(height)]
+
+    def row(self, mm):
+        return self.origin + _half_up(mm * self.k)
+
+    def col(self, mm):
+        return _half_up(mm * self.dpmm)
+
+    def clear(self, x0, y0, x1, y1):
+        x0, x1 = max(0, x0), min(self.w, x1)
+        for y in range(max(0, y0), min(self.h, y1)):
+            if x1 > x0:
+                self.px[y][x0:x1] = bytes(x1 - x0)
+
+    def text_width(self, text):
+        adv = [self.ds if ch == "." else self.dw // 2 if ch == " " else self.dw for ch in text]
+        return sum(adv) + (len(text) - 1) * self.gap
+
+    def text(self, text, cx, cy):
+        """Small seven-segment text (digits, '.', ' ', U, S, E) centred on (cx, cy)."""
+        x, y = cx - self.text_width(text) // 2, cy - self.dh // 2
+        for ch in text:
+            if ch == ".":
+                self.fill(x, y + self.dh - self.ds, x + self.ds, y + self.dh)
+                x += self.ds + self.gap
+            elif ch == " ":
+                x += self.dw // 2 + self.gap
+            else:
+                self.glyph(GLYPHS[ch], x, y, self.dw, self.dh, self.ds)
+                x += self.dw + self.gap
+
+    def glyph(self, segs, x, y, w, h, s):
+        mid, half = y + (h - s) // 2, y + h // 2
+        if "a" in segs: self.fill(x, y, x + w, y + s)
+        if "d" in segs: self.fill(x, y + h - s, x + w, y + h)
+        if "g" in segs: self.fill(x, mid, x + w, mid + s)
+        if "f" in segs: self.fill(x, y, x + s, half + s // 2)
+        if "b" in segs: self.fill(x + w - s, y, x + w, half + s // 2)
+        if "e" in segs: self.fill(x, half - s // 2, x + s, y + h)
+        if "c" in segs: self.fill(x + w - s, half - s // 2, x + w, y + h)
+
+    def ring(self, cx, cy, a, b, right_only=False):
+        """Black where a ≤ distance ≤ b mm from (cx dots, cy rows), measured in mm; only x ≥ cx if right_only."""
+        for y in range(max(0, int(math.floor(cy - b * self.k)) - 1), min(self.h, int(math.ceil(cy + b * self.k)) + 2)):
+            dy = (y + 0.5 - cy) / self.k
+            if dy * dy > b * b:
+                continue
+            hb = math.sqrt(b * b - dy * dy) * self.dpmm
+            x0 = max(0, int(math.ceil(cx - hb - 0.5)))
+            x1 = min(self.w - 1, int(math.floor(cx + hb - 0.5)))
+            if right_only:
+                x0 = max(x0, int(math.ceil(cx - 0.5)))
+            ha = math.sqrt(a * a - dy * dy) * self.dpmm if dy * dy < a * a else -1.0
+            px = self.px[y]
+            for x in range(x0, x1 + 1):
+                if ha < 0 or abs(x + 0.5 - cx) >= ha:
+                    px[x] = 1
+
+    def ray(self, cx, cy, ux, uy, r0, r1):
+        """A line along the unit vector (ux, uy) from r0 to r1 mm away from (cx, cy), thick dots wide."""
+        half = self.thick / 2 / self.dpmm
+        xs = [cx + r * ux * self.dpmm for r in (r0, r1)]
+        ys = [cy + r * uy * self.k for r in (r0, r1)]
+        for y in range(max(0, int(math.floor(min(ys))) - self.thick), min(self.h, int(math.ceil(max(ys))) + self.thick)):
+            dy = (y + 0.5 - cy) / self.k
+            px = self.px[y]
+            for x in range(max(0, int(math.floor(min(xs))) - self.thick), min(self.w, int(math.ceil(max(xs))) + self.thick)):
+                dx = (x + 0.5 - cx) / self.dpmm
+                along = dx * ux + dy * uy
+                if r0 <= along <= r1 and abs(dx * uy - dy * ux) <= half:
+                    px[x] = 1
+
+    def rows(self):
+        return [list(row) for row in self.px]
+
+
+def _rectangle(c, w_mm, h_mm):
+    """An outline whose outer edges are w_mm across and h_mm along, centred, with a centre cross and its sizes."""
+    t, r = c.thick, c.r
+    wd = c.col(w_mm)
+    x0 = (c.w - wd) // 2
+    x1 = x0 + wd
+    y0, y1 = c.row(0), c.row(h_mm)
+    c.size(y1 + c.bottom)
+    c.fill(x0, y0, x1, y0 + t)
+    c.fill(x0, y1 - t, x1, y1)
+    c.fill(x0, y0, x0 + t, y1)
+    c.fill(x1 - t, y0, x1, y1)
+    cx, cy, arm = (x0 + x1) // 2, (y0 + y1) // 2, r(16)
+    c.fill(cx - arm, cy - t // 2, cx + arm, cy - t // 2 + t)
+    c.fill(cx - t // 2, cy - arm, cx - t // 2 + t, cy + arm)
+    inner = (x0 + t + r(4), x1 - t - r(4))               # room for labels inside the outline
+    top = y0 + t + r(4)
+    label = mm_text(w_mm)
+    if c.text_width(label) <= inner[1] - inner[0] and top + c.dh <= cy - arm - r(4):
+        c.text(label, cx, top + c.dh // 2)
+    label = mm_text(h_mm)
+    lw = c.text_width(label)
+    if inner[0] + lw <= cx - arm - r(4) and top + c.dh + r(4) <= cy - c.dh // 2:
+        c.text(label, inner[0] + lw // 2, cy)
+
+
+def _grid(c, length):
+    """1 mm grid (dotted), solid every 5 mm, thick every 10 mm, centimetres numbered along the left edge."""
+    t, w = c.thick, c.w
+    y0, y1 = c.row(0), c.row(length)
+    c.size(y1 + t + c.bottom)
+    mm = 0
+    while True:
+        x = c.col(mm)
+        if x > w - 1:
+            break
+        th = t if mm % 10 == 0 else 1
+        x = min(x, w - th)
+        for y in range(y0, y1 + t):
+            if mm % 5 == 0 or (y - y0) % 2 == 0:
+                c.px[y][x:x + th] = b"\x01" * th
+        mm += 1
+    for mm in range(length + 1):
+        p = c.row(mm)
+        th = t if mm % 10 == 0 else 1
+        if mm % 5 == 0:
+            c.fill(0, p, w, p + th)
+        else:
+            row = c.px[p]
+            for x in range(0, w, 2):
+                row[x] = 1
+    for mm in range(10, length, 10):                     # the cm number in a white box just after its line
+        p = c.row(mm) + t
+        label = str(mm // 10)
+        x0 = c.col(1) + 1
+        c.clear(x0, p, x0 + c.text_width(label) + 2 * c.r(2), p + c.dh + 2 * c.r(2))
+        c.text(label, x0 + c.r(2) + c.text_width(label) // 2, p + c.r(2) + c.dh // 2)
+
+
+def _circles(c, items):
+    """Circles laid out in rows across the paper: items = (diameter mm, label lines). The inner edge of each
+    circle's line is the diameter, so a bolt, drill bit or ring of that size just covers the white inside."""
+    t, r = c.thick, c.r
+    margin, space = r(16), r(24)                          # 2 mm from the edges, 3 mm between circles
+    line_mm = t / c.dpmm
+    cells = []
+    for d, labels in items:
+        dd = c.col(d) + 2 * t                             # outer size in dots
+        cells.append((d, labels, max(dd, max(c.text_width(s) for s in labels)), dd))
+    rows, cur, used = [], [], 0
+    for cell in cells:
+        need = cell[2] if not cur else used + space + cell[2]
+        if cur and need > c.w - 2 * margin:
+            rows.append(cur)
+            cur, need = [], cell[2]
+        cur.append(cell)
+        used = need
+    if cur:
+        rows.append(cur)
+    # Heights in mm along the paper: circles, then their labels.
+    y = 0.0
+    plan = []
+    for row_ in rows:
+        dmax = max(cell[0] for cell in row_) + 2 * line_mm
+        nlab = max(len(cell[1]) for cell in row_)
+        plan.append((row_, y, dmax))
+        y += dmax + 1.0 + nlab * (c.dh / c.k + 1.0) + 2.0
+    c.size(c.row(y) + c.bottom)
+    for row_, top, dmax in plan:
+        total = sum(cell[2] for cell in row_) + space * (len(row_) - 1)
+        x = (c.w - total) // 2
+        cy = c.origin + (top + dmax / 2) * c.k
+        for d, labels, cw, dd in row_:
+            cx = x + cw / 2
+            c.ring(cx, cy, d / 2, d / 2 + line_mm)
+            ly = c.row(top + dmax + 1.0)
+            for s in labels:
+                c.text(s, int(cx), ly + c.dh // 2)
+                ly += c.dh + _half_up(1.0 * c.k)
+            x += cw + space
+
+
+def _protractor(c, head):
+    """A half protractor: centre 3 mm from the left edge, baseline along the paper, 0° towards the start,
+    a tick every degree (longer every 5 and 10), numbered every 10°."""
+    t, r = c.thick, c.r
+    R = math.floor(head - 5)
+    cx = c.col(3)
+    cy = c.row(R)
+    c.size(c.row(2 * R) + t + c.bottom)
+    c.fill(cx - t // 2, c.row(0) - r(8), cx - t // 2 + t, c.row(2 * R) + r(8))       # baseline, 1 mm past both ends
+    c.ring(cx, cy, R - t / c.dpmm, R, right_only=True)
+    for deg in range(181):
+        a = deg * math.pi / 180
+        ux, uy = math.sin(a), -math.cos(a)
+        n = 5.0 if deg % 10 == 0 else 3.5 if deg % 5 == 0 else 2.0
+        c.ray(cx, cy, ux, uy, R - n, R)
+        if deg == 90:
+            c.ray(cx, cy, ux, uy, 0.0, R)
+        if deg % 10 == 0:
+            label = str(deg)
+            at = R - 5.0 if deg in (0, 180) else R - 9.0      # 0 and 180 beside the baseline's ends
+            lx = _half_up(cx + at * ux * c.dpmm)
+            ly = _half_up(cy + at * uy * c.k)
+            lx = max(lx, cx + t + r(4) + c.text_width(label) // 2)
+            if deg == 90:                                 # above the 90° line, not on it
+                ly -= c.dh // 2 + t + r(4)
+            c.text(label, lx, ly)
+
+
+def shape_rows(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measured=DEFAULT_MEASURED):
+    """A measuring template (one of KINDS) as rows of 0/1 dots, `width` dots wide."""
+    if kind == "ruler":
+        return rows(width, dpi, length_mm, measured)
+    c = _Sheet(width, dpi, measured)
+    if kind == "rectangle":
+        _rectangle(c, *clamp_rect(rect[0], rect[1], width, dpi))
+    elif kind == "grid":
+        _grid(c, clamp_length(length_mm))
+    elif kind == "holes":
+        _circles(c, [(d, [mm_text(d)]) for d in HOLES])
+    elif kind == "rings":
+        _circles(c, [(ring_diameter(us), ["US " + mm_text(us), "EU " + str(_half_up(math.pi * ring_diameter(us)))])
+                     for us in RING_SIZES])
+    elif kind == "protractor":
+        _protractor(c, head_mm(width, dpi))
+    else:
+        raise ValueError(kind)
+    return c.rows()
+
+
+def shape_image(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measured=DEFAULT_MEASURED):
+    """The template as a black-and-white PIL image ("L")."""
+    rs = shape_rows(kind, width, dpi, length_mm, rect, measured)
     img = Image.new("L", (width, len(rs)), 255)
     img.putdata([0 if v else 255 for row in rs for v in row])
     return img
