@@ -543,23 +543,38 @@ def _ruler_measured():
 
 SHAPE_WORDS = {"ruler": "ruler", "rect": "rectangle", "rectangle": "rectangle", "box": "rectangle",
                "grid": "grid", "holes": "holes", "bolts": "holes", "gauge": "holes", "rings": "rings",
-               "ring": "rings", "protractor": "protractor", "angles": "protractor"}
+               "ring": "rings", "protractor": "protractor", "angles": "protractor", "hole": "hole", "pair": "pair",
+               "row": "row", "corners": "corners", "circle": "circle", "pcd": "circle", "holegrid": "holegrid"}
+# Drilling guides: the numbers each one takes, in order (the Drill fields they fill).
+DRILL_ARGS = {"hole": ("d",), "pair": ("d", "pair"), "row": ("d", "count", "pitch"), "corners": ("d", "across", "along"),
+              "circle": ("d", "pcd", "bolts"), "holegrid": ("d", "cols", "rows", "step_x", "step_y")}
+DRILL_USAGE = {"hole": "hole D", "pair": "pair D DIST", "row": "row D N DIST", "corners": "corners D W H",
+               "circle": "circle D PCD N", "holegrid": "holegrid D COLS ROWS SX SY"}
 
 
-def _parse_shape(words):
-    """`ipreent ruler [150 | grid [MM] | rect W H | rect WxH | holes | rings | protractor]` → (kind, mm, (w, h))."""
+def _parse_shape(words, args=None):
+    """`ipreent ruler [150 | grid [MM] | rect W H | holes [FROM TO] | rings | protractor | hole D | pair D DIST |
+    row D N DIST | corners D W H | circle D PCD N | holegrid D COLS ROWS SX SY]` → (kind, mm, (w, h), Drill)."""
     words = [w.lower() for w in words]
     kind = "ruler"
     if words and not words[0].replace(".", "", 1).isdigit():
         kind = SHAPE_WORDS.get(words.pop(0))
         if kind is None:
-            sys.exit(tr("Error: what to print: a length in mm, or one of grid, rect, holes, rings, protractor"))
+            sys.exit(tr("Error: what to print: a length in mm, or one of grid, rect, holes, rings, protractor, "
+                        "hole, pair, row, corners, circle, holegrid"))
     nums = [n for w in words for n in w.replace("×", "x").split("x") if n]
     try:
         nums = [float(n) for n in nums]
     except ValueError:
         sys.exit(tr("Error: sizes are numbers in mm, like: ipreent ruler rect 30 50"))
     length, rect = ruler.DEFAULT_MM, ruler.DEFAULT_RECT
+    opts = {}
+    if args is not None:
+        for key in ("edge", "start", "centre", "mode"):
+            if getattr(args, key, None) is not None:
+                opts[key] = getattr(args, key)
+        if getattr(args, "turn", False):
+            opts["turn"] = True
     if kind in ("ruler", "grid") and nums:
         if len(nums) > 1 or not ruler.MIN_MM <= nums[0] <= ruler.MAX_MM or nums[0] != int(nums[0]):
             sys.exit(tr("Error: the ruler can be {0} to {1} mm long", ruler.MIN_MM, ruler.MAX_MM))
@@ -568,24 +583,41 @@ def _parse_shape(words):
         if len(nums) != 2:
             sys.exit(tr("Error: a rectangle needs its width and length in mm, like: ipreent ruler rect 30 50"))
         rect = tuple(nums)
+    elif kind == "holes" and nums:
+        if len(nums) != 2:
+            sys.exit(tr("Error: the hole gauge takes the smallest and the largest size, like: ipreent ruler holes 3 10"))
+        opts.update(gauge_from=nums[0], gauge_to=nums[1])
+    elif kind in DRILL_ARGS:
+        need = DRILL_ARGS[kind]
+        if len(nums) != len(need):
+            sys.exit(tr("Error: {0} needs its sizes, like: ipreent ruler {1}", kind, DRILL_USAGE[kind]))
+        opts.update(zip(need, nums))
     elif nums:
         sys.exit(tr("Error: {0} has a fixed size; leave out the numbers", kind))
-    return kind, length, rect
+    return kind, length, rect, ruler.Drill(**opts).clamped()
 
 
-def _shape_label(kind, length, rect):
+def _shape_label(kind, length, rect, dr=ruler.DEFAULT_DRILL):
+    sp = ruler.spacing
     return {"ruler": lambda: tr("ruler {0} mm", length), "grid": lambda: tr("grid {0} mm", length),
             "rectangle": lambda: tr("rectangle {0} x {1} mm", ruler.mm_text(rect[0]), ruler.mm_text(rect[1])),
             "holes": lambda: tr("hole & bolt gauge"), "rings": lambda: tr("ring sizer"),
-            "protractor": lambda: tr("protractor")}[kind]()
+            "protractor": lambda: tr("protractor"),
+            "hole": lambda: tr("hole Ø{0} mm", ruler.mm_text(dr.d)),
+            "pair": lambda: tr("2 holes {0} mm apart", ruler.mm_text(sp(dr.pair, dr.mode, dr.d, 2))),
+            "row": lambda: tr("{0} holes every {1} mm", dr.count, ruler.mm_text(sp(dr.pitch, dr.mode, dr.d, dr.count))),
+            "corners": lambda: tr("4 holes {0} x {1} mm", ruler.mm_text(sp(dr.across, dr.mode, dr.d, 2)),
+                                  ruler.mm_text(sp(dr.along, dr.mode, dr.d, 2))),
+            "circle": lambda: tr("{0} holes on Ø{1} mm", dr.bolts, ruler.mm_text(dr.pcd)),
+            "holegrid": lambda: tr("{0} x {1} holes", dr.cols, dr.rows)}[kind]()
 
 
 async def cmd_ruler(args):
-    kind, length, rect = _parse_shape(args.what)
+    kind, length, rect, drill = _parse_shape(args.what, args)
     measured = _ruler_measured()
 
     def items(width, dpi):
-        return [(ruler.shape_image(kind, width, dpi, length, rect, measured), True)]
+        return [(ruler.shape_image(kind, width, dpi, length, rect, measured, drill), True)]
     m = _offline_model(args)
     width = args.width or m.width
     if kind == "rectangle":
@@ -596,7 +628,15 @@ async def cmd_ruler(args):
                      ruler.mm_text(ruler.clamp_side(1e9, ruler.head_mm(width, m.dpi))), ruler.MAX_MM),
                   file=sys.stderr)
         rect = (w, h)
-    label = _shape_label(kind, length, rect)
+    problem = ruler.drill_check(kind, drill, width, m.dpi) if kind in DRILL_ARGS else None
+    if problem and problem[0] == "overlap":
+        sys.exit(tr("Error: the holes run into each other: make the distance bigger or the holes smaller."))
+    if problem and problem[0] == "wide":
+        sys.exit(tr("Error: too wide for the paper: it needs {0} mm across and the print head prints {1} mm. Turn it "
+                    "so the long side runs along the paper.", ruler.mm_text(problem[1]), ruler.mm_text(problem[2])))
+    if problem:
+        sys.exit(tr("Error: too long: the holes can span up to {0} mm along the paper.", ruler.MAX_MM))
+    label = _shape_label(kind, length, rect, drill)
     if args.preview:
         rows, _ = api.rows_for(items(width, m.dpi), width, dither=False)
         img = Image.new("1", (width, len(rows)), 1)
@@ -622,7 +662,7 @@ HOME = {
     "feed": ("ipreent feed", tr("feed blank paper")),
     "settings": ("ipreent settings", tr("darkness and other defaults")),
     "bench": ("ipreent bench", tr("time a few short strips to measure the speed")),
-    "ruler": ("ipreent ruler 150", tr("a millimetre ruler, grid, rectangle, gauges, protractor")),
+    "ruler": ("ipreent ruler 150", tr("measurements: ruler, gauges, protractor, drilling guides")),
     "forget": ("ipreent forget", tr("forget the remembered printer")),
 }
 
@@ -820,7 +860,7 @@ def main(argv=None):
     s.set_defaults(fn=cmd_bench)
 
     s = sub.add_parser(
-        "ruler", help=tr("print a millimetre ruler or a measuring template (grid, rectangle, gauges, protractor)"),
+        "ruler", help=tr("print a millimetre ruler, a measuring template or a drilling guide"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=tr("Prints a ruler along the paper: a tick every millimetre, numbers every centimetre, a "
                        "scale across\nthe paper and a timing track whose blocks switch every millimetre. Each "
@@ -833,20 +873,43 @@ def main(argv=None):
                        "  grid [MM]        1 mm graph paper, solid every 5 mm, numbered every cm\n"
                        "  rect W H         a rectangle W mm across (up to the head) and H mm along, with a "
                        "centre cross\n"
-                       "  holes            circles of 1 to 24 mm for drill bits and bolts (M6 = 6 mm)\n"
+                       "  holes [FROM TO]  circles of 1 to 24 mm (or FROM to TO) for drill bits and bolts (M6 = 6 mm)\n"
                        "  rings            ring sizer: circles for US 3 to 13 with their EU size\n"
                        "  protractor       a half protractor, a tick every degree\n"
-                       "Circles: the white inside the line is the size, so lay the bolt, bit or ring on it."),
+                       "Circles: the white inside the line is the size, so lay the bolt, bit or ring on it.\n\n"
+                       "Drilling guides: tape the strip on and drill through the crosses (D = hole Ø, the bit):\n"
+                       "  hole D                     one hole; --edge/--start place it from a side or the top\n"
+                       "  pair D DIST                two holes DIST apart along the paper (handles: 96, 128 mm)\n"
+                       "  row D N DIST               N holes DIST apart (--mode span: DIST = first to last centre)\n"
+                       "  corners D W H              four holes on a W x H rectangle, --centre MM adds a fifth\n"
+                       "  circle D PCD N             N holes round a circle of PCD mm through their centres\n"
+                       "  holegrid D COLS ROWS SX SY a grid of holes SX across and SY along\n"
+                       "Distances are between centres; --mode edges = the gap between the holes, outside = over\n"
+                       "their outside edges. --edge MM / --start MM draw a cut line along the side / across the top\n"
+                       "that many mm from the holes: cut along it and butt it against the edge."),
         epilog=tr("examples:\n"
                   "  ipreent ruler                    # 10 cm\n"
                   "  ipreent ruler 300 --preview r.png\n"
                   "  ipreent ruler rect 30 50\n"
                   "  ipreent ruler grid 150\n"
-                  "  ipreent ruler rings\n"
+                  "  ipreent ruler holes 3 10\n"
+                  "  ipreent ruler pair 4 128         # a 128 mm handle, 4 mm bit\n"
+                  "  ipreent ruler row 5 4 32 --edge 37\n"
+                  "  ipreent ruler corners 4 32 32 --centre 20\n"
+                  "  ipreent ruler circle 5 40 6\n"
                   "  ipreent settings ruler-100mm 98.5"))
     s.add_argument("what", nargs="*", metavar="WHAT",
-                   help=tr("length in mm, {0}-{1} (default {2}), or a template: grid [MM], rect W H, holes, rings, "
-                           "protractor", ruler.MIN_MM, ruler.MAX_MM, ruler.DEFAULT_MM))
+                   help=tr("length in mm, {0}-{1} (default {2}), or a template: grid [MM], rect W H, holes [FROM TO], "
+                           "rings, protractor, hole D, pair D DIST, row D N DIST, corners D W H, circle D PCD N, "
+                           "holegrid D COLS ROWS SX SY", ruler.MIN_MM, ruler.MAX_MM, ruler.DEFAULT_MM))
+    s.add_argument("--mode", choices=ruler.MODES,
+                   help=tr("how distances are measured: centres (default), edges (the gap), outside, span (first to "
+                           "last centre)"))
+    s.add_argument("--edge", type=float, metavar="MM", help=tr("hole, pair, row: a cut line along the side, MM from the holes"))
+    s.add_argument("--start", type=float, metavar="MM", help=tr("hole, pair, row: a cut line across the top, MM from the first hole"))
+    s.add_argument("--centre", "--center", type=float, metavar="MM", dest="centre",
+                   help=tr("corners, circle: a hole of MM in the middle"))
+    s.add_argument("--turn", action="store_true", help=tr("circle: turn half a step (a gap on the centre line)"))
     s.add_argument("--preview", metavar="PNG", help=tr("save a picture instead of printing"))
     s.add_argument("-n", "--copies", type=int, default=1)
     s.add_argument("--feed", type=int, help=tr("blank lines after the print (default ~96)"))

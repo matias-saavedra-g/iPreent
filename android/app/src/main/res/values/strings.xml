@@ -22,8 +22,8 @@
     <string name="tool_code_blurb">Links, labels, product codes</string>
     <string name="tool_banner">Banner</string>
     <string name="tool_banner_blurb">Big text along the paper</string>
-    <string name="tool_ruler">Ruler</string>
-    <string name="tool_ruler_blurb">Millimetres, grid, gauges, protractor</string>
+    <string name="tool_ruler">Measurements</string>
+    <string name="tool_ruler_blurb">Ruler, gauges, drilling guides</string>
 
     <!-- Navigation -->
     <string name="nav_create">Create</string>
@@ -190,7 +190,7 @@
     <string name="ruler_rect_range">%1$s to %2$s mm</string>
     <string name="ruler_help_grid">Graph paper across the whole print head: dotted lines every millimetre, solid every 5 mm, thick and numbered every centimetre.</string>
     <string name="ruler_help_rectangle">Outer edges exactly this size, with a centre cross: for cutting, marking out or checking a size. Up to %1$s mm across (the print head), any length along the paper.</string>
-    <string name="ruler_help_holes">Circles of 1 to 24 mm for drill bits, bolts (M6 = 6 mm), pins and tubes: the white inside the line is the size, so lay the part on it and find the circle it just covers.</string>
+    <string name="ruler_help_holes">Circles for drill bits, bolts (M6 = 6 mm), pins and tubes, from 1 to 24 mm or only the sizes you choose: the white inside the line is the size, so lay the part on it and find the circle it just covers.</string>
     <string name="ruler_help_rings">Lay a ring that fits on the circles: the right one fills the white inside the line exactly. Each shows its US size and its EU size (the inside circumference in mm).</string>
     <string name="ruler_help_protractor">A half protractor: put the corner on the centre and one side along the straight edge, then read the angle where the other side crosses the scale. A tick every degree.</string>
     <string name="job_grid">grid %1$d mm</string>
@@ -198,6 +198,55 @@
     <string name="job_holes">hole &amp; bolt gauge</string>
     <string name="job_rings">ring sizer</string>
     <string name="job_protractor">protractor</string>
+    <string name="measure_section_measure">Measure</string>
+    <string name="measure_section_drill">Drilling guides</string>
+    <string name="ruler_kind_hole">One hole</string>
+    <string name="ruler_kind_pair">Two holes</string>
+    <string name="ruler_kind_row">Row of holes</string>
+    <string name="ruler_kind_corners">Four corners</string>
+    <string name="ruler_kind_circle">Bolt circle</string>
+    <string name="ruler_kind_holegrid">Hole grid</string>
+    <string name="drill_d">Hole Ø</string>
+    <string name="drill_d_hint">The drill bit, %1$s to %2$s mm</string>
+    <string name="drill_edge">From the side</string>
+    <string name="drill_edge_hint">0 = centred</string>
+    <string name="drill_start">From the top</string>
+    <string name="drill_start_hint">0 = no line</string>
+    <string name="drill_distance">Distance</string>
+    <string name="drill_count">Holes</string>
+    <string name="drill_count_range">%1$d to %2$d</string>
+    <string name="drill_across">Across</string>
+    <string name="drill_along">Along</string>
+    <string name="drill_centre">Centre hole Ø</string>
+    <string name="drill_centre_hint">0 = none</string>
+    <string name="drill_pcd">Circle Ø</string>
+    <string name="drill_pcd_hint">Through the hole centres</string>
+    <string name="drill_turn">Turn half a step</string>
+    <string name="drill_cols">Columns</string>
+    <string name="drill_rows">Rows</string>
+    <string name="drill_step_x">Spacing across</string>
+    <string name="drill_step_y">Spacing along</string>
+    <string name="drill_mode_centres">Centre to centre</string>
+    <string name="drill_mode_edges">Gap between edges</string>
+    <string name="drill_mode_outside">Outside edges</string>
+    <string name="drill_mode_span">First to last centre</string>
+    <string name="gauge_from">From Ø</string>
+    <string name="gauge_to">To Ø</string>
+    <string name="drill_overlap">The holes run into each other: make the distance bigger or the holes smaller.</string>
+    <string name="drill_wide">Too wide for the paper: it needs %1$s mm across and the print head prints %2$s mm. Turn it so the long side runs along the paper.</string>
+    <string name="drill_long">Too long: the holes can span up to %1$d mm along the paper.</string>
+    <string name="ruler_help_hole">Tape it where the hole goes and drill through the cross: the white inside the circle is the size of the bit. To place it from an edge or a corner, give the distance from the side or the top, cut along that solid line and butt it against the edge.</string>
+    <string name="ruler_help_pair">Two holes along the paper, any distance apart: cabinet handles (64, 96, 128, 160, 192 mm between centres), towel rails, shelf brackets, picture hangers. Measure between centres, across the gap between the holes or over their outside edges; the printed number is always centre to centre. Level the dashed line.</string>
+    <string name="ruler_help_row">Evenly spaced holes along the paper: shelf pins (5 mm holes every 32 mm), hooks, pegs. Give the distance between neighbours, or the length from the first centre to the last and it is shared out evenly.</string>
+    <string name="ruler_help_corners">Four holes on the corners of a rectangle, with an optional fifth in the middle: junction boxes, small fans (a 40 mm fan: 32 mm), mounting plates, feet. The dotted diagonals cross at the centre. The narrow side goes across the paper, the long side along it.</string>
+    <string name="ruler_help_circle">Holes spaced evenly round a circle measured through their centres (the PCD): flanges, round light fittings, speakers, turntables. Optional hole in the middle; turning half a step puts a gap instead of a hole on the centre line.</string>
+    <string name="ruler_help_holegrid">Rows and columns of holes, centre to centre: pegboards, perforated panels, LED and switch panels.</string>
+    <string name="job_hole">hole Ø%1$s mm</string>
+    <string name="job_pair">2 holes %1$s mm apart</string>
+    <string name="job_row">%1$d holes every %2$s mm</string>
+    <string name="job_corners">4 holes %1$s × %2$s mm</string>
+    <string name="job_circle">%1$d holes on Ø%2$s mm</string>
+    <string name="job_holegrid">%1$d × %2$d holes</string>
     <string name="code_qr" translatable="false">QR</string>
     <string name="code_barcode">Barcode</string>
     <string name="code_content">Link or text</string>

@@ -16,10 +16,12 @@ Timing on video: the "timing track" (two columns of blocks that switch every mil
 centimetre numbers make it easy to read, frame by frame, how many millimetres came out between two
 frames: speed = mm / (frame difference / frame rate).
 
-Below the ruler are the measuring templates (grid, rectangle, hole & bolt gauge, ring sizer, protractor), drawn
-with the same rules: shape_rows(kind, ...).
+Below the ruler are the measuring templates (grid, rectangle, hole & bolt gauge, ring sizer, protractor) and the
+drilling guides (one hole, two holes, a row, four corners, a bolt circle, a hole grid), drawn with the same rules:
+shape_rows(kind, ...).
 """
 import math
+from dataclasses import dataclass, replace
 
 from PIL import Image
 
@@ -173,7 +175,11 @@ def image(width, dpi, length_mm=DEFAULT_MM, measured=DEFAULT_MEASURED):
 # (so the feed correction applies to them too), and only + - * / sqrt on doubles, which IEEE rounds the same in
 # Python and Kotlin, so both apps print the same dots. Circles and the protractor are tested pixel by pixel in mm.
 
-KINDS = ("ruler", "rectangle", "grid", "holes", "rings", "protractor")
+KINDS = ("ruler", "rectangle", "grid", "holes", "rings", "protractor",
+         "hole", "pair", "row", "corners", "circle", "holegrid")
+# What the Measurements gallery shows, in this order: measuring templates, then drilling guides.
+GALLERY = (("measure", ("ruler", "grid", "rectangle", "protractor", "holes", "rings")),
+           ("drill", ("hole", "pair", "row", "corners", "circle", "holegrid")))
 MIN_SIDE = 5.0                             # smallest rectangle side, mm
 DEFAULT_RECT = (40.0, 60.0)                # width across × length along the paper, mm
 # Hole & bolt gauge: drill bits and metric bolts (M3 = 3 mm), diameter in mm.
@@ -302,6 +308,62 @@ class _Sheet(_Canvas):
                 along = dx * ux + dy * uy
                 if r0 <= along <= r1 and abs(dx * uy - dy * ux) <= half:
                     px[x] = 1
+
+    def hbar(self, y, x0, x1):
+        """A solid line across, `thick` rows centred on row y (exact), from dot x0 to x1."""
+        top = _half_up(y - self.thick / 2)
+        self.fill(_half_up(x0), top, _half_up(x1), top + self.thick)
+
+    def vbar(self, x, y0, y1):
+        """A solid line along, `thick` dots centred on dot x (exact), from row y0 to y1."""
+        left = _half_up(x - self.thick / 2)
+        self.fill(left, _half_up(y0), left + self.thick, _half_up(y1))
+
+    def hdash(self, y, x0, x1):
+        """A thin dashed guide across through row y, from dot x0 to x1."""
+        row, on, period = int(math.floor(y)), self.r(6), self.r(12)
+        x = int(x0)
+        while x < x1:
+            self.fill(x, row, min(x + on, int(x1)), row + 1)
+            x += period
+
+    def vdash(self, x, y0, y1):
+        """A thin dashed guide along through dot x, from row y0 to y1."""
+        col, on, period = int(math.floor(x)), self.r(6), self.r(12)
+        y = int(y0)
+        while y < y1:
+            self.fill(col, y, col + 1, min(y + on, int(y1)))
+            y += period
+
+    def dot(self, x, y, avoid=()):
+        """A small square on (x dots, y rows), unless it falls within r mm of one of the (x, y, r) in avoid."""
+        for ax, ay, ar in avoid:
+            dx, dy = (x - ax) / self.dpmm, (y - ay) / self.k
+            if dx * dx + dy * dy < ar * ar:
+                return
+        px, py = int(math.floor(x)) - self.thick // 2, int(math.floor(y)) - self.thick // 2
+        self.fill(px, py, px + self.thick, py + self.thick)
+
+    def dotted(self, x0, y0, x1, y1, avoid=()):
+        """A dotted line, a dot every millimetre, between two points (dots, rows), ends left out."""
+        lx, ly = (x1 - x0) / self.dpmm, (y1 - y0) / self.k
+        n = int(math.sqrt(lx * lx + ly * ly))
+        for i in range(1, n):
+            self.dot(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, avoid)
+
+    def mark(self, x, y, d):
+        """A hole to drill, centred on (x dots, y rows) exactly: a circle whose line's inner edge is Ø d mm (so the
+        bit just covers the white) and a cross through the centre, reaching ARM mm past the circle."""
+        line = self.thick / self.dpmm
+        self.ring(x, y, d / 2, d / 2 + line)
+        reach = d / 2 + line + ARM
+        self.hbar(y, x - reach * self.dpmm, x + reach * self.dpmm)
+        self.vbar(x, y - reach * self.k, y + reach * self.k)
+
+    def cross(self, x, y, arm):
+        """A plain cross, arm mm each way: the centre of a pattern without a centre hole."""
+        self.hbar(y, x - arm * self.dpmm, x + arm * self.dpmm)
+        self.vbar(x, y - arm * self.k, y + arm * self.k)
 
     def rows(self):
         return [list(row) for row in self.px]
@@ -437,17 +499,301 @@ def _protractor(c, head):
             c.text(label, lx, ly)
 
 
-def shape_rows(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measured=DEFAULT_MEASURED):
-    """A measuring template (one of KINDS) as rows of 0/1 dots, `width` dots wide."""
+# ---- Drilling guides: tape the strip to the wall or the board and drill through the crosses -------------------
+# Holes run along the paper (any length) and across it (up to the print head). Every hole is a circle whose line's
+# inner edge is the bit's Ø plus a cross through its exact centre; dashed or dotted guides join them so the strip can
+# be levelled or squared. Distances can be given between centres, between the holes' edges (the gap), over the
+# outside edges, or from the first centre to the last; labels always show the centre-to-centre distance.
+
+ARM = 3.0                                  # a hole's cross reaches this far past its circle, mm
+MODES = ("centres", "edges", "outside", "span")
+MIN_D, MAX_D = 0.5, 40.0                   # hole Ø, mm
+
+
+def _mm(v, lo, hi):
+    """A size in mm, to 0.1 mm, between lo and hi."""
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        v = lo
+    if v != v:
+        v = lo
+    return min(max(_half_up(min(max(v, -10000.0), 10000.0) * 10) / 10, lo), hi)
+
+
+def _count(v, lo, hi):
+    try:
+        v = int(v)
+    except (TypeError, ValueError):
+        v = lo
+    return min(max(v, lo), hi)
+
+
+@dataclass(frozen=True)
+class Drill:
+    """Everything the drilling guides (and the hole gauge's range) can be told. Each guide reads only its own."""
+    d: float = 6.0             # hole Ø = the drill bit, mm
+    edge: float = 0.0          # one/two holes, row: from a cut line along the side to the holes; 0 = centred
+    start: float = 0.0         # one/two holes, row: from a cut line across the top to the first hole; 0 = no line
+    mode: str = "centres"      # how pair, pitch, across and along are measured (MODES)
+    pair: float = 96.0         # two holes: the distance (96 mm = a common cabinet handle)
+    count: int = 5             # row: how many holes
+    pitch: float = 32.0        # row: the distance (32 mm = the cabinet shelf-pin system)
+    across: float = 30.0       # four corners: the rectangle
+    along: float = 60.0
+    centre: float = 0.0        # four corners, bolt circle: Ø of a hole in the middle; 0 = none
+    pcd: float = 36.0          # bolt circle: diameter through the hole centres
+    bolts: int = 6             # bolt circle: how many holes
+    turn: bool = False         # bolt circle: turned half a step (a gap on the centre line instead of a hole)
+    cols: int = 3              # hole grid
+    rows: int = 4
+    step_x: float = 10.0       # hole grid: centre to centre across and along
+    step_y: float = 10.0
+    gauge_from: float = 1.0    # hole gauge: only the sizes from .. to
+    gauge_to: float = 24.0
+
+    def clamped(self):
+        return replace(
+            self, d=_mm(self.d, MIN_D, MAX_D), edge=_mm(self.edge, 0.0, MAX_MM), start=_mm(self.start, 0.0, MAX_MM),
+            mode=self.mode if self.mode in MODES else "centres", pair=_mm(self.pair, 0.0, MAX_MM),
+            count=_count(self.count, 2, 50), pitch=_mm(self.pitch, 0.0, MAX_MM), across=_mm(self.across, 0.0, MAX_MM),
+            along=_mm(self.along, 0.0, MAX_MM), centre=_mm(self.centre, 0.0, MAX_D), pcd=_mm(self.pcd, 1.0, MAX_MM),
+            bolts=_count(self.bolts, 2, 24), turn=bool(self.turn), cols=_count(self.cols, 1, 20),
+            rows=_count(self.rows, 1, 50), step_x=_mm(self.step_x, 0.0, MAX_MM), step_y=_mm(self.step_y, 0.0, MAX_MM),
+            gauge_from=_mm(self.gauge_from, MIN_D, MAX_D), gauge_to=_mm(self.gauge_to, MIN_D, MAX_D))
+
+
+DEFAULT_DRILL = Drill()
+# What the gallery's thumbnails show: small enough that the whole idea fits a square.
+THUMB_DRILL = Drill(d=5.0, pair=24.0, count=4, pitch=10.0, across=26.0, along=22.0, centre=6.0, pcd=30.0, bolts=6,
+                    cols=3, rows=3, step_x=12.0, step_y=10.0, gauge_to=10.0)
+
+
+def spacing(v, mode, d, n):
+    """Centre-to-centre distance between neighbours of n holes of Ø d, from a distance v measured as `mode`."""
+    if mode == "edges":
+        return v + d
+    if mode == "outside":
+        return (v - d) / (n - 1)
+    if mode == "span":
+        return v / (n - 1)
+    return v
+
+
+def gauge_sizes(dr):
+    """The hole gauge's sizes between gauge_from and gauge_to (that one size if none of HOLES is in the range)."""
+    lo, hi = min(dr.gauge_from, dr.gauge_to), max(dr.gauge_from, dr.gauge_to)
+    return [h for h in HOLES if lo <= h <= hi] or [lo]
+
+
+def _line_count(kind, dr):
+    return {"hole": 1, "pair": 2}.get(kind, dr.count)
+
+
+def _line_pitch(kind, dr):
+    if kind == "hole":
+        return 0.0
+    if kind == "pair":
+        return spacing(dr.pair, dr.mode, dr.d, 2)
+    return spacing(dr.pitch, dr.mode, dr.d, dr.count)
+
+
+def _layout(kind, dr, line):
+    """(width across, length along) in mm that a drilling guide needs; line = the width of a line in mm."""
+    R = dr.d / 2 + line
+    reach = R + ARM
+    rc = dr.centre / 2 + line if dr.centre > 0 else 0.0
+    if kind in ("hole", "pair", "row"):
+        n, pitch = _line_count(kind, dr), _line_pitch(kind, dr)
+        y0 = dr.start if dr.start > 0 else reach + 1.0
+        return (1.0 + dr.edge + R if dr.edge > 0 else 2 * R), y0 + (n - 1) * pitch + reach + 1.0
+    if kind == "corners":
+        a, b = spacing(dr.across, dr.mode, dr.d, 2), spacing(dr.along, dr.mode, dr.d, 2)
+        return max(a + 2 * R, 2 * rc), 2 * (reach + 1.0) + b
+    if kind == "circle":
+        return max(dr.pcd + 2 * R, 2 * rc), dr.pcd + 2 * (reach + 1.0) + 4.0
+    return (dr.cols - 1) * dr.step_x + 2 * R, 2 * (reach + 1.0) + (dr.rows - 1) * dr.step_y      # holegrid
+
+
+def drill_check(kind, dr, width, dpi):
+    """Why a drilling guide can't be printed as asked, or None: ("overlap",) when holes run into each other,
+    ("wide", need_mm, head_mm) when it doesn't fit across the print head, ("long",) past MAX_MM along."""
+    dr = dr.clamped()
+    d = dr.d
+    if kind in ("pair", "row") and _line_pitch(kind, dr) < d:
+        return ("overlap",)
+    if kind == "corners":
+        a, b = spacing(dr.across, dr.mode, d, 2), spacing(dr.along, dr.mode, d, 2)
+        if a < d or b < d or (dr.centre > 0 and math.sqrt(a * a + b * b) / 2 < (d + dr.centre) / 2):
+            return ("overlap",)
+    if kind == "circle" and (dr.pcd * math.sin(math.pi / dr.bolts) < d
+                             or (dr.centre > 0 and dr.pcd / 2 < (d + dr.centre) / 2)):
+        return ("overlap",)
+    if kind == "holegrid" and ((dr.cols > 1 and dr.step_x < d) or (dr.rows > 1 and dr.step_y < d)):
+        return ("overlap",)
+    head = head_mm(width, dpi)
+    need, length = _layout(kind, dr, max(1, _half_up(2 * dots_per_mm(dpi) / 8.0)) / dots_per_mm(dpi))
+    if need > head:
+        return ("wide", _half_up(need * 10) / 10, math.floor(head * 10) / 10)
+    if length > MAX_MM + 50:                    # the holes span up to MAX_MM; the margins round them are < 50 mm
+        return ("long",)
+    return None
+
+
+def _spacing_labels(c, xs, ys, R, across, along):
+    """The centre-to-centre distances: across above the first row between its first two holes, along beside the
+    first column between its first two holes; each only where it fits between the circles."""
+    t, r = c.thick, c.r
+    if len(xs) >= 2:
+        label = mm_text(across)
+        if c.text_width(label) + 2 * r(4) <= xs[1] - xs[0] - 2 * R * c.dpmm:
+            c.text(label, _half_up((xs[0] + xs[1]) / 2), _half_up(ys[0]) - t - r(4) - c.dh // 2)
+    if len(ys) >= 2:
+        label = mm_text(along)
+        tw = c.text_width(label)
+        if c.dh + 2 * r(4) <= ys[1] - ys[0] - 2 * R * c.k:
+            lx = _half_up(xs[0]) + t + r(8) + tw // 2
+            if lx + tw // 2 > c.w:
+                lx = _half_up(xs[0]) - t - r(8) - tw // 2
+            c.text(label, lx, _half_up((ys[0] + ys[1]) / 2))
+
+
+def _line_holes(c, dr, n, pitch):
+    """n holes in a line along the paper, pitch mm apart: one hole, two holes, a row. With `edge`, a cut line runs
+    along the left side and the holes are that far from it (else they are centred across); with `start`, a cut line
+    runs across the top and the first hole is that far from it. Cut along the line and butt it against the edge."""
+    t, r, d = c.thick, c.r, dr.d
+    R = d / 2 + t / c.dpmm
+    y0 = dr.start if dr.start > 0 else R + ARM + 1.0
+    c.size(c.row(y0 + (n - 1) * pitch + R + ARM + 1.0) + c.bottom)
+    side = c.col(1.0)                                     # inner edge of the side cut line
+    x = side + dr.edge * c.dpmm if dr.edge > 0 else c.w / 2
+    ys = [c.origin + (y0 + i * pitch) * c.k for i in range(n)]
+    if dr.start > 0:
+        c.fill(0, c.origin - t, c.w, c.origin)
+    if dr.edge > 0:
+        c.fill(side - t, 0, side, c.h)
+    c.vdash(x, c.origin if dr.start > 0 else 0, c.h)     # the centre line, to line up with a pencil mark
+    if n <= 2:
+        for y in ys:
+            c.hdash(y, side if dr.edge > 0 else 0, c.w)
+    for y in ys:
+        c.mark(x, y, d)
+    _spacing_labels(c, [x], ys, R, 0.0, pitch)
+    if dr.edge > 0:                                       # the distance to the side, above the first cross
+        label = mm_text(dr.edge)
+        room = x - R * c.dpmm - side
+        ly = _half_up(ys[0]) - t - r(4) - c.dh // 2
+        if c.text_width(label) + 2 * r(4) <= room and ly - c.dh // 2 >= (c.origin if dr.start > 0 else 0) + r(2):
+            c.text(label, _half_up(side + room / 2), ly)
+    if dr.start > 0:                                      # the distance to the top, beside the centre line
+        label = mm_text(dr.start)
+        tw = c.text_width(label)
+        room = ys[0] - R * c.k - c.origin
+        if c.dh + 2 * r(4) <= room:
+            lx = _half_up(x) + t + r(8) + tw // 2
+            if lx + tw // 2 > c.w:
+                lx = _half_up(x) - t - r(8) - tw // 2
+            c.text(label, lx, _half_up(c.origin + room / 2))
+
+
+def _corners(c, dr):
+    """Four holes on the corners of a rectangle (across × along), its outline and diagonals dotted, and a hole or a
+    cross where the diagonals meet."""
+    t, d = c.thick, dr.d
+    line = t / c.dpmm
+    R = d / 2 + line
+    a, b = spacing(dr.across, dr.mode, d, 2), spacing(dr.along, dr.mode, d, 2)
+    y0 = R + ARM + 1.0
+    c.size(c.row(_layout("corners", dr, line)[1]) + c.bottom)
+    xc = c.w / 2
+    xs = [xc - a / 2 * c.dpmm, xc + a / 2 * c.dpmm]
+    ys = [c.origin + y0 * c.k, c.origin + (y0 + b) * c.k]
+    yc = (ys[0] + ys[1]) / 2
+    avoid = [(x, y, R + 0.5) for y in ys for x in xs]
+    if dr.centre > 0:
+        avoid.append((xc, yc, dr.centre / 2 + line + 0.5))
+    c.dotted(xs[0], ys[0], xs[1], ys[0], avoid)
+    c.dotted(xs[0], ys[1], xs[1], ys[1], avoid)
+    c.dotted(xs[0], ys[0], xs[0], ys[1], avoid)
+    c.dotted(xs[1], ys[0], xs[1], ys[1], avoid)
+    c.dotted(xs[0], ys[0], xs[1], ys[1], avoid)
+    c.dotted(xs[1], ys[0], xs[0], ys[1], avoid)
+    for y in ys:
+        for x in xs:
+            c.mark(x, y, d)
+    if dr.centre > 0:
+        c.mark(xc, yc, dr.centre)
+    else:
+        c.cross(xc, yc, 2.0)
+    _spacing_labels(c, xs, ys, R, a, b)
+
+
+def _bolt_circle(c, dr):
+    """bolts holes evenly round a circle of Ø pcd through their centres, the first on the centre line towards the
+    start of the paper (half a step turned with `turn`), the circle dotted, centre lines dashed, the pcd below."""
+    t, r, d, n = c.thick, c.r, dr.d, dr.bolts
+    line = t / c.dpmm
+    R = d / 2 + line
+    rr = dr.pcd / 2
+    yc_mm = rr + R + ARM + 1.0
+    c.size(c.row(_layout("circle", dr, line)[1]) + c.bottom)
+    xc, yc = c.w / 2, c.origin + yc_mm * c.k
+    holes = []
+    for i in range(n):
+        a = (i + (0.5 if dr.turn else 0.0)) * 2 * math.pi / n
+        holes.append((xc + math.sin(a) * rr * c.dpmm, yc - math.cos(a) * rr * c.k))
+    c.hdash(yc, 0, c.w)
+    c.vdash(xc, 0, c.h)
+    avoid = [(x, y, R + 0.5) for x, y in holes]
+    m = max(24, int(math.pi * dr.pcd / 1.5))
+    for j in range(m):
+        a = j * 2 * math.pi / m
+        c.dot(xc + math.sin(a) * rr * c.dpmm, yc - math.cos(a) * rr * c.k, avoid)
+    for x, y in holes:
+        c.mark(x, y, d)
+    if dr.centre > 0:
+        c.mark(xc, yc, dr.centre)
+    else:
+        c.cross(xc, yc, 2.0)
+    label = mm_text(dr.pcd)
+    tw = c.text_width(label)
+    c.text(label, _half_up(xc) + t + r(8) + tw // 2, c.row(yc_mm + rr + R + ARM + 1.0) + c.dh // 2)
+
+
+def _hole_grid(c, dr):
+    """cols × rows holes, step_x apart across and step_y along (centre to centre), centred across."""
+    t, d = c.thick, dr.d
+    R = d / 2 + t / c.dpmm
+    y0 = R + ARM + 1.0
+    c.size(c.row(_layout("holegrid", dr, t / c.dpmm)[1]) + c.bottom)
+    xs = [c.w / 2 + (j - (dr.cols - 1) / 2) * dr.step_x * c.dpmm for j in range(dr.cols)]
+    ys = [c.origin + (y0 + i * dr.step_y) * c.k for i in range(dr.rows)]
+    for y in ys:
+        for x in xs:
+            c.mark(x, y, d)
+    _spacing_labels(c, xs, ys, R, dr.step_x, dr.step_y)
+
+
+def shape_rows(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measured=DEFAULT_MEASURED,
+               drill=DEFAULT_DRILL):
+    """A measuring template or drilling guide (one of KINDS) as rows of 0/1 dots, `width` dots wide."""
     if kind == "ruler":
         return rows(width, dpi, length_mm, measured)
     c = _Sheet(width, dpi, measured)
+    dr = drill.clamped()
+    if kind in ("hole", "pair", "row"):
+        _line_holes(c, dr, _line_count(kind, dr), _line_pitch(kind, dr))
+        return c.rows()
+    if kind in ("corners", "circle", "holegrid"):
+        {"corners": _corners, "circle": _bolt_circle, "holegrid": _hole_grid}[kind](c, dr)
+        return c.rows()
     if kind == "rectangle":
         _rectangle(c, *clamp_rect(rect[0], rect[1], width, dpi))
     elif kind == "grid":
         _grid(c, clamp_length(length_mm))
     elif kind == "holes":
-        _circles(c, [(d, [mm_text(d)]) for d in HOLES])
+        _circles(c, [(d, [mm_text(d)]) for d in gauge_sizes(dr)])
     elif kind == "rings":
         _circles(c, [(ring_diameter(us), ["US " + mm_text(us), "EU " + str(_half_up(math.pi * ring_diameter(us)))])
                      for us in RING_SIZES])
@@ -458,9 +804,17 @@ def shape_rows(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measur
     return c.rows()
 
 
-def shape_image(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measured=DEFAULT_MEASURED):
+def shape_image(kind, width, dpi, length_mm=DEFAULT_MM, rect=DEFAULT_RECT, measured=DEFAULT_MEASURED,
+                drill=DEFAULT_DRILL):
     """The template as a black-and-white PIL image ("L")."""
-    rs = shape_rows(kind, width, dpi, length_mm, rect, measured)
+    rs = shape_rows(kind, width, dpi, length_mm, rect, measured, drill)
     img = Image.new("L", (width, len(rs)), 255)
     img.putdata([0 if v else 255 for row in rs for v in row])
     return img
+
+
+def thumb_rows(kind, width, dpi):
+    """What the Measurements gallery shows for a kind: it with THUMB_DRILL and short lengths; when that is still
+    more than twice as long as wide (the ring sizer), only its start, as long as 1.25 widths."""
+    rs = shape_rows(kind, width, dpi, 30, (36.0, 30.0), DEFAULT_MEASURED, THUMB_DRILL)
+    return rs if len(rs) <= 2 * width else rs[:_half_up(width * 1.25)]

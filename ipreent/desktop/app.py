@@ -44,7 +44,7 @@ DARKNESS_NAMES = [tr("Lightest"), tr("Lighter"), tr("Normal"), tr("Darker"), tr(
 MODES = {"photo": (tr("Photo"), "\uE91B"), "document": (tr("Document"), "\uE8A5"), "text": (tr("Text"), "\uE8D2"),
          "receipt": (tr("Receipt"), "\uE719"), "list": (tr("Checklist"), "\uE9D5"), "qr": (tr("QR code"), "\uED14"),
          "banner": (tr("Banner"), "\uE7C1"), "barcode": (tr("Barcode"), "\uE8EC"), "template": (tr("Templates"), "\uEB52"),
-         "ruler": (tr("Ruler"), "\uED5E")}
+         "ruler": (tr("Measurements"), "\uED5E")}
 OLD_MODES = ["photo", "text", "list", "banner", "qr", "barcode", "receipt"]   # saved as a row number before 0.5
 GLYPH_SETTINGS, GLYPH_PRINTER = "\uE713", "\uE749"
 ICON_FONTS = ("Segoe Fluent Icons", "Segoe MDL2 Assets")
@@ -856,17 +856,42 @@ class MainWindow(QMainWindow):
             mine.setChecked(True)
             self.load_templates(select=added)
 
+    # -- measurements: a strip of thumbnails (measuring templates, then drilling guides), the chosen one's sizes below --
+
+    MEASURE_NAMES = {
+        "ruler": "Ruler", "grid": "Grid (graph paper)", "rectangle": "Rectangle", "protractor": "Protractor",
+        "holes": "Hole & bolt gauge", "rings": "Ring sizer", "hole": "One hole", "pair": "Two holes",
+        "row": "Row of holes", "corners": "Four corners", "circle": "Bolt circle", "holegrid": "Hole grid"}
+    # Drilling fields: key → (label, kind of box, low, high). The box's value is saved as QSettings "drill_<key>".
+    DRILL_FIELDS = {
+        "d": ("Hole Ø", "mm", ruler.MIN_D, ruler.MAX_D), "pair": ("Distance", "mm", 0, ruler.MAX_MM),
+        "count": ("Holes", "n", 2, 50), "pitch": ("Distance", "mm", 0, ruler.MAX_MM),
+        "across": ("Across", "mm", 0, ruler.MAX_MM), "along": ("Along", "mm", 0, ruler.MAX_MM),
+        "pcd": ("Circle Ø (through the hole centres)", "mm", 1, ruler.MAX_MM), "bolts": ("Holes", "n", 2, 24),
+        "cols": ("Columns", "n", 1, 20), "rows": ("Rows", "n", 1, 50),
+        "step_x": ("Spacing across", "mm", 0, ruler.MAX_MM), "step_y": ("Spacing along", "mm", 0, ruler.MAX_MM),
+        "centre": ("Centre hole Ø (0 = none)", "mm", 0, ruler.MAX_D),
+        "edge": ("From the side (0 = centred)", "mm", 0, ruler.MAX_MM),
+        "start": ("From the top (0 = no line)", "mm", 0, ruler.MAX_MM),
+        "gauge_from": ("From Ø", "mm", ruler.MIN_D, ruler.MAX_D), "gauge_to": ("To Ø", "mm", ruler.MIN_D, ruler.MAX_D)}
+    KIND_FIELDS = {
+        "ruler": ("length",), "grid": ("length",), "rectangle": ("width", "height"),
+        "holes": ("gauge_from", "gauge_to"), "hole": ("d", "edge", "start"),
+        "pair": ("d", "pair", "mode", "edge", "start"), "row": ("d", "count", "pitch", "mode", "edge", "start"),
+        "corners": ("d", "across", "along", "mode", "centre"), "circle": ("d", "pcd", "bolts", "centre", "turn"),
+        "holegrid": ("d", "cols", "rows", "step_x", "step_y")}
+    KIND_MODES = {"pair": ("centres", "edges", "outside"), "row": ("centres", "span", "outside", "edges"),
+                  "corners": ("centres", "edges", "outside")}
+    MODE_NAMES = {"centres": "Centre to centre", "edges": "Gap between edges", "outside": "Outside edges",
+                  "span": "First to last centre"}
+
     def _ruler_editor(self):
-        """Ruler and measuring templates: what to print, its sizes, and the feed correction measured from a
+        """Measurements: the gallery strip, then the chosen kind's sizes and the feed correction measured from a
         printed 100 mm (all remembered)."""
         s = self.settings
-        self.ruler_kind = QComboBox()
-        for key, name in (("ruler", tr("Ruler")), ("grid", tr("Grid (graph paper)")), ("rectangle", tr("Rectangle")),
-                          ("holes", tr("Hole & bolt gauge")), ("rings", tr("Ring sizer")),
-                          ("protractor", tr("Protractor"))):
-            self.ruler_kind.addItem(name, key)
-        i = self.ruler_kind.findData(s.value("ruler_kind", "ruler"))
-        self.ruler_kind.setCurrentIndex(max(0, i))
+        self.ruler_kind_key = s.value("ruler_kind", "ruler")
+        if self.ruler_kind_key not in ruler.KINDS:
+            self.ruler_kind_key = "ruler"
         self.ruler_mm = QSpinBox(minimum=ruler.MIN_MM, maximum=ruler.MAX_MM, singleStep=10, suffix=" mm")
         self.ruler_mm.setValue(int(s.value("ruler_mm", ruler.DEFAULT_MM)))
         self.rect_w = QDoubleSpinBox(minimum=ruler.MIN_SIDE, maximum=200, decimals=1, singleStep=1, suffix=" mm")
@@ -877,30 +902,98 @@ class MainWindow(QMainWindow):
         self.ruler_measured = QDoubleSpinBox(minimum=ruler.MIN_MEASURED, maximum=ruler.MAX_MEASURED, decimals=1,
                                              singleStep=0.1, suffix=" mm")
         self.ruler_measured.setValue(ruler.clamp_measured(s.value("ruler_100mm", ruler.DEFAULT_MEASURED)))
-        self.ruler_help = QLabel(wordWrap=True)
-        self.ruler_help.setStyleSheet("color: palette(placeholder-text)")
+        default = ruler.DEFAULT_DRILL
+        self.drill_boxes = {}
+        for key, (_, box, lo, hi) in self.DRILL_FIELDS.items():
+            num = int if box == "n" else float
+            b = QSpinBox(minimum=lo, maximum=hi) if box == "n" else                 QDoubleSpinBox(minimum=lo, maximum=hi, decimals=1, singleStep=1, suffix=" mm")
+            try:
+                b.setValue(num(s.value("drill_" + key, getattr(default, key))))
+            except (TypeError, ValueError):
+                b.setValue(getattr(default, key))
+            self.drill_boxes[key] = b
+        self.drill_mode = QComboBox()
+        self.drill_turn = QCheckBox(tr("Turn half a step (a gap on the centre line, not a hole)"))
+        self.drill_turn.setChecked(s.value("drill_turn", "false") in (True, "true", "1"))
+        self.ruler_help = QLabel(objectName="subtle", wordWrap=True)
+        self.drill_problem = QLabel(wordWrap=True)
+        self.drill_problem.setStyleSheet("color: #c0392b")
+        self.drill_problem.setVisible(False)
+
         w = QWidget()
-        lay = QVBoxLayout(w)
-        lay.setContentsMargins(0, 0, 0, 0)
+        v = QVBoxLayout(w)
+        v.setContentsMargins(0, 0, 0, 0)
+        self.measure_strip = QListWidget(objectName="gallery", viewMode=QListWidget.IconMode,
+                                         flow=QListWidget.LeftToRight, movement=QListWidget.Static, wrapping=False,
+                                         uniformItemSizes=True)
+        self.measure_strip.setIconSize(QSize(96, 96))
+        self.measure_strip.setGridSize(QSize(118, 128))
+        self.measure_strip.setFixedHeight(150)
+        self.measure_strip.setHorizontalScrollMode(QAbstractItemView.ScrollPerPixel)
+        self.measure_loaded = False
+        v.addWidget(self.measure_strip)
+        form_box = QWidget()
+        self.ruler_form = QFormLayout(form_box)
+        self.ruler_form.setContentsMargins(0, 4, 0, 0)
         self.ruler_rows = {}
-        for key, label, field in (("kind", tr("Print"), self.ruler_kind), ("length", tr("Length"), self.ruler_mm),
-                                  ("width", tr("Width across"), self.rect_w), ("height", tr("Length along"), self.rect_h),
-                                  ("measured", tr("A printed 100 mm measures"), self.ruler_measured)):
-            row = QWidget()
-            h = QHBoxLayout(row)
-            h.setContentsMargins(0, 0, 0, 0)
-            h.addWidget(QLabel(label))
-            h.addWidget(field)
-            h.addStretch(1)
-            lay.addWidget(row)
-            self.ruler_rows[key] = row
-        lay.addWidget(self.ruler_help)
-        lay.addStretch(1)
+        rows = [("length", tr("Length"), self.ruler_mm), ("width", tr("Width across"), self.rect_w),
+                ("height", tr("Length along"), self.rect_h)]
+        for k in ("d", "pair", "count", "pitch", "across", "along", "mode", "pcd", "bolts", "cols", "rows", "step_x",
+                  "step_y", "centre", "edge", "start", "gauge_from", "gauge_to"):
+            rows.append(("mode", tr("Measured"), self.drill_mode) if k == "mode"
+                        else (k, tr(self.DRILL_FIELDS[k][0]), self.drill_boxes[k]))
+        rows += [("turn", "", self.drill_turn), ("measured", tr("A printed 100 mm measures"), self.ruler_measured)]
+        for key, label, field in rows:
+            self.ruler_form.addRow(label, field)
+            self.ruler_rows[key] = field
+        v.addWidget(form_box)
+        v.addWidget(self.drill_problem)
+        v.addWidget(self.ruler_help)
+        v.addStretch(1)
         self._ruler_kind_changed()                       # before the signals: nothing to save yet
-        self.ruler_kind.currentIndexChanged.connect(lambda *_: (self._ruler_kind_changed(), self.schedule()))
-        for spin in (self.ruler_mm, self.rect_w, self.rect_h, self.ruler_measured):
+        self.measure_strip.currentItemChanged.connect(self.measure_chosen)
+        self.drill_mode.currentIndexChanged.connect(self.schedule)
+        self.drill_turn.toggled.connect(self.schedule)
+        for spin in (self.ruler_mm, self.rect_w, self.rect_h, self.ruler_measured, *self.drill_boxes.values()):
             spin.valueChanged.connect(self.schedule)
         return w
+
+    def load_measure_strip(self):
+        """Thumbnails for the gallery strip, made the first time Measurements is opened."""
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            m = self.model()
+            self.measure_strip.blockSignals(True)
+            self.measure_strip.clear()
+            pick = None
+            for section, kinds in ruler.GALLERY:
+                where = tr("Drilling guides") if section == "drill" else tr("Measure")
+                for kind in kinds:
+                    rs = ruler.thumb_rows(kind, m.width, m.dpi)
+                    img = Image.new("L", (m.width, len(rs)), 255)
+                    img.putdata([0 if px else 255 for row in rs for px in row])
+                    img.thumbnail((192, 192))
+                    name = tr(self.MEASURE_NAMES[kind])
+                    it = QListWidgetItem(QIcon(QPixmap.fromImage(self.thumb_qimage(img))), name)
+                    it.setData(Qt.UserRole, kind)
+                    it.setToolTip(f"{name} · {where}")
+                    self.measure_strip.addItem(it)
+                    if kind == self.ruler_kind_key:
+                        pick = it
+            self.measure_loaded = True
+            self.measure_strip.blockSignals(False)
+            if pick is not None:
+                self.measure_strip.setCurrentItem(pick)
+                self.measure_strip.scrollToItem(pick)
+        finally:
+            QApplication.restoreOverrideCursor()
+
+    def measure_chosen(self, item, _prev=None):
+        if item is None:
+            return
+        self.ruler_kind_key = item.data(Qt.UserRole)
+        self._ruler_kind_changed()
+        self.schedule()
 
     RULER_HELP = {
         "ruler": "A tick every millimetre, placed one by one so the error never builds up (under 1/16 mm). "
@@ -911,27 +1004,80 @@ class MainWindow(QMainWindow):
                 "thick and numbered every centimetre.",
         "rectangle": "Outer edges exactly this size, with a centre cross: for cutting, marking out or checking "
                      "a size. Up to {0} mm across (the print head), any length along the paper.",
-        "holes": "Circles of 1 to 24 mm for drill bits, bolts (M6 = 6 mm), pins and tubes: the white inside the "
-                 "line is the size, so lay the part on it and find the circle it just covers.",
+        "holes": "Circles for drill bits, bolts (M6 = 6 mm), pins and tubes, from 1 to 24 mm or only the sizes you "
+                 "choose: the white inside the line is the size, so lay the part on it and find the circle it just "
+                 "covers.",
         "rings": "Lay a ring that fits on the circles: the right one fills the white inside the line exactly. "
                  "Each shows its US size and its EU size (the inside circumference in mm).",
         "protractor": "A half protractor: put the corner on the centre and one side along the straight edge, "
                       "then read the angle where the other side crosses the scale. A tick every degree.",
+        "hole": "Tape it where the hole goes and drill through the cross: the white inside the circle is the size of "
+                "the bit. To place it from an edge or a corner, give the distance from the side or the top, cut along "
+                "that solid line and butt it against the edge.",
+        "pair": "Two holes along the paper, any distance apart: cabinet handles (64, 96, 128, 160, 192 mm between "
+                "centres), towel rails, shelf brackets, picture hangers. Measure between centres, across the gap "
+                "between the holes or over their outside edges; the printed number is always centre to centre. "
+                "Level the dashed line.",
+        "row": "Evenly spaced holes along the paper: shelf pins (5 mm holes every 32 mm), hooks, pegs. Give the "
+               "distance between neighbours, or the length from the first centre to the last and it is shared out "
+               "evenly.",
+        "corners": "Four holes on the corners of a rectangle, with an optional fifth in the middle: junction boxes, "
+                   "small fans (a 40 mm fan: 32 mm), mounting plates, feet. The dotted diagonals cross at the "
+                   "centre. The narrow side goes across the paper, the long side along it.",
+        "circle": "Holes spaced evenly round a circle measured through their centres (the PCD): flanges, round "
+                  "light fittings, speakers, turntables. Optional hole in the middle; turning half a step puts a gap "
+                  "instead of a hole on the centre line.",
+        "holegrid": "Rows and columns of holes, centre to centre: pegboards, perforated panels, LED and switch "
+                    "panels.",
     }
 
     def _ruler_kind_changed(self, *_):
-        kind = self.ruler_kind.currentData()
-        shown = {"ruler": ("length",), "grid": ("length",), "rectangle": ("width", "height")}.get(kind, ())
-        for key in ("length", "width", "height"):
-            self.ruler_rows[key].setVisible(key in shown)
+        kind = self.ruler_kind_key
+        shown = self.KIND_FIELDS.get(kind, ())
+        for key, field in self.ruler_rows.items():
+            self.ruler_form.setRowVisible(field, key in shown or key == "measured")
+        modes = self.KIND_MODES.get(kind, ())
+        want = self.settings.value("drill_mode", "centres")
+        self.drill_mode.blockSignals(True)
+        self.drill_mode.clear()
+        for key in modes:
+            self.drill_mode.addItem(tr(self.MODE_NAMES[key]), key)
+        self.drill_mode.setCurrentIndex(max(0, self.drill_mode.findData(want)))
+        self.drill_mode.blockSignals(False)
         m = self.model()
         widest = ruler.clamp_side(1e9, ruler.head_mm(m.width, m.dpi))
         self.rect_w.setMaximum(widest)                   # the print head; the drawing clamps it too
         head = ruler.mm_text(widest)
         self.ruler_help.setText(tr(self.RULER_HELP[kind], head) if kind == "rectangle" else tr(self.RULER_HELP[kind]))
 
+    def drill(self):
+        """The drilling fields as a ruler.Drill (the way of measuring only if the chosen kind offers it)."""
+        b = {k: box.value() for k, box in self.drill_boxes.items()}
+        return ruler.Drill(d=b["d"], edge=b["edge"], start=b["start"], mode=self.drill_mode.currentData() or "centres",
+                           pair=b["pair"], count=b["count"], pitch=b["pitch"], across=b["across"], along=b["along"],
+                           centre=b["centre"], pcd=b["pcd"], bolts=b["bolts"], turn=self.drill_turn.isChecked(),
+                           cols=b["cols"], rows=b["rows"], step_x=b["step_x"], step_y=b["step_y"],
+                           gauge_from=b["gauge_from"], gauge_to=b["gauge_to"]).clamped()
+
+    def drill_problem_text(self):
+        """Why the chosen drilling guide can't print as set (also shown under the fields), or ''."""
+        kind = self.ruler_kind_key
+        if kind not in self.KIND_MODES and kind not in ("hole", "circle", "holegrid"):
+            return ""
+        m = self.model()
+        p = ruler.drill_check(kind, self.drill(), m.width, m.dpi)
+        if p is None:
+            return ""
+        if p[0] == "overlap":
+            return tr("The holes run into each other: make the distance bigger or the holes smaller.")
+        if p[0] == "wide":
+            return tr("Too wide for the paper: it needs {0} mm across and the print head prints {1} mm. Turn it so "
+                      "the long side runs along the paper.", ruler.mm_text(p[1]), ruler.mm_text(p[2]))
+        return tr("Too long: the holes can span up to {0} mm along the paper.", ruler.MAX_MM)
+
     def ruler_label(self):
-        kind = self.ruler_kind.currentData()
+        kind = self.ruler_kind_key
+        dr = self.drill()
         if kind == "ruler":
             return tr("Ruler {0} mm", self.ruler_mm.value())
         if kind == "grid":
@@ -940,7 +1086,20 @@ class MainWindow(QMainWindow):
             m = self.model()
             w, h = ruler.clamp_rect(self.rect_w.value(), self.rect_h.value(), m.width, m.dpi)
             return tr("Rectangle {0} x {1} mm", ruler.mm_text(w), ruler.mm_text(h))
-        return self.ruler_kind.currentText()
+        if kind == "hole":
+            return tr("Hole Ø{0} mm", ruler.mm_text(dr.d))
+        if kind == "pair":
+            return tr("2 holes {0} mm apart", ruler.mm_text(ruler.spacing(dr.pair, dr.mode, dr.d, 2)))
+        if kind == "row":
+            return tr("{0} holes every {1} mm", dr.count, ruler.mm_text(ruler.spacing(dr.pitch, dr.mode, dr.d, dr.count)))
+        if kind == "corners":
+            return tr("4 holes {0} x {1} mm", ruler.mm_text(ruler.spacing(dr.across, dr.mode, dr.d, 2)),
+                      ruler.mm_text(ruler.spacing(dr.along, dr.mode, dr.d, 2)))
+        if kind == "circle":
+            return tr("{0} holes on Ø{1} mm", dr.bolts, ruler.mm_text(dr.pcd))
+        if kind == "holegrid":
+            return tr("{0} x {1} holes", dr.cols, dr.rows)
+        return tr(self.MEASURE_NAMES[kind])
 
     def _editor(self, widget, *extra):
         w = QWidget()
@@ -1056,7 +1215,12 @@ class MainWindow(QMainWindow):
         s.setValue("doc_look", self.doc_look.currentData())
         s.setValue("mode_key", self.mode())
         if hasattr(self, "ruler_mm"):
-            s.setValue("ruler_kind", self.ruler_kind.currentData())
+            s.setValue("ruler_kind", self.ruler_kind_key)
+            for key, box in self.drill_boxes.items():
+                s.setValue("drill_" + key, box.value())
+            if self.drill_mode.currentData():
+                s.setValue("drill_mode", self.drill_mode.currentData())
+            s.setValue("drill_turn", self.drill_turn.isChecked())
             s.setValue("ruler_mm", self.ruler_mm.value())
             s.setValue("ruler_rect_w", self.rect_w.value())
             s.setValue("ruler_rect_h", self.rect_h.value())
@@ -1082,9 +1246,11 @@ class MainWindow(QMainWindow):
     def mode_changed(self, row):
         key = self.mode()
         self.editors.setCurrentIndex(self.editor_of[key])
-        self.editors.setMaximumHeight({"receipt": 280, "template": 420}.get(key, 200))
+        self.editors.setMaximumHeight({"receipt": 280, "template": 420, "ruler": 440}.get(key, 200))
         if key == "template" and not self.tpl_loaded:
             self.load_templates()
+        if key == "ruler" and not self.measure_loaded:
+            self.load_measure_strip()
         for widget, modes in self.mode_rows.items():
             self.form.setRowVisible(widget, key in modes)
         self.schedule()
@@ -1165,8 +1331,14 @@ class MainWindow(QMainWindow):
             return [(r.image(width), True)] if r else []
         if mode == "ruler":
             m = self.model()
-            return [(ruler.shape_image(self.ruler_kind.currentData(), width, m.dpi, self.ruler_mm.value(),
-                                       (self.rect_w.value(), self.rect_h.value()), self.ruler_measured.value()), True)]
+            problem = self.drill_problem_text()
+            self.drill_problem.setText(problem)
+            self.drill_problem.setVisible(bool(problem))
+            if problem:
+                return []
+            return [(ruler.shape_image(self.ruler_kind_key, width, m.dpi, self.ruler_mm.value(),
+                                       (self.rect_w.value(), self.rect_h.value()), self.ruler_measured.value(),
+                                       self.drill()), True)]
         if mode == "template":
             t = self.tpl_current
             if t is None:

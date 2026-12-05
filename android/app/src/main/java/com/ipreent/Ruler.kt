@@ -132,7 +132,11 @@ object Ruler {
     // Plain geometry like the ruler; only + - * / sqrt on doubles (rounded the same by IEEE in both languages), so
     // the phone prints the same dots as the PC. Keep it line by line in step with ruler.py.
 
-    val KINDS = listOf("ruler", "rectangle", "grid", "holes", "rings", "protractor")
+    val KINDS = listOf("ruler", "rectangle", "grid", "holes", "rings", "protractor",
+        "hole", "pair", "row", "corners", "circle", "holegrid")
+    /** What the Measurements gallery shows, in this order: measuring templates, then drilling guides. */
+    val GALLERY = listOf("measure" to listOf("ruler", "grid", "rectangle", "protractor", "holes", "rings"),
+        "drill" to listOf("hole", "pair", "row", "corners", "circle", "holegrid"))
     const val MIN_SIDE = 5.0
     const val DEFAULT_RECT_W = 40.0
     const val DEFAULT_RECT_H = 60.0
@@ -234,6 +238,65 @@ object Ruler {
                 val p = px[y]
                 for (x in x0..x1) if (ha < 0 || Math.abs(x + 0.5 - cx) >= ha) p[x] = 1
             }
+        }
+
+        /** A solid line across, [thick] rows centred on row y (exact), from dot x0 to x1. */
+        fun hbar(y: Double, x0: Double, x1: Double) {
+            val top = halfUp(y - thick / 2.0)
+            fill(halfUp(x0), top, halfUp(x1), top + thick)
+        }
+
+        /** A solid line along, [thick] dots centred on dot x (exact), from row y0 to y1. */
+        fun vbar(x: Double, y0: Double, y1: Double) {
+            val left = halfUp(x - thick / 2.0)
+            fill(left, halfUp(y0), left + thick, halfUp(y1))
+        }
+
+        /** A thin dashed guide across through row y, from dot x0 to x1. */
+        fun hdash(y: Double, x0: Int, x1: Int) {
+            val row = Math.floor(y).toInt(); val on = r(6); val period = r(12)
+            var x = x0
+            while (x < x1) { fill(x, row, minOf(x + on, x1), row + 1); x += period }
+        }
+
+        /** A thin dashed guide along through dot x, from row y0 to y1. */
+        fun vdash(x: Double, y0: Int, y1: Int) {
+            val col = Math.floor(x).toInt(); val on = r(6); val period = r(12)
+            var y = y0
+            while (y < y1) { fill(col, y, col + 1, minOf(y + on, y1)); y += period }
+        }
+
+        /** A small square on (x dots, y rows), unless it falls within r mm of one of the (x, y, r) in [avoid]. */
+        fun dot(x: Double, y: Double, avoid: List<Triple<Double, Double, Double>> = emptyList()) {
+            for ((ax, ay, ar) in avoid) {
+                val dx = (x - ax) / dpmm; val dy = (y - ay) / k
+                if (dx * dx + dy * dy < ar * ar) return
+            }
+            val px = Math.floor(x).toInt() - thick / 2; val py = Math.floor(y).toInt() - thick / 2
+            fill(px, py, px + thick, py + thick)
+        }
+
+        /** A dotted line, a dot every millimetre, between two points (dots, rows), ends left out. */
+        fun dotted(x0: Double, y0: Double, x1: Double, y1: Double, avoid: List<Triple<Double, Double, Double>> = emptyList()) {
+            val lx = (x1 - x0) / dpmm; val ly = (y1 - y0) / k
+            val n = Math.sqrt(lx * lx + ly * ly).toInt()
+            for (i in 1 until n) dot(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, avoid)
+        }
+
+        /** A hole to drill, centred on (x dots, y rows) exactly: a circle whose line's inner edge is Ø d mm and a cross
+         *  through the centre, reaching ARM mm past the circle. */
+        fun mark(x: Double, y: Double, d: Double) {
+            val line = thick / dpmm
+            ring(x, y, d / 2, d / 2 + line)
+            val reach = d / 2 + line + ARM
+            hbar(y, x - reach * dpmm, x + reach * dpmm)
+            vbar(x, y - reach * k, y + reach * k)
+        }
+
+        /** A plain cross, arm mm each way: the centre of a pattern without a centre hole. */
+        fun cross(x: Double, y: Double, arm: Double) {
+            hbar(y, x - arm * dpmm, x + arm * dpmm)
+            vbar(x, y - arm * k, y + arm * k)
         }
 
         /** A line along the unit vector (ux, uy) from r0 to r1 mm away from (cx, cy), [thick] dots wide. */
@@ -379,15 +442,260 @@ object Ruler {
         }
     }
 
-    /** A measuring template (one of [KINDS]) as rows of 0/1 dots, [width] dots wide. */
+    // ---- Drilling guides (port of ruler.py): holes along the paper (any length) and across it (up to the head) --
+
+    const val ARM = 3.0                    // a hole's cross reaches this far past its circle, mm
+    val MODES = listOf("centres", "edges", "outside", "span")
+    const val MIN_D = 0.5
+    const val MAX_D = 40.0
+
+    /** A size in mm, to 0.1 mm, between lo and hi. */
+    private fun mm(v: Double?, lo: Double, hi: Double): Double {
+        val x = if (v == null || v.isNaN()) lo else v
+        return minOf(maxOf(halfUp(minOf(maxOf(x, -10000.0), 10000.0) * 10) / 10.0, lo), hi)
+    }
+
+    /** Everything the drilling guides (and the hole gauge's range) can be told. Each guide reads only its own. */
+    data class Drill(
+        val d: Double = 6.0,            // hole Ø = the drill bit, mm
+        val edge: Double = 0.0,         // one/two holes, row: from a cut line along the side to the holes; 0 = centred
+        val start: Double = 0.0,        // one/two holes, row: from a cut line across the top to the first hole; 0 = none
+        val mode: String = "centres",   // how pair, pitch, across and along are measured (MODES)
+        val pair: Double = 96.0,        // two holes: the distance (96 mm = a common cabinet handle)
+        val count: Int = 5,             // row: how many holes
+        val pitch: Double = 32.0,       // row: the distance (32 mm = the cabinet shelf-pin system)
+        val across: Double = 30.0,      // four corners: the rectangle
+        val along: Double = 60.0,
+        val centre: Double = 0.0,       // four corners, bolt circle: Ø of a hole in the middle; 0 = none
+        val pcd: Double = 36.0,         // bolt circle: diameter through the hole centres
+        val bolts: Int = 6,
+        val turn: Boolean = false,      // bolt circle: turned half a step
+        val cols: Int = 3,              // hole grid
+        val rows: Int = 4,
+        val stepX: Double = 10.0,
+        val stepY: Double = 10.0,
+        val gaugeFrom: Double = 1.0,    // hole gauge: only the sizes from .. to
+        val gaugeTo: Double = 24.0,
+    ) {
+        fun clamped() = copy(
+            d = mm(d, MIN_D, MAX_D), edge = mm(edge, 0.0, MAX_MM.toDouble()), start = mm(start, 0.0, MAX_MM.toDouble()),
+            mode = if (mode in MODES) mode else "centres", pair = mm(pair, 0.0, MAX_MM.toDouble()),
+            count = count.coerceIn(2, 50), pitch = mm(pitch, 0.0, MAX_MM.toDouble()), across = mm(across, 0.0, MAX_MM.toDouble()),
+            along = mm(along, 0.0, MAX_MM.toDouble()), centre = mm(centre, 0.0, MAX_D), pcd = mm(pcd, 1.0, MAX_MM.toDouble()),
+            bolts = bolts.coerceIn(2, 24), cols = cols.coerceIn(1, 20), rows = rows.coerceIn(1, 50),
+            stepX = mm(stepX, 0.0, MAX_MM.toDouble()), stepY = mm(stepY, 0.0, MAX_MM.toDouble()),
+            gaugeFrom = mm(gaugeFrom, MIN_D, MAX_D), gaugeTo = mm(gaugeTo, MIN_D, MAX_D))
+    }
+
+    /** What the gallery's thumbnails show: small enough that the whole idea fits a square. */
+    val THUMB_DRILL = Drill(d = 5.0, pair = 24.0, count = 4, pitch = 10.0, across = 26.0, along = 22.0, centre = 6.0,
+        pcd = 30.0, bolts = 6, cols = 3, rows = 3, stepX = 12.0, stepY = 10.0, gaugeTo = 10.0)
+
+    /** Centre-to-centre distance between neighbours of n holes of Ø d, from a distance v measured as [mode]. */
+    fun spacing(v: Double, mode: String, d: Double, n: Int) = when (mode) {
+        "edges" -> v + d
+        "outside" -> (v - d) / (n - 1)
+        "span" -> v / (n - 1)
+        else -> v
+    }
+
+    /** The hole gauge's sizes between gaugeFrom and gaugeTo (that one size if none of HOLES is in the range). */
+    fun gaugeSizes(dr: Drill): List<Double> {
+        val lo = minOf(dr.gaugeFrom, dr.gaugeTo); val hi = maxOf(dr.gaugeFrom, dr.gaugeTo)
+        return HOLES.filter { it in lo..hi }.ifEmpty { listOf(lo) }
+    }
+
+    private fun lineCount(kind: String, dr: Drill) = when (kind) { "hole" -> 1; "pair" -> 2; else -> dr.count }
+
+    private fun linePitch(kind: String, dr: Drill) = when (kind) {
+        "hole" -> 0.0
+        "pair" -> spacing(dr.pair, dr.mode, dr.d, 2)
+        else -> spacing(dr.pitch, dr.mode, dr.d, dr.count)
+    }
+
+    /** (width across, length along) in mm that a drilling guide needs; line = the width of a line in mm. */
+    private fun layout(kind: String, dr: Drill, line: Double): Pair<Double, Double> {
+        val rad = dr.d / 2 + line
+        val reach = rad + ARM
+        val rc = if (dr.centre > 0) dr.centre / 2 + line else 0.0
+        return when (kind) {
+            "hole", "pair", "row" -> {
+                val n = lineCount(kind, dr); val pitch = linePitch(kind, dr)
+                val y0 = if (dr.start > 0) dr.start else reach + 1.0
+                Pair(if (dr.edge > 0) 1.0 + dr.edge + rad else 2 * rad, y0 + (n - 1) * pitch + reach + 1.0)
+            }
+            "corners" -> {
+                val a = spacing(dr.across, dr.mode, dr.d, 2); val b = spacing(dr.along, dr.mode, dr.d, 2)
+                Pair(maxOf(a + 2 * rad, 2 * rc), 2 * (reach + 1.0) + b)
+            }
+            "circle" -> Pair(maxOf(dr.pcd + 2 * rad, 2 * rc), dr.pcd + 2 * (reach + 1.0) + 4.0)
+            else -> Pair((dr.cols - 1) * dr.stepX + 2 * rad, 2 * (reach + 1.0) + (dr.rows - 1) * dr.stepY)
+        }
+    }
+
+    /** Why a drilling guide can't be printed as asked: "overlap" (holes run into each other), "wide" (needs [need] mm
+     *  across, the head prints [head]) or "long" (past MAX_MM along). */
+    data class Problem(val code: String, val need: Double = 0.0, val head: Double = 0.0)
+
+    fun drillCheck(kind: String, drill: Drill, width: Int, dpi: Int): Problem? {
+        val dr = drill.clamped()
+        val d = dr.d
+        if ((kind == "pair" || kind == "row") && linePitch(kind, dr) < d) return Problem("overlap")
+        if (kind == "corners") {
+            val a = spacing(dr.across, dr.mode, d, 2); val b = spacing(dr.along, dr.mode, d, 2)
+            if (a < d || b < d || (dr.centre > 0 && Math.sqrt(a * a + b * b) / 2 < (d + dr.centre) / 2)) return Problem("overlap")
+        }
+        if (kind == "circle" && (dr.pcd * Math.sin(Math.PI / dr.bolts) < d || (dr.centre > 0 && dr.pcd / 2 < (d + dr.centre) / 2)))
+            return Problem("overlap")
+        if (kind == "holegrid" && ((dr.cols > 1 && dr.stepX < d) || (dr.rows > 1 && dr.stepY < d))) return Problem("overlap")
+        val head = headMm(width, dpi)
+        val dpmm = Protocol.dotsPerMm(dpi)
+        val (need, length) = layout(kind, dr, maxOf(1, halfUp(2 * dpmm / 8.0)) / dpmm)
+        if (need > head) return Problem("wide", halfUp(need * 10) / 10.0, Math.floor(head * 10) / 10)
+        if (length > MAX_MM + 50) return Problem("long")   // the holes span up to MAX_MM; the margins are < 50 mm
+        return null
+    }
+
+    /** The centre-to-centre distances: across above the first row, along beside the first column, where they fit. */
+    private fun spacingLabels(c: Sheet, xs: List<Double>, ys: List<Double>, rad: Double, across: Double, along: Double) {
+        val t = c.thick
+        if (xs.size >= 2) {
+            val label = mmText(across)
+            if (c.textWidth(label) + 2 * c.r(4) <= xs[1] - xs[0] - 2 * rad * c.dpmm)
+                c.text(label, halfUp((xs[0] + xs[1]) / 2), halfUp(ys[0]) - t - c.r(4) - c.dh / 2)
+        }
+        if (ys.size >= 2) {
+            val label = mmText(along)
+            val tw = c.textWidth(label)
+            if (c.dh + 2 * c.r(4) <= ys[1] - ys[0] - 2 * rad * c.k) {
+                var lx = halfUp(xs[0]) + t + c.r(8) + tw / 2
+                if (lx + tw / 2 > c.w) lx = halfUp(xs[0]) - t - c.r(8) - tw / 2
+                c.text(label, lx, halfUp((ys[0] + ys[1]) / 2))
+            }
+        }
+    }
+
+    /** n holes in a line along the paper, pitch mm apart: one hole, two holes, a row; cut lines with edge / start. */
+    private fun lineHoles(c: Sheet, dr: Drill, n: Int, pitch: Double) {
+        val t = c.thick; val d = dr.d
+        val rad = d / 2 + t / c.dpmm
+        val y0 = if (dr.start > 0) dr.start else rad + ARM + 1.0
+        c.size(c.row(y0 + (n - 1) * pitch + rad + ARM + 1.0) + c.bottom)
+        val side = c.col(1.0)
+        val x = if (dr.edge > 0) side + dr.edge * c.dpmm else c.w / 2.0
+        val ys = List(n) { c.origin + (y0 + it * pitch) * c.k }
+        if (dr.start > 0) c.fill(0, c.origin - t, c.w, c.origin)
+        if (dr.edge > 0) c.fill(side - t, 0, side, c.h)
+        c.vdash(x, if (dr.start > 0) c.origin else 0, c.h)
+        if (n <= 2) for (y in ys) c.hdash(y, if (dr.edge > 0) side else 0, c.w)
+        for (y in ys) c.mark(x, y, d)
+        spacingLabels(c, listOf(x), ys, rad, 0.0, pitch)
+        if (dr.edge > 0) {
+            val label = mmText(dr.edge)
+            val room = x - rad * c.dpmm - side
+            val ly = halfUp(ys[0]) - t - c.r(4) - c.dh / 2
+            if (c.textWidth(label) + 2 * c.r(4) <= room && ly - c.dh / 2 >= (if (dr.start > 0) c.origin else 0) + c.r(2))
+                c.text(label, halfUp(side + room / 2), ly)
+        }
+        if (dr.start > 0) {
+            val label = mmText(dr.start)
+            val tw = c.textWidth(label)
+            val room = ys[0] - rad * c.k - c.origin
+            if (c.dh + 2 * c.r(4) <= room) {
+                var lx = halfUp(x) + t + c.r(8) + tw / 2
+                if (lx + tw / 2 > c.w) lx = halfUp(x) - t - c.r(8) - tw / 2
+                c.text(label, lx, halfUp(c.origin + room / 2))
+            }
+        }
+    }
+
+    /** Four holes on the corners of a rectangle, its outline and diagonals dotted, a hole or a cross in the middle. */
+    private fun corners(c: Sheet, dr: Drill) {
+        val t = c.thick; val d = dr.d
+        val line = t / c.dpmm
+        val rad = d / 2 + line
+        val a = spacing(dr.across, dr.mode, d, 2); val b = spacing(dr.along, dr.mode, d, 2)
+        val y0 = rad + ARM + 1.0
+        c.size(c.row(layout("corners", dr, line).second) + c.bottom)
+        val xc = c.w / 2.0
+        val xs = listOf(xc - a / 2 * c.dpmm, xc + a / 2 * c.dpmm)
+        val ys = listOf(c.origin + y0 * c.k, c.origin + (y0 + b) * c.k)
+        val yc = (ys[0] + ys[1]) / 2
+        val avoid = mutableListOf<Triple<Double, Double, Double>>()
+        for (y in ys) for (x in xs) avoid.add(Triple(x, y, rad + 0.5))
+        if (dr.centre > 0) avoid.add(Triple(xc, yc, dr.centre / 2 + line + 0.5))
+        c.dotted(xs[0], ys[0], xs[1], ys[0], avoid)
+        c.dotted(xs[0], ys[1], xs[1], ys[1], avoid)
+        c.dotted(xs[0], ys[0], xs[0], ys[1], avoid)
+        c.dotted(xs[1], ys[0], xs[1], ys[1], avoid)
+        c.dotted(xs[0], ys[0], xs[1], ys[1], avoid)
+        c.dotted(xs[1], ys[0], xs[0], ys[1], avoid)
+        for (y in ys) for (x in xs) c.mark(x, y, d)
+        if (dr.centre > 0) c.mark(xc, yc, dr.centre) else c.cross(xc, yc, 2.0)
+        spacingLabels(c, xs, ys, rad, a, b)
+    }
+
+    /** bolts holes evenly round a circle of Ø pcd through their centres, the first towards the start of the paper. */
+    private fun boltCircle(c: Sheet, dr: Drill) {
+        val t = c.thick; val d = dr.d; val n = dr.bolts
+        val line = t / c.dpmm
+        val rad = d / 2 + line
+        val rr = dr.pcd / 2
+        val ycMm = rr + rad + ARM + 1.0
+        c.size(c.row(layout("circle", dr, line).second) + c.bottom)
+        val xc = c.w / 2.0; val yc = c.origin + ycMm * c.k
+        val holes = List(n) {
+            val a = (it + (if (dr.turn) 0.5 else 0.0)) * 2 * Math.PI / n
+            Pair(xc + Math.sin(a) * rr * c.dpmm, yc - Math.cos(a) * rr * c.k)
+        }
+        c.hdash(yc, 0, c.w)
+        c.vdash(xc, 0, c.h)
+        val avoid = holes.map { Triple(it.first, it.second, rad + 0.5) }
+        val m = maxOf(24, (Math.PI * dr.pcd / 1.5).toInt())
+        for (j in 0 until m) {
+            val a = j * 2 * Math.PI / m
+            c.dot(xc + Math.sin(a) * rr * c.dpmm, yc - Math.cos(a) * rr * c.k, avoid)
+        }
+        for ((x, y) in holes) c.mark(x, y, d)
+        if (dr.centre > 0) c.mark(xc, yc, dr.centre) else c.cross(xc, yc, 2.0)
+        val label = mmText(dr.pcd)
+        val tw = c.textWidth(label)
+        c.text(label, halfUp(xc) + t + c.r(8) + tw / 2, c.row(ycMm + rr + rad + ARM + 1.0) + c.dh / 2)
+    }
+
+    /** cols × rows holes, stepX apart across and stepY along (centre to centre), centred across. */
+    private fun holeGrid(c: Sheet, dr: Drill) {
+        val t = c.thick; val d = dr.d
+        val rad = d / 2 + t / c.dpmm
+        val y0 = rad + ARM + 1.0
+        c.size(c.row(layout("holegrid", dr, t / c.dpmm).second) + c.bottom)
+        val xs = List(dr.cols) { c.w / 2.0 + (it - (dr.cols - 1) / 2.0) * dr.stepX * c.dpmm }
+        val ys = List(dr.rows) { c.origin + (y0 + it * dr.stepY) * c.k }
+        for (y in ys) for (x in xs) c.mark(x, y, d)
+        spacingLabels(c, xs, ys, rad, dr.stepX, dr.stepY)
+    }
+
+    /** What the Measurements gallery shows for a kind (ruler.thumb_rows): short lengths and THUMB_DRILL; when still
+     *  more than twice as long as wide, only its start, 1.25 widths long. */
+    fun thumbRows(kind: String, width: Int, dpi: Int): List<ByteArray> {
+        val rs = shapeRows(kind, width, dpi, 30, 36.0, 30.0, DEFAULT_MEASURED, THUMB_DRILL)
+        return if (rs.size <= 2 * width) rs else rs.subList(0, halfUp(width * 1.25))
+    }
+
+    /** A measuring template or drilling guide (one of [KINDS]) as rows of 0/1 dots, [width] dots wide. */
     fun shapeRows(kind: String, width: Int, dpi: Int, lengthMm: Int = DEFAULT_MM, rectW: Double = DEFAULT_RECT_W,
-                  rectH: Double = DEFAULT_RECT_H, measured: Double = DEFAULT_MEASURED): List<ByteArray> {
+                  rectH: Double = DEFAULT_RECT_H, measured: Double = DEFAULT_MEASURED, drill: Drill = Drill()): List<ByteArray> {
         if (kind == "ruler") return rows(width, dpi, lengthMm, measured)
         val c = Sheet(width, dpi, measured)
+        val dr = drill.clamped()
         when (kind) {
+            "hole", "pair", "row" -> lineHoles(c, dr, lineCount(kind, dr), linePitch(kind, dr))
+            "corners" -> corners(c, dr)
+            "circle" -> boltCircle(c, dr)
+            "holegrid" -> holeGrid(c, dr)
             "rectangle" -> { val (w, h) = clampRect(rectW, rectH, width, dpi); rectangle(c, w, h) }
             "grid" -> grid(c, clampLength(lengthMm))
-            "holes" -> circles(c, HOLES.map { it to listOf(mmText(it)) })
+            "holes" -> circles(c, gaugeSizes(dr).map { it to listOf(mmText(it)) })
             "rings" -> circles(c, RING_SIZES.map { us ->
                 ringDiameter(us) to listOf("US " + mmText(us), "EU " + halfUp(Math.PI * ringDiameter(us)))
             })

@@ -20,8 +20,8 @@
     <string name="tool_code_blurb">Enlaces, etiquetas y códigos de producto</string>
     <string name="tool_banner">Letrero</string>
     <string name="tool_banner_blurb">Texto grande a lo largo del papel</string>
-    <string name="tool_ruler">Regla</string>
-    <string name="tool_ruler_blurb">Milímetros, cuadrícula, galgas, transportador</string>
+    <string name="tool_ruler">Mediciones</string>
+    <string name="tool_ruler_blurb">Regla, galgas, guías para taladrar</string>
 
     <!-- Navegación -->
     <string name="nav_create">Crear</string>
@@ -186,7 +186,7 @@
     <string name="ruler_rect_range">%1$s a %2$s mm</string>
     <string name="ruler_help_grid">Papel milimetrado a todo el ancho del cabezal: líneas punteadas cada milímetro, continuas cada 5 mm, gruesas y numeradas cada centímetro.</string>
     <string name="ruler_help_rectangle">Bordes exteriores de esta medida exacta, con una cruz al centro: para cortar, trazar o comprobar una medida. Hasta %1$s mm a lo ancho (el cabezal) y cualquier largo a lo largo del papel.</string>
-    <string name="ruler_help_holes">Círculos de 1 a 24 mm para brocas, pernos (M6 = 6 mm), pasadores y tubos: el blanco dentro de la línea es la medida; apoya la pieza encima y busca el círculo que cubre justo.</string>
+    <string name="ruler_help_holes">Círculos para brocas, pernos (M6 = 6 mm), pasadores y tubos, de 1 a 24 mm o solo las medidas que elijas: el blanco dentro de la línea es la medida; apoya la pieza encima y busca el círculo que cubre justo.</string>
     <string name="ruler_help_rings">Apoya sobre los círculos un anillo que te quede bien: el correcto llena justo el blanco dentro de la línea. Cada uno muestra su talla US y su talla EU (la circunferencia interior en mm).</string>
     <string name="ruler_help_protractor">Un transportador de media vuelta: pon el vértice en el centro y un lado sobre el borde recto, y lee el ángulo donde el otro lado cruza la escala. Una marca por grado.</string>
     <string name="job_grid">cuadrícula %1$d mm</string>
@@ -194,6 +194,55 @@
     <string name="job_holes">galga de agujeros y pernos</string>
     <string name="job_rings">medidor de anillos</string>
     <string name="job_protractor">transportador</string>
+    <string name="measure_section_measure">Medir</string>
+    <string name="measure_section_drill">Guías para taladrar</string>
+    <string name="ruler_kind_hole">Un agujero</string>
+    <string name="ruler_kind_pair">Dos agujeros</string>
+    <string name="ruler_kind_row">Fila de agujeros</string>
+    <string name="ruler_kind_corners">Cuatro esquinas</string>
+    <string name="ruler_kind_circle">Círculo de pernos</string>
+    <string name="ruler_kind_holegrid">Matriz de agujeros</string>
+    <string name="drill_d">Ø del agujero</string>
+    <string name="drill_d_hint">La broca, de %1$s a %2$s mm</string>
+    <string name="drill_edge">Desde el costado</string>
+    <string name="drill_edge_hint">0 = centrado</string>
+    <string name="drill_start">Desde arriba</string>
+    <string name="drill_start_hint">0 = sin línea</string>
+    <string name="drill_distance">Distancia</string>
+    <string name="drill_count">Agujeros</string>
+    <string name="drill_count_range">%1$d a %2$d</string>
+    <string name="drill_across">A lo ancho</string>
+    <string name="drill_along">A lo largo</string>
+    <string name="drill_centre">Ø agujero central</string>
+    <string name="drill_centre_hint">0 = ninguno</string>
+    <string name="drill_pcd">Ø del círculo</string>
+    <string name="drill_pcd_hint">Por los centros de los agujeros</string>
+    <string name="drill_turn">Girar medio paso</string>
+    <string name="drill_cols">Columnas</string>
+    <string name="drill_rows">Filas</string>
+    <string name="drill_step_x">Separación a lo ancho</string>
+    <string name="drill_step_y">Separación a lo largo</string>
+    <string name="drill_mode_centres">Entre centros</string>
+    <string name="drill_mode_edges">Espacio entre bordes</string>
+    <string name="drill_mode_outside">Bordes exteriores</string>
+    <string name="drill_mode_span">Del primer al último centro</string>
+    <string name="gauge_from">Desde Ø</string>
+    <string name="gauge_to">Hasta Ø</string>
+    <string name="drill_overlap">Los agujeros se topan: aumenta la distancia o achica los agujeros.</string>
+    <string name="drill_wide">Demasiado ancho para el papel: necesita %1$s mm a lo ancho y el cabezal imprime %2$s mm. Gíralo para que el lado largo vaya a lo largo del papel.</string>
+    <string name="drill_long">Demasiado largo: los agujeros pueden abarcar hasta %1$d mm a lo largo del papel.</string>
+    <string name="ruler_help_hole">Pégalo donde va el agujero y taladra sobre la cruz: el blanco dentro del círculo es la medida de la broca. Para ubicarlo desde un borde o una esquina, indica la distancia desde el costado o desde arriba, corta por esa línea continua y apóyala contra el borde.</string>
+    <string name="ruler_help_pair">Dos agujeros a lo largo del papel, a cualquier distancia: manillas de muebles (64, 96, 128, 160, 192 mm entre centros), toalleros, soportes de repisa, colgadores de cuadros. Mide entre centros, el espacio entre los agujeros o sus bordes exteriores; el número impreso es siempre entre centros. Nivela la línea punteada.</string>
+    <string name="ruler_help_row">Agujeros a la misma distancia a lo largo del papel: soportes de repisa (agujeros de 5 mm cada 32 mm), ganchos, colgadores. Indica la distancia entre vecinos, o el largo del primer al último centro y se reparte en partes iguales.</string>
+    <string name="ruler_help_corners">Cuatro agujeros en las esquinas de un rectángulo, con un quinto opcional al centro: cajas eléctricas, ventiladores chicos (uno de 40 mm: 32 mm), placas de montaje, patas. Las diagonales punteadas se cruzan en el centro. El lado corto va a lo ancho del papel y el largo, a lo largo.</string>
+    <string name="ruler_help_circle">Agujeros repartidos en un círculo medido por sus centros (el PCD): bridas, lámparas redondas, parlantes, bases giratorias. Agujero central opcional; girar medio paso deja un espacio en vez de un agujero sobre la línea central.</string>
+    <string name="ruler_help_holegrid">Filas y columnas de agujeros, entre centros: tableros perforados, paneles, paneles de LED e interruptores.</string>
+    <string name="job_hole">agujero Ø%1$s mm</string>
+    <string name="job_pair">2 agujeros a %1$s mm</string>
+    <string name="job_row">%1$d agujeros cada %2$s mm</string>
+    <string name="job_corners">4 agujeros %1$s × %2$s mm</string>
+    <string name="job_circle">%1$d agujeros en Ø%2$s mm</string>
+    <string name="job_holegrid">%1$d × %2$d agujeros</string>
     <string name="code_barcode">Código de barras</string>
     <string name="code_content">Enlace o texto</string>
     <string name="code_caption">Leyenda (opcional)</string>

@@ -586,3 +586,32 @@ Robolectric test (home, busy home, tool screen, printer sheet, busy dialog, queu
 - [ ] Print the rectangle 40 × 60 and the hole gauge on the SC03h and measure them with a caliper (across: dots;
   along: feed). Check that 1-1.5 mm holes are still readable.
 - [ ] Ring sizer: compare with a real ring of known size.
+
+## 2026-12-05
+- **Ruler → Measurements, with drilling guides.** The user asked to rename the tool (*Measurements* / *Mediciones*),
+  to open it on a gallery of thumbnails like Templates (no sliding chip menu; the key stays `ruler` so usage, prefs and
+  the CLI command keep working), to let the hole gauge print only chosen sizes, and to research useful drilling
+  templates to tape on a wall: separate thumbnails rather than one screen with everything.
+- Research (maker/vendor sources): printable drilling jigs are almost all centre-to-centre (cabinet pulls: 64, 96,
+  128, 160, 192, 224, 256 mm, US 3"/3-3/4"; manufacturers say print at 100 % and check with a ruler); parametric jigs
+  offer horizontal/vertical/grid layouts and holes positioned from an edge with a reference fence; electrical boxes
+  use fixed spacings (71 mm German double box); Euro cup hinges ≈ 35 mm cup 22-22.5 mm from the door edge, screws 45 mm
+  apart 9.5 mm further in, but brands differ (not added: too brand-specific to trust on paper). 32 mm system for shelf
+  pins (5 mm holes); 37 mm from the front edge is common knowledge, not confirmed by the sources.
+- Chosen guides: one hole (centred or from a side/top cut line = corner), two holes, row (pitch or first-to-last
+  span), four corners (+ optional centre = 5 holes), bolt circle (PCD, N, centre hole, half-step turn), hole grid.
+  Distances by centres, gap between edges, outside edges or span; labels always print centre to centre. A hole =
+  circle (inner edge = bit) + 2-dot cross on the exact centre (not rounded to a dot), reaching 3 mm past the circle.
+  Dashed/dotted guides help level or square the strip. Across is limited to the head (48 mm on 58 mm paper): the
+  apps say "too wide, turn it" (`drill_check`); wider patterns (VESA, 60 mm boxes) need two strips; not built.
+- Same rules as before for Python ↔ Kotlin: only IEEE operations plus sin/cos (bolt circle and its dotted circle);
+  the Kotlin hashes matched on the first run (RulerTest 11/11).
+- Checked: pytest (only `test_system_language_is_used_unless_a_choice_was_made` fails on Windows, also on a clean
+  HEAD), Android `testDebugUnitTest assembleRelease` (with JDK 21 from `~/.jdks`; Gradle installed build-tools 34 and
+  platform 35 into the local SDK), the Windows Measurements mode offscreen through all 12 kinds, the CLI in English and
+  Spanish, the Android gallery and two editors through a temporary Robolectric test (reverted). The Android preview now
+  aligns long prints to the top (it showed their middle).
+
+### Open
+- [ ] Print the two-hole guide at 128 mm and a bolt circle on the SC03h and check the crosses with a caliper.
+- [ ] Wider-than-head patterns (VESA 75/100, 60 mm electrical boxes): two strips with a squaring check?

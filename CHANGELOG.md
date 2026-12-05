@@ -2,6 +2,30 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
+## Unreleased
+**Ruler is now Measurements** (*Mediciones* in Spanish), and it opens on a gallery of thumbnails like Templates, in two
+groups: *Measure* and *Drilling guides*. Tap one to set its sizes over the exact preview; back returns to the gallery.
+
+**Drilling guides**: tape the strip on and drill through the crosses. The white inside each circle is the bit's size.
+- **One hole**: centred, or a set distance from the side and/or the top; a solid cut line marks that edge, so you can
+  trim the paper and butt it against the edge or corner of the board (`ipreent ruler hole 8 --edge 20 --start 15`).
+- **Two holes**: any distance apart along the paper, for cabinet handles (64, 96, 128, 160, 192 mm), towel rails,
+  shelf brackets (`ipreent ruler pair 4 128`).
+- **Row of holes**: evenly spaced, by the distance between neighbours or by the length from the first centre to the
+  last, for shelf pins (5 mm every 32 mm), hooks, pegs (`ipreent ruler row 5 4 32 --edge 37`).
+- **Four corners**: the corners of a rectangle, with an optional fifth hole in the middle, dotted outline and
+  diagonals (`ipreent ruler corners 4 32 32 --centre 20`).
+- **Bolt circle**: N holes on a circle measured through their centres (PCD), optional centre hole, can be turned half a
+  step (`ipreent ruler circle 5 40 6`).
+- **Hole grid**: columns × rows (`ipreent ruler holegrid 3 4 3 10 10`).
+- Distances can be measured between centres, across the gap between the holes, over their outside edges or from the
+  first centre to the last (`--mode`); the printed numbers are always centre to centre. The apps say so when holes
+  would overlap or the pattern doesn't fit across the paper.
+
+**Hole & bolt gauge**: print only the sizes you need (`ipreent ruler holes 3 10`).
+
+The Android preview of a long print now shows its start instead of its middle.
+
 ## v0.10.0
 **Downloads**
 - `iPreent-v0.10.0.apk`: Android app (Android 8+). Installs over v0.9.0. Also available through Obtainium (see README).

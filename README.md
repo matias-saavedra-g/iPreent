@@ -59,15 +59,21 @@ These printers don't show that they're working unless you look at the paper slot
   the data, seconds before the paper stops. A print therefore stays *printing*, with its countdown, until its
   estimated time is up, even if the printer already says it's free; only then is it *printed* and the next job
   starts (in every app, and for other programs waiting on the printer).
-- **Ruler** (every app): a millimetre ruler along the paper, 1 to 100 cm, with a scale across the paper too. Each tick
+- **Measurements** (every app; `ipreent ruler` on the command line): a gallery of thumbnails, like Templates. A millimetre ruler along the paper, 1 to 100 cm, with a scale across the paper too. Each tick
   is placed on its own, so it stays within 1/16 mm however long it is. To measure the real speed, film the paper
   coming out: the big centimetre numbers and the timing track (blocks that switch every millimetre) let you count
   millimetres between two frames, and speed = mm ÷ (frames ÷ frame rate). If a printed 100 mm measures differently
   on a good ruler, enter what you read (*A printed 100 mm measures*; `ipreent settings ruler-100mm 98.5`).
   The same tool prints **measuring templates**, just as accurate: a **grid** (graph paper, any length), a **rectangle**
   of any size up to the print head across (48 mm on 58 mm paper) and a metre along, a **hole & bolt gauge** (circles
-  of 1 to 24 mm), a **ring sizer** (US 3 to 13 with EU sizes) and a **protractor**. On circles, the white inside the
-  line is the size.
+  of 1 to 24 mm, or only the sizes you pick), a **ring sizer** (US 3 to 13 with EU sizes) and a **protractor**. On
+  circles, the white inside the line is the size.
+  **Drilling guides** to tape on a wall or a board and drill through the crosses: **one hole** (centred, or a set
+  distance from a side and/or the top, with a cut line to butt against the edge), **two holes** (handles, rails,
+  brackets), a **row** of evenly spaced holes (shelf pins, hooks), **four corners** (optionally a fifth in the middle),
+  a **bolt circle** (N holes on a PCD, optional centre hole) and a **hole grid**. Distances can be measured between
+  centres, across the gap between the holes, over their outside edges or from the first centre to the last; the
+  printed numbers are centre to centre. Holes go any length along the paper and up to the print head across.
 - **Debug settings** change the speed the estimates use, only to test another figure (on Android they also hold the
   **Language** override): on Android tap the
   printer's name in the printer sheet 7 times; on Windows hold **Shift** while opening the printer menu
@@ -161,7 +167,8 @@ ipreent queue --watch               # what is printing (here or in the Windows a
 ipreent settings darkness darker    # default darkness; `ipreent settings` lists all settings and printer details
 ipreent bench                       # time short strips at 3 darkness levels to measure the real speed
 ipreent ruler 150                   # a 15 cm millimetre ruler (film it printing to measure the speed)
-ipreent ruler rect 30 50            # measuring templates: grid [MM], rect W H, holes, rings, protractor
+ipreent ruler rect 30 50            # measuring templates: grid [MM], rect W H, holes [FROM TO], rings, protractor
+ipreent ruler pair 4 128            # drilling guides: hole, pair, row, corners, circle, holegrid (ipreent ruler -h)
 ipreent receipt -b "My shop" -i "Coffee" 1800 2 -i "Bread" 1.200   # see Receipts below
 ipreent template                    # cute designs: hearts, frames, lists, cards, tags, Christmas (docs/TEMPLATES.md)
 ipreent template big-heart "Te quiero"              # print one with your text

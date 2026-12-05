@@ -705,7 +705,8 @@ private fun Preview(bmp: Bitmap?, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().background(Color(0xFFE6E6E1)).padding(12.dp), contentAlignment = Alignment.TopCenter) {
         if (bmp == null) Text(stringResource(R.string.preview_empty), color = Color.Gray, modifier = Modifier.padding(32.dp))
         else Image(bmp.asImageBitmap(), null, Modifier.widthIn(max = 384.dp).fillMaxWidth().background(Color.White)
-            .border(1.dp, Color(0xFFCCCCCC)), contentScale = ContentScale.FillWidth, filterQuality = FilterQuality.None)
+            .border(1.dp, Color(0xFFCCCCCC)), alignment = Alignment.TopCenter,   // a long print shows its start
+            contentScale = ContentScale.FillWidth, filterQuality = FilterQuality.None)
     }
 }
 
@@ -849,20 +850,144 @@ private fun BannerTab(print: (Job) -> Unit) {
     }
 }
 
-/** Ruler and measuring templates (Ruler.kt): ruler, grid, rectangle, hole & bolt gauge, ring sizer, protractor. The
- *  template, its sizes and the feed correction (what a printed 100 mm measured) are remembered in SharedPreferences
- *  `ruler` (`kind`, `mm`, `rect_w`, `rect_h`, `measured_100mm`). */
+/** Measurements (Ruler.kt): a gallery of thumbnails in two sections, measuring templates and drilling guides, then
+ *  the chosen one's fields over an exact preview; back returns to the gallery. Everything typed is remembered in
+ *  SharedPreferences `ruler`: `mm`, `rect_w`, `rect_h`, `measured_100mm` and one string per drilling field
+ *  (`drill_<field>`, see [DRILL_FIELDS]). */
 @Composable
 private fun RulerTab(print: (Job) -> Unit) {
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    val kind = chosen
+    if (kind == null) MeasureGallery { chosen = it }
+    else {
+        BackHandler { chosen = null }
+        MeasureEditor(kind, print)
+    }
+}
+
+@StringRes
+private fun measureName(kind: String) = when (kind) {
+    "grid" -> R.string.ruler_kind_grid
+    "rectangle" -> R.string.ruler_kind_rectangle
+    "holes" -> R.string.ruler_kind_holes
+    "rings" -> R.string.ruler_kind_rings
+    "protractor" -> R.string.ruler_kind_protractor
+    "hole" -> R.string.ruler_kind_hole
+    "pair" -> R.string.ruler_kind_pair
+    "row" -> R.string.ruler_kind_row
+    "corners" -> R.string.ruler_kind_corners
+    "circle" -> R.string.ruler_kind_circle
+    "holegrid" -> R.string.ruler_kind_holegrid
+    else -> R.string.ruler_kind_ruler
+}
+
+/** Gallery thumbnails of the measuring kinds, made once per run and printer width. */
+private object MeasureThumbs {
+    private val cache = HashMap<String, Bitmap>()
+    @Synchronized fun get(kind: String, width: Int, dpi: Int): Bitmap =
+        cache.getOrPut("$kind/$width/$dpi") { Imaging.preview(Ruler.thumbRows(kind, width, dpi), width) }
+}
+
+@Composable
+private fun MeasureGallery(pick: (String) -> Unit) {
+    val width = Printers.width
+    val dpi = Printers.model().dpi
+    LazyVerticalGrid(GridCells.Adaptive(150.dp), contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        for ((section, kinds) in Ruler.GALLERY) {
+            item(key = "section/$section", span = { GridItemSpan(maxLineSpan) }) {
+                Text(stringResource(if (section == "drill") R.string.measure_section_drill else R.string.measure_section_measure),
+                    Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            }
+            items(kinds, key = { it }) { kind ->
+                val thumb by produceState<Bitmap?>(null, kind, width, dpi) {
+                    value = withContext(Dispatchers.Default) { MeasureThumbs.get(kind, width, dpi) }
+                }
+                val name = stringResource(measureName(kind))
+                Card(onClick = { pick(kind) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+                    Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp).clip(MaterialTheme.shapes.small).background(Color.White),
+                        contentAlignment = Alignment.Center) {
+                        thumb?.let { Image(it.asImageBitmap(), name, Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit) }
+                            ?: CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                    }
+                    Text(name, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp), style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+/** A drilling field: its key (SharedPreferences `drill_<key>`), label, whether it is a count, its range, a hint. */
+private class DrillField(val key: String, @StringRes val label: Int, val lo: Double, val hi: Double,
+                         val count: Boolean = false, @StringRes val hint: Int? = null)
+
+private val DRILL_FIELDS = listOf(
+    DrillField("d", R.string.drill_d, Ruler.MIN_D, Ruler.MAX_D, hint = R.string.drill_d_hint),
+    DrillField("pair", R.string.drill_distance, 0.0, Ruler.MAX_MM.toDouble()),
+    DrillField("count", R.string.drill_count, 2.0, 50.0, count = true, hint = R.string.drill_count_range),
+    DrillField("pitch", R.string.drill_distance, 0.0, Ruler.MAX_MM.toDouble()),
+    DrillField("across", R.string.drill_across, 0.0, Ruler.MAX_MM.toDouble()),
+    DrillField("along", R.string.drill_along, 0.0, Ruler.MAX_MM.toDouble()),
+    DrillField("pcd", R.string.drill_pcd, 1.0, Ruler.MAX_MM.toDouble(), hint = R.string.drill_pcd_hint),
+    DrillField("bolts", R.string.drill_count, 2.0, 24.0, count = true, hint = R.string.drill_count_range),
+    DrillField("cols", R.string.drill_cols, 1.0, 20.0, count = true, hint = R.string.drill_count_range),
+    DrillField("rows", R.string.drill_rows, 1.0, 50.0, count = true, hint = R.string.drill_count_range),
+    DrillField("step_x", R.string.drill_step_x, 0.0, Ruler.MAX_MM.toDouble()),
+    DrillField("step_y", R.string.drill_step_y, 0.0, Ruler.MAX_MM.toDouble()),
+    DrillField("centre", R.string.drill_centre, 0.0, Ruler.MAX_D, hint = R.string.drill_centre_hint),
+    DrillField("edge", R.string.drill_edge, 0.0, Ruler.MAX_MM.toDouble(), hint = R.string.drill_edge_hint),
+    DrillField("start", R.string.drill_start, 0.0, Ruler.MAX_MM.toDouble(), hint = R.string.drill_start_hint),
+    DrillField("gauge_from", R.string.gauge_from, Ruler.MIN_D, Ruler.MAX_D),
+    DrillField("gauge_to", R.string.gauge_to, Ruler.MIN_D, Ruler.MAX_D),
+).associateBy { it.key }
+
+/** Which drilling fields each kind shows, in order, and which ways of measuring it offers. */
+private val KIND_FIELDS = mapOf(
+    "holes" to listOf("gauge_from", "gauge_to"),
+    "hole" to listOf("d", "edge", "start"),
+    "pair" to listOf("d", "pair", "edge", "start"),
+    "row" to listOf("d", "count", "pitch", "edge", "start"),
+    "corners" to listOf("d", "centre", "across", "along"),
+    "circle" to listOf("d", "centre", "pcd", "bolts"),
+    "holegrid" to listOf("d", "cols", "rows", "step_x", "step_y"),
+)
+private val KIND_MODES = mapOf(
+    "pair" to listOf("centres", "edges", "outside"),
+    "row" to listOf("centres", "span", "outside", "edges"),
+    "corners" to listOf("centres", "edges", "outside"),
+)
+
+private fun drillDefault(key: String): String {
+    val d = Ruler.Drill()
+    return when (key) {
+        "count" -> d.count.toString(); "bolts" -> d.bolts.toString(); "cols" -> d.cols.toString(); "rows" -> d.rows.toString()
+        else -> Ruler.mmText(when (key) {
+            "d" -> d.d; "edge" -> d.edge; "start" -> d.start; "pair" -> d.pair; "pitch" -> d.pitch; "across" -> d.across
+            "along" -> d.along; "centre" -> d.centre; "pcd" -> d.pcd; "step_x" -> d.stepX; "step_y" -> d.stepY
+            "gauge_from" -> d.gaugeFrom; else -> d.gaugeTo
+        })
+    }
+}
+
+@Composable
+private fun MeasureEditor(kind: String, print: (Job) -> Unit) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("ruler", Context.MODE_PRIVATE) }
-    var kind by remember { mutableStateOf(prefs.getString("kind", "ruler")?.takeIf { it in Ruler.KINDS } ?: "ruler") }
     var length by remember { mutableStateOf(prefs.getInt("mm", Ruler.DEFAULT_MM).toString()) }
     fun mmField(key: String, default: Double) = Ruler.mmText(prefs.getFloat(key, default.toFloat()).toDouble())
     var rectW by remember { mutableStateOf(mmField("rect_w", Ruler.DEFAULT_RECT_W)) }
     var rectH by remember { mutableStateOf(mmField("rect_h", Ruler.DEFAULT_RECT_H)) }
     var measured by remember { mutableStateOf(prefs.getFloat("measured_100mm", Ruler.DEFAULT_MEASURED.toFloat()).toDouble().let {
         if (it == Ruler.DEFAULT_MEASURED) "" else "%.1f".format(java.util.Locale.ROOT, it) }) }
+    val texts = remember { mutableStateMapOf<String, String>().apply {
+        DRILL_FIELDS.keys.forEach { put(it, prefs.getString("drill_$it", null) ?: drillDefault(it)) }
+    } }
+    var mode by remember { mutableStateOf(prefs.getString("drill_mode", "centres") ?: "centres") }
+    var turn by remember { mutableStateOf(prefs.getBoolean("drill_turn", false)) }
+    val modes = KIND_MODES[kind].orEmpty()
+    val kindMode = if (mode in modes) mode else "centres"
+
     val dpi = Printers.model().dpi
     val head = Math.floor(Ruler.headMm(Printers.width, dpi) * 10) / 10
     val mm = length.toIntOrNull()?.takeIf { it in Ruler.MIN_MM..Ruler.MAX_MM }
@@ -870,57 +995,110 @@ private fun RulerTab(print: (Job) -> Unit) {
     val h = rectH.replace(',', '.').toDoubleOrNull()?.takeIf { it in Ruler.MIN_SIDE..Ruler.MAX_MM.toDouble() }
     val m100 = measured.replace(',', '.').toDoubleOrNull()
     val correction = if (measured.isBlank()) Ruler.DEFAULT_MEASURED else m100?.takeIf { it in Ruler.MIN_MEASURED..Ruler.MAX_MEASURED }
-    LaunchedEffect(kind, mm, w, h, correction) {
+    /** A drilling field's value, or null when it isn't a number in its range. */
+    fun value(key: String): Double? {
+        val f = DRILL_FIELDS.getValue(key)
+        val t = texts[key].orEmpty().replace(',', '.')
+        val v = (if (f.count) t.toIntOrNull()?.toDouble() else t.toDoubleOrNull()) ?: return null
+        return v.takeIf { it in f.lo..f.hi }
+    }
+    val shown = KIND_FIELDS[kind].orEmpty()
+    val fieldsOk = shown.all { value(it) != null }
+    fun num(key: String) = value(key) ?: drillDefault(key).toDouble()
+    val drill = Ruler.Drill(d = num("d"), edge = num("edge"), start = num("start"), mode = kindMode, pair = num("pair"),
+        count = num("count").toInt(), pitch = num("pitch"), across = num("across"), along = num("along"),
+        centre = num("centre"), pcd = num("pcd"), bolts = num("bolts").toInt(), turn = turn, cols = num("cols").toInt(),
+        rows = num("rows").toInt(), stepX = num("step_x"), stepY = num("step_y"), gaugeFrom = num("gauge_from"),
+        gaugeTo = num("gauge_to"))
+    val problem = if (kind in KIND_FIELDS && kind != "holes" && fieldsOk) Ruler.drillCheck(kind, drill, Printers.width, dpi) else null
+    LaunchedEffect(mm, w, h, correction, texts.toMap(), mode, turn) {
         prefs.edit().apply {
-            putString("kind", kind)
             mm?.let { putInt("mm", it) }; w?.let { putFloat("rect_w", it.toFloat()) }; h?.let { putFloat("rect_h", it.toFloat()) }
             correction?.let { putFloat("measured_100mm", it.toFloat()) }
+            texts.forEach { (k, v) -> if (value(k) != null) putString("drill_$k", v) }
+            putString("drill_mode", mode); putBoolean("drill_turn", turn)
         }.apply()
     }
-    val ready = correction != null && when (kind) { "ruler", "grid" -> mm != null; "rectangle" -> w != null && h != null; else -> true }
-    val rows = rememberRows(kind, mm, w, h, correction, dpi) { width ->
+    val ready = correction != null && problem == null && fieldsOk && when (kind) {
+        "ruler", "grid" -> mm != null; "rectangle" -> w != null && h != null; else -> true }
+    val rows = rememberRows(kind, mm, w, h, correction, dpi, drill, ready) { width ->
         if (ready) Ruler.shapeRows(kind, width, dpi, mm ?: Ruler.DEFAULT_MM, w ?: Ruler.DEFAULT_RECT_W, h ?: Ruler.DEFAULT_RECT_H,
-            correction ?: Ruler.DEFAULT_MEASURED) else null
+            correction ?: Ruler.DEFAULT_MEASURED, drill) else null
     }
-    val kinds = listOf("ruler" to R.string.ruler_kind_ruler, "grid" to R.string.ruler_kind_grid,
-        "rectangle" to R.string.ruler_kind_rectangle, "holes" to R.string.ruler_kind_holes,
-        "rings" to R.string.ruler_kind_rings, "protractor" to R.string.ruler_kind_protractor)
-    val help = when (kind) {
-        "grid" -> stringResource(R.string.ruler_help_grid)
-        "rectangle" -> stringResource(R.string.ruler_help_rectangle, Ruler.mmText(head))
-        "holes" -> stringResource(R.string.ruler_help_holes)
-        "rings" -> stringResource(R.string.ruler_help_rings)
-        "protractor" -> stringResource(R.string.ruler_help_protractor)
-        else -> stringResource(R.string.ruler_help)
-    }
+    val help = stringResource(when (kind) {
+        "grid" -> R.string.ruler_help_grid; "rectangle" -> R.string.ruler_help_rectangle; "holes" -> R.string.ruler_help_holes
+        "rings" -> R.string.ruler_help_rings; "protractor" -> R.string.ruler_help_protractor; "hole" -> R.string.ruler_help_hole
+        "pair" -> R.string.ruler_help_pair; "row" -> R.string.ruler_help_row; "corners" -> R.string.ruler_help_corners
+        "circle" -> R.string.ruler_help_circle; "holegrid" -> R.string.ruler_help_holegrid; else -> R.string.ruler_help
+    }, Ruler.mmText(head))
     val decimal = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+    val number = KeyboardOptions(keyboardType = KeyboardType.Number)
+
+    @Composable
+    fun DrillInput(key: String, modifier: Modifier) {
+        val f = DRILL_FIELDS.getValue(key)
+        OutlinedTextField(texts[key].orEmpty(), { texts[key] = it.take(6) }, modifier,
+            label = { Text(stringResource(f.label)) }, suffix = if (f.count) null else ({ Text("mm") }), singleLine = true,
+            isError = value(key) == null, keyboardOptions = if (f.count) number else decimal,
+            supportingText = if (f.hint == null) null else ({
+                Text(when (f.hint) {
+                    R.string.drill_d_hint -> stringResource(f.hint, Ruler.mmText(f.lo), Ruler.mmText(f.hi))
+                    R.string.drill_count_range -> stringResource(f.hint, f.lo.toInt(), f.hi.toInt())
+                    else -> stringResource(f.hint)
+                }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }))
+    }
+
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+            Text(stringResource(measureName(kind)), Modifier.padding(start = 16.dp, top = 4.dp), style = MaterialTheme.typography.titleMedium)
+            if (modes.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                kinds.forEach { (k, label) -> FilterChip(kind == k, { kind = k }, { Text(stringResource(label)) }) }
-            }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                when (kind) {
-                    "ruler", "grid" -> OutlinedTextField(length, { length = it.filter(Char::isDigit).take(4) }, Modifier.weight(1f),
-                        label = { Text(stringResource(R.string.ruler_length)) }, suffix = { Text("mm") }, singleLine = true,
-                        isError = mm == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        supportingText = { Text(stringResource(R.string.ruler_length_range, Ruler.MIN_MM, Ruler.MAX_MM)) })
-                    "rectangle" -> {
-                        OutlinedTextField(rectW, { rectW = it.take(6) }, Modifier.weight(1f),
-                            label = { Text(stringResource(R.string.ruler_rect_w)) }, suffix = { Text("mm") }, singleLine = true,
-                            isError = w == null, keyboardOptions = decimal,
-                            supportingText = { Text(stringResource(R.string.ruler_rect_range, Ruler.mmText(Ruler.MIN_SIDE), Ruler.mmText(head))) })
-                        OutlinedTextField(rectH, { rectH = it.take(6) }, Modifier.weight(1f),
-                            label = { Text(stringResource(R.string.ruler_rect_h)) }, suffix = { Text("mm") }, singleLine = true,
-                            isError = h == null, keyboardOptions = decimal,
-                            supportingText = { Text(stringResource(R.string.ruler_rect_range, Ruler.mmText(Ruler.MIN_SIDE), Ruler.MAX_MM.toString())) })
-                    }
+                modes.forEach { m ->
+                    FilterChip(kindMode == m, { mode = m }, { Text(stringResource(when (m) {
+                        "edges" -> R.string.drill_mode_edges; "outside" -> R.string.drill_mode_outside
+                        "span" -> R.string.drill_mode_span; else -> R.string.drill_mode_centres })) })
                 }
-                OutlinedTextField(measured, { measured = it.take(6) }, Modifier.weight(1f),
-                    label = { Text(stringResource(R.string.ruler_measured)) }, suffix = { Text("mm") }, singleLine = true,
-                    placeholder = { Text("100.0") }, isError = correction == null, keyboardOptions = decimal,
-                    supportingText = { Text(stringResource(R.string.ruler_measured_hint)) })
+            }
+            val inputs = mutableListOf<@Composable (Modifier) -> Unit>()
+            when (kind) {
+                "ruler", "grid" -> inputs.add { m -> OutlinedTextField(length, { length = it.filter(Char::isDigit).take(4) }, m,
+                    label = { Text(stringResource(R.string.ruler_length)) }, suffix = { Text("mm") }, singleLine = true,
+                    isError = mm == null, keyboardOptions = number,
+                    supportingText = { Text(stringResource(R.string.ruler_length_range, Ruler.MIN_MM, Ruler.MAX_MM)) }) }
+                "rectangle" -> {
+                    inputs.add { m -> OutlinedTextField(rectW, { rectW = it.take(6) }, m,
+                        label = { Text(stringResource(R.string.ruler_rect_w)) }, suffix = { Text("mm") }, singleLine = true,
+                        isError = w == null, keyboardOptions = decimal,
+                        supportingText = { Text(stringResource(R.string.ruler_rect_range, Ruler.mmText(Ruler.MIN_SIDE), Ruler.mmText(head))) }) }
+                    inputs.add { m -> OutlinedTextField(rectH, { rectH = it.take(6) }, m,
+                        label = { Text(stringResource(R.string.ruler_rect_h)) }, suffix = { Text("mm") }, singleLine = true,
+                        isError = h == null, keyboardOptions = decimal,
+                        supportingText = { Text(stringResource(R.string.ruler_rect_range, Ruler.mmText(Ruler.MIN_SIDE), Ruler.MAX_MM.toString())) }) }
+                }
+                else -> shown.forEach { key -> inputs.add { m -> DrillInput(key, m) } }
+            }
+            inputs.add { m -> OutlinedTextField(measured, { measured = it.take(6) }, m,
+                label = { Text(stringResource(R.string.ruler_measured)) }, suffix = { Text("mm") }, singleLine = true,
+                placeholder = { Text("100.0") }, isError = correction == null, keyboardOptions = decimal,
+                supportingText = { Text(stringResource(R.string.ruler_measured_hint)) }) }
+            inputs.chunked(2).forEach { pair ->
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    pair.forEach { it(Modifier.weight(1f)) }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+            if (kind == "circle") Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.drill_turn), Modifier.weight(1f))
+                Switch(turn, { turn = it })
+            }
+            problem?.let {
+                Text(when (it.code) {
+                    "overlap" -> stringResource(R.string.drill_overlap)
+                    "wide" -> stringResource(R.string.drill_wide, Ruler.mmText(it.need), Ruler.mmText(it.head))
+                    else -> stringResource(R.string.drill_long, Ruler.MAX_MM)
+                }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall)
             }
             Text(help, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -928,12 +1106,20 @@ private fun RulerTab(print: (Job) -> Unit) {
         }
         PrintBar(rows?.size) { n ->
             rows?.let {
+                val dr = drill.clamped()
                 val name = when (kind) {
                     "grid" -> ctx.getString(R.string.job_grid, mm ?: 0)
                     "rectangle" -> ctx.getString(R.string.job_rectangle, Ruler.mmText(w ?: 0.0), Ruler.mmText(h ?: 0.0))
                     "holes" -> ctx.getString(R.string.job_holes)
                     "rings" -> ctx.getString(R.string.job_rings)
                     "protractor" -> ctx.getString(R.string.job_protractor)
+                    "hole" -> ctx.getString(R.string.job_hole, Ruler.mmText(dr.d))
+                    "pair" -> ctx.getString(R.string.job_pair, Ruler.mmText(Ruler.spacing(dr.pair, kindMode, dr.d, 2)))
+                    "row" -> ctx.getString(R.string.job_row, dr.count, Ruler.mmText(Ruler.spacing(dr.pitch, kindMode, dr.d, dr.count)))
+                    "corners" -> ctx.getString(R.string.job_corners, Ruler.mmText(Ruler.spacing(dr.across, kindMode, dr.d, 2)),
+                        Ruler.mmText(Ruler.spacing(dr.along, kindMode, dr.d, 2)))
+                    "circle" -> ctx.getString(R.string.job_circle, dr.bolts, Ruler.mmText(dr.pcd))
+                    "holegrid" -> ctx.getString(R.string.job_holegrid, dr.cols, dr.rows)
                     else -> ctx.getString(R.string.job_ruler, mm ?: 0)
                 }
                 print(Job(name, it, Printers.width, Protocol.MODE_TEXT, n))

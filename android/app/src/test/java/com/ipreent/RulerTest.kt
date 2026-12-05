@@ -88,4 +88,43 @@ class RulerTest {
                 assertTrue(rows.isNotEmpty() && rows.all { it.size == w })
             }
     }
+
+    // ---- Drilling guides (same cases as tests/test_ruler.py) ----
+
+    @Test fun drillSameDotsAsPython() {
+        fun s(kind: String, dr: Ruler.Drill = Ruler.Drill(), w: Int = 384, dpi: Int = 200, m: Double = 100.0) =
+            summary(Ruler.shapeRows(kind, w, dpi, measured = m, drill = dr))
+        assertEquals(Triple(148, 870, 856414196L), s("hole"))
+        assertEquals(Triple(218, 2514, 676439280L), s("hole", Ruler.Drill(d = 8.0, edge = 20.0, start = 15.0)))
+        assertEquals(Triple(404, 2574, 162945616L), s("pair", Ruler.Drill(d = 4.0, pair = 30.0, mode = "edges", edge = 25.0)))
+        assertEquals(Triple(1189, 2390, 35364244L), s("pair", Ruler.Drill(pair = 128.0), m = 98.5))
+        assertEquals(Triple(646, 3636, 134749612L), s("row", Ruler.Drill(d = 5.0, count = 4, pitch = 60.0, mode = "span", start = 10.0)))
+        assertEquals(Triple(388, 4644, 213328427L), s("corners", Ruler.Drill(centre = 10.0, across = 36.0, along = 36.0, mode = "outside")))
+        assertEquals(Triple(468, 4942, 793133413L), s("circle"))
+        assertEquals(Triple(645, 10651, 472801178L), s("circle", Ruler.Drill(bolts = 5, centre = 8.0, turn = true, pcd = 32.0), 576, 300))
+        assertEquals(Triple(340, 8064, 793615026L), s("holegrid", Ruler.Drill(cols = 4, rows = 3, stepX = 9.5, stepY = 12.0)))
+        assertEquals(Triple(376, 5118, 601697043L), s("holes", Ruler.Drill(gaugeFrom = 10.0, gaugeTo = 3.0)))
+    }
+
+    @Test fun drillCheck() {
+        fun c(kind: String, dr: Ruler.Drill) = Ruler.drillCheck(kind, dr, 384, 200)
+        assertEquals("overlap", c("pair", Ruler.Drill(pair = 5.0, d = 6.0))?.code)
+        assertEquals("overlap", c("row", Ruler.Drill(count = 4, pitch = 10.0, mode = "outside", d = 6.0))?.code)
+        assertEquals("overlap", c("circle", Ruler.Drill(pcd = 10.0, bolts = 8, d = 6.0))?.code)
+        assertEquals("overlap", c("corners", Ruler.Drill(across = 10.0, along = 10.0, centre = 10.0, d = 6.0))?.code)
+        assertEquals(Ruler.Problem("wide", 56.5, 48.0), c("corners", Ruler.Drill(across = 50.0, along = 10.0)))
+        assertEquals(null, c("corners", Ruler.Drill(across = 10.0, along = 50.0)))
+        assertEquals("wide", c("hole", Ruler.Drill(edge = 45.0, d = 6.0))?.code)
+        assertEquals("long", c("row", Ruler.Drill(count = 50, pitch = 100.0))?.code)
+        assertEquals(null, c("holegrid", Ruler.Drill(cols = 4, stepX = 12.0, d = 6.0)))
+        assertEquals(listOf(6.2), Ruler.gaugeSizes(Ruler.Drill(gaugeFrom = 6.2, gaugeTo = 6.3)))
+        assertEquals(Ruler.Drill(d = 40.0, count = 2, bolts = 24), Ruler.Drill(d = 99.0, count = 1, bolts = 99, mode = "x").clamped())
+        assertEquals(34.0, Ruler.spacing(30.0, "edges", 4.0, 2), 0.0)
+        assertEquals(30.0, Ruler.spacing(100.0, "outside", 10.0, 4), 0.0)
+    }
+
+    @Test fun galleryListsEveryKindOnce() {
+        assertEquals(Ruler.KINDS.sorted(), Ruler.GALLERY.flatMap { it.second }.sorted())
+        for (kind in Ruler.KINDS) assertTrue(Ruler.thumbRows(kind, 384, 200).size in 1..768)
+    }
 }
