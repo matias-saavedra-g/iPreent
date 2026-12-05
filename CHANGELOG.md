@@ -2,7 +2,7 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
-## Unreleased
+## v0.11.0
 **Ruler is now Measurements** (*Mediciones* in Spanish), and it opens on a gallery of thumbnails like Templates, in two
 groups: *Measure* and *Drilling guides*. Tap one to set its sizes over the exact preview; back returns to the gallery.
 
