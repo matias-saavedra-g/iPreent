@@ -2,7 +2,7 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
-## Unreleased
+## v0.12.0
 **81 new templates for letters**, made for self-adhesive paper. Each takes your own text, in English and Spanish.
 - **Envelope seals** (*Sellos de sobre*): 47 seals for the back flap. Wax-style seals, monograms, laurel and flower
   borders, "Open when...", donut, cookie, birthday, Christmas, every holiday in the gallery, a wrap-around band, a sheet
