@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 344" width="384" height="344"
+     ip:name="Award rosette" ip:category="party seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M130 218 L104 330 L140 310 L162 336 L186 232Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M254 218 L280 330 L244 310 L222 336 L198 232Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M316 136 A20.9 20.9 0 0 1 309.9 174.3 A20.9 20.9 0 0 1 292.3 208.9 A20.9 20.9 0 0 1 264.9 236.3 A20.9 20.9 0 0 1 230.3 253.9 A20.9 20.9 0 0 1 192 260 A20.9 20.9 0 0 1 153.7 253.9 A20.9 20.9 0 0 1 119.1 236.3 A20.9 20.9 0 0 1 91.7 208.9 A20.9 20.9 0 0 1 74.1 174.3 A20.9 20.9 0 0 1 68 136 A20.9 20.9 0 0 1 74.1 97.7 A20.9 20.9 0 0 1 91.7 63.1 A20.9 20.9 0 0 1 119.1 35.7 A20.9 20.9 0 0 1 153.7 18.1 A20.9 20.9 0 0 1 192 12 A20.9 20.9 0 0 1 230.3 18.1 A20.9 20.9 0 0 1 264.9 35.7 A20.9 20.9 0 0 1 292.3 63.1 A20.9 20.9 0 0 1 309.9 97.7 A20.9 20.9 0 0 1 316 136Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="192" cy="136" r="102" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="192" cy="136" r="93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 7"/>
+  <path d="M192 61 L196.5 71.8 L208.2 72.7 L199.3 80.4 L202 91.8 L192 85.7 L182 91.8 L184.7 80.4 L175.8 72.7 L187.5 71.8Z" fill="#000"/>
+  <path d="M160 76 L162.1 81.1 L167.6 81.5 L163.4 85.1 L164.7 90.5 L160 87.6 L155.3 90.5 L156.6 85.1 L152.4 81.5 L157.9 81.1Z" fill="#000"/>
+  <path d="M224 76 L226.1 81.1 L231.6 81.5 L227.4 85.1 L228.7 90.5 L224 87.6 L219.3 90.5 L220.6 85.1 L216.4 81.5 L221.9 81.1Z" fill="#000"/>
+  <rect ip:field="message" ip:label="Message" ip:default="Thank&#10;you" ip:font="script" ip:size="46" ip:min="18" ip:lines="2" x="117" y="98" width="150" height="96" fill="none"/>
+</svg>

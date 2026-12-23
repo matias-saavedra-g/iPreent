@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 220" width="384" height="220"
+     ip:name="Return address" ip:category="labels">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M14 34 Q14 14 34 14 H350 Q370 14 370 34 V186 Q370 206 350 206 H34 Q14 206 14 186Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="25" y="25" width="334" height="170" rx="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 8"/>
+  <path d="M42 106 L86 66 L130 106 M54 98 V152 H118 V98" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M86 114.8 C81.8 105.2 71 107.6 71 117.8 C71 126.2 80 130.4 86 136.4 C92 130.4 101 126.2 101 117.8 C101 107.6 90.2 105.2 86 114.8Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/>
+  <path d="M106 80 V64 H116 V90" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect ip:field="name" ip:label="Name" ip:default="The family" ip:font="script" ip:size="36" ip:min="16" ip:lines="1" x="142" y="41" width="206" height="54" fill="none"/>
+  <rect ip:field="address" ip:label="Address" ip:default="1 Happy Street&#10;Our town" ip:size="24" ip:min="13" ip:lines="3" x="142" y="93" width="206" height="82" fill="none"/>
+</svg>

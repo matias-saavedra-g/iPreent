@@ -615,3 +615,24 @@ Robolectric test (home, busy home, tool screen, printer sheet, busy dialog, queu
 ### Open
 - [ ] Print the two-hole guide at 128 mm and a bolt circle on the SC03h and check the crosses with a caliper.
 - [ ] Wider-than-head patterns (VESA 75/100, 60 mm electrical boxes): two strips with a squaring check?
+
+## 2026-12-23
+- **Envelope seals and stamps** in Templates. The user has self-adhesive and pastel rolls and writes letters as a
+  hobby; asked for many stamps over the existing categories, Christmas and Harry Potter inspired; then, on learning that
+  they are different things, for both envelope seals and postage-style stamps. 81 SVGs (100- to 180-), drawn by a throwaway
+  script (not kept: the SVGs are the source). Two new chips; `ip:category` now takes several categories, so themed ones
+  show twice. Built-in files are ordered by number, not by text, so CLI numbers 1-47 did not move.
+- Wizard set: original drawings and neutral words only (the repo is public): no names, crests or quotes from the books.
+- Research: GitHub by stars (MultiMote/niimblue 907, rbaron/catprinter 868, BigJk/snd 681, NaitLee/Cat-Printer 675,
+  ReceiptPrinterAgent 508, phomymo 219). Reddit answers automated requests with 403, so it was read through Gemini's
+  search: no upvotes or dates visible, so **the Reddit findings are not ranked and not checked**. They say: journaling
+  stickers, labels, seals instead of real wax; pastel rolls for colour-coded notes and to-dos; avoid big black fills, clear
+  tape and lamination. Best borrowed ideas from GitHub: phomymo's batch print from a list ({{fields}} + CSV), snd's
+  tabletop-game cards.
+- USPS rules refuse mail with stickers that look like stamps, so docs and changelog call them play stamps.
+
+### Open
+- [ ] Print a seal, a wax seal and a stamp on sticker and on pastel paper: darkness, streaks in the wax ones, legibility of
+  the mini stamps' text (about 2.5 mm).
+- [ ] Ideas not built: paper colour in the preview, several copies side by side to save paper, one seal per name from a list,
+  journaling set (mood/habit trackers, washi strips), colour-coded notes.

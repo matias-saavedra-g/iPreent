@@ -2,6 +2,19 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
+## Unreleased
+**81 new templates for letters**, made for self-adhesive paper. Each takes your own text, in English and Spanish.
+- **Envelope seals** (*Sellos de sobre*): 47 seals for the back flap. Wax-style seals, monograms, laurel and flower
+  borders, "Open when...", donut, cookie, birthday, Christmas, every holiday in the gallery, a wrap-around band, a sheet
+  of four mini seals, and a wizard-school set: owl post, crest, potion, castle, wizard hat, winged ball, express train.
+- **Stamps** (*Estampillas*): 34 play stamps with a perforated edge, a made-up value and your own post office, two
+  postmarks to stick over them, a blank one to draw in and a sheet of four minis. They are not postage: use them on
+  letters you hand over.
+- A return address label.
+- Themed ones also show under their theme: a Christmas seal is in Christmas and in Envelope seals.
+- For your own SVGs and the API: `ip:category` takes several categories separated by spaces, and `GET /templates` also
+  returns `categories`.
+
 ## v0.11.0
 **Ruler is now Measurements** (*Mediciones* in Spanish), and it opens on a gallery of thumbnails like Templates, in two
 groups: *Measure* and *Drilling guides*. Tap one to set its sizes over the exact preview; back returns to the gallery.

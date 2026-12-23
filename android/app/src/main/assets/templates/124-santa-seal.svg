@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Santa's seal" ip:category="christmas seals" ip:season="11-01..12-26">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="331" cy="160" r="3" fill="#000"/>
+  <circle cx="329.3" cy="181.7" r="3" fill="#000"/>
+  <circle cx="324.2" cy="203" r="3" fill="#000"/>
+  <circle cx="315.8" cy="223.1" r="3" fill="#000"/>
+  <circle cx="304.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="290.3" cy="258.3" r="3" fill="#000"/>
+  <circle cx="273.7" cy="272.5" r="3" fill="#000"/>
+  <circle cx="255.1" cy="283.8" r="3" fill="#000"/>
+  <circle cx="235" cy="292.2" r="3" fill="#000"/>
+  <circle cx="213.7" cy="297.3" r="3" fill="#000"/>
+  <circle cx="192" cy="299" r="3" fill="#000"/>
+  <circle cx="170.3" cy="297.3" r="3" fill="#000"/>
+  <circle cx="149" cy="292.2" r="3" fill="#000"/>
+  <circle cx="128.9" cy="283.8" r="3" fill="#000"/>
+  <circle cx="110.3" cy="272.5" r="3" fill="#000"/>
+  <circle cx="93.7" cy="258.3" r="3" fill="#000"/>
+  <circle cx="79.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="68.2" cy="223.1" r="3" fill="#000"/>
+  <circle cx="59.8" cy="203" r="3" fill="#000"/>
+  <circle cx="54.7" cy="181.7" r="3" fill="#000"/>
+  <circle cx="53" cy="160" r="3" fill="#000"/>
+  <circle cx="54.7" cy="138.3" r="3" fill="#000"/>
+  <circle cx="59.8" cy="117" r="3" fill="#000"/>
+  <circle cx="68.2" cy="96.9" r="3" fill="#000"/>
+  <circle cx="79.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="93.7" cy="61.7" r="3" fill="#000"/>
+  <circle cx="110.3" cy="47.5" r="3" fill="#000"/>
+  <circle cx="128.9" cy="36.2" r="3" fill="#000"/>
+  <circle cx="149" cy="27.8" r="3" fill="#000"/>
+  <circle cx="170.3" cy="22.7" r="3" fill="#000"/>
+  <circle cx="192" cy="21" r="3" fill="#000"/>
+  <circle cx="213.7" cy="22.7" r="3" fill="#000"/>
+  <circle cx="235" cy="27.8" r="3" fill="#000"/>
+  <circle cx="255.1" cy="36.2" r="3" fill="#000"/>
+  <circle cx="273.7" cy="47.5" r="3" fill="#000"/>
+  <circle cx="290.3" cy="61.7" r="3" fill="#000"/>
+  <circle cx="304.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="315.8" cy="96.9" r="3" fill="#000"/>
+  <circle cx="324.2" cy="117" r="3" fill="#000"/>
+  <circle cx="329.3" cy="138.3" r="3" fill="#000"/>
+  <circle cx="192" cy="160" r="128" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g transform="translate(192 124) scale(0.94)"><path d="M-44 -26 Q-40 -76 8 -78 Q46 -76 62 -36 Q50 -44 40 -42 L44 -26Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="64" cy="-28" r="11" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="-52" y="-32" width="104" height="20" rx="10" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-44 -12 Q-60 4 -56 28 Q-50 46 -36 48 Q-32 68 -10 68 Q0 80 10 68 Q32 68 36 48 Q50 46 56 28 Q60 4 44 -12Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-32 -10 Q-36 10 -24 18 M32 -10 Q36 10 24 18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-15" cy="0" r="4" fill="#000"/><circle cx="15" cy="0" r="4" fill="#000"/><circle cx="0" cy="11" r="7" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M0 22 Q-14 14 -30 26 Q-20 38 0 28 Q20 38 30 26 Q14 14 0 22Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M-8 42 Q0 50 8 42" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></g>
+  <path d="M96 140 L98.6 146.4 L105.5 146.9 L100.3 151.4 L101.9 158.1 L96 154.5 L90.1 158.1 L91.7 151.4 L86.5 146.9 L93.4 146.4Z" fill="#000"/>
+  <path d="M288 140 L290.6 146.4 L297.5 146.9 L292.3 151.4 L293.9 158.1 L288 154.5 L282.1 158.1 L283.7 151.4 L278.5 146.9 L285.4 146.4Z" fill="#000"/>
+  <rect ip:field="message" ip:label="Message" ip:default="From the North Pole" ip:font="script" ip:size="30" ip:min="14" ip:lines="1" x="106" y="215" width="172" height="42" fill="none"/>
+</svg>

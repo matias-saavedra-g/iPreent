@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Fiestas Patrias seal" ip:category="holidays seals" ip:season="09-01..09-30">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="192" cy="160" r="138" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g transform="translate(192 128) scale(0.98)"><path d="M14 -78 L58 -26 L6 40 L-32 -34Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"/><path d="M14 -78 L6 40 M-32 -34 L58 -26" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M14 -78 L58 -26 L10.5 -30Z" fill="#000"/><path d="M6 40 L-32 -34 L10.5 -30Z" fill="#000"/><path d="M6 40 Q-20 54 -8 66 T-40 78" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M-8 52 l-14 -4 l2 14Z M-8 52 l12 8 l4 -12Z" fill="#000"/><path d="M-16 70 l-6 -12 l-8 10Z M-16 70 l4 12 l10 -8Z" fill="#000"/><path d="M-54 -68 L-50.3 -59.1 L-40.7 -58.3 L-48 -52.1 L-45.8 -42.7 L-54 -47.7 L-62.2 -42.7 L-60 -52.1 L-67.3 -58.3 L-57.7 -59.1Z" fill="#000"/><path d="M58 31 L60.4 36.7 L66.6 37.2 L61.9 41.3 L63.3 47.3 L58 44 L52.7 47.3 L54.1 41.3 L49.4 37.2 L55.6 36.7Z" fill="#000"/></g>
+  <rect ip:field="message" ip:label="Message" ip:default="¡Viva Chile!" ip:font="script" ip:size="34" ip:min="14" ip:lines="1" x="106" y="217" width="172" height="42" fill="none"/>
+</svg>

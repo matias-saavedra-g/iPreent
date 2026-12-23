@@ -347,6 +347,8 @@
  "thermal paper wider than the print width": "papel térmico más ancho que el área de impresión",
  "Paper": "Papel",
  "Labels": "Etiquetas",
+ "Envelope seals": "Sellos de sobre",
+ "Stamps": "Estampillas",
  "die-cut labels supported": "admite etiquetas troqueladas",
  "Print width": "Ancho de impresión",
  "{0:.1f} mm ({1} dots)": "{0:.1f} mm ({1} puntos)",

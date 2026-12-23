@@ -170,7 +170,7 @@ ipreent ruler 150                   # a 15 cm millimetre ruler (film it printing
 ipreent ruler rect 30 50            # measuring templates: grid [MM], rect W H, holes [FROM TO], rings, protractor
 ipreent ruler pair 4 128            # drilling guides: hole, pair, row, corners, circle, holegrid (ipreent ruler -h)
 ipreent receipt -b "My shop" -i "Coffee" 1800 2 -i "Bread" 1.200   # see Receipts below
-ipreent template                    # cute designs: hearts, frames, lists, cards, tags, Christmas (docs/TEMPLATES.md)
+ipreent template                    # cute designs: hearts, frames, lists, cards, seals, stamps, Christmas (docs/TEMPLATES.md)
 ipreent template big-heart "Te quiero"              # print one with your text
 ipreent template to-do "Hoy" "Leche\nPan\nCafé"      # boxes in order; \n = new line
 ipreent template birthday --set name=Yuliana --preview cake.png

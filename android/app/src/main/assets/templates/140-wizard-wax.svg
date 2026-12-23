@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Headmaster's wax seal" ip:category="seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M340 163.4 C341.5 185.8 341.6 200.6 331.1 220.4 C320.6 240.3 293 268.3 276.9 282.7 C260.7 297.2 254.3 303.4 234.2 307.1 C214 310.8 179.6 311.4 155.8 304.8 C132 298.1 107.3 280.4 91.3 267.1 C75.3 253.9 68.6 243.7 59.8 225.2 C51 206.8 38.5 176.9 38.5 156.4 C38.6 135.8 51.3 119.1 60.2 101.8 C69 84.5 74.2 67.3 91.7 52.6 C109.2 38 141.4 19.3 164.9 13.9 C188.5 8.5 212.4 15.4 233 20 C253.6 24.5 273.9 30 288.7 41.1 C303.6 52.1 313.7 65.8 322.2 86.2 C330.8 106.6 338.5 141 340 163.4Z" fill="#000"/>
+  <circle cx="192" cy="160" r="121" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="192" cy="160" r="112" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="1 8"/>
+  <path d="M192 55 L194.9 62 L202.5 62.6 L196.7 67.5 L198.5 74.9 L192 71 L185.5 74.9 L187.3 67.5 L181.5 62.6 L189.1 62Z" fill="#fff"/>
+  <path d="M156 69 L157.9 73.5 L162.7 73.8 L159 77 L160.1 81.7 L156 79.2 L151.9 81.7 L153 77 L149.3 73.8 L154.1 73.5Z" fill="#fff"/>
+  <path d="M228 69 L229.9 73.5 L234.7 73.8 L231 77 L232.1 81.7 L228 79.2 L223.9 81.7 L225 77 L221.3 73.8 L226.1 73.5Z" fill="#fff"/>
+  <path d="M112 222 Q192 246 272 222" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="initial" ip:label="Initial" ip:default="H" ip:font="bold" ip:size="112" ip:min="28" ip:lines="1" ip:color="white" x="107" y="90" width="170" height="120" fill="none"/>
+  <rect ip:field="message" ip:label="Message" ip:default="by owl" ip:size="18" ip:min="12" ip:lines="1" ip:color="white" x="144" y="240" width="96" height="24" fill="none"/>
+</svg>

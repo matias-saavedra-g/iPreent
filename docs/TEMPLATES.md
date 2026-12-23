@@ -1,7 +1,7 @@
 # Templates
 
-Ready-made designs (hearts, frames, lists, notes, party cards, food, labels, Christmas and other holidays) that you fill
-in with your own text and print. Same collection and same look in all three apps:
+Ready-made designs (hearts, frames, lists, notes, party cards, food, labels, envelope seals, stamps, Christmas and other
+holidays) that you fill in with your own text and print. Same collection and same look in all three apps:
 
 - **Android**: Create › **Templates**: category chips, a grid of thumbnails, tap one to fill in its text boxes
   over the exact preview, then Print. *Your own SVG* adds any SVG file to **Mine**.
@@ -19,6 +19,32 @@ so does their category chip. The command line keeps file order, so `ipreent temp
 
 What you type is remembered per template (Windows: registry; Android: SharedPreferences `templates`).
 *Example text* puts the template's sample text back.
+
+## Envelope seals and stamps
+Made for self-adhesive paper. Two different things, each with its own chip:
+- **Envelope seals** (*Sellos de sobre*) go on the **back**, over the tip of the flap: round, about 37 mm, plus four
+  mini seals (about 20 mm) and a band that wraps around the envelope. Wax-style, monograms, one or more for every
+  theme of the gallery, and a wizard-school set (owl post, crest, potion, castle, ...).
+- **Stamps** (*Estampillas*) go on the **front**, top right: perforated edge, 33 x 42 mm, with a made-up value ("1 hug")
+  and post office, plus four mini stamps, a blank one to draw in, and two postmarks to stick half over a stamp.
+
+Seals and stamps with a theme also show under it (Christmas, Food, Love, ...). `ipreent template --category seals`
+lists them.
+
+**The stamps are play stamps, not postage.** Use them on letters you hand over, or inside the envelope. On mail that goes
+through a post office they can get it refused: the US rules have said so
+([2010 edition](https://pe.usps.com/Archive/PDF/DMMArchive20100607/604.pdf)) and allow seals on the side without the
+address if they don't look like stamps or show a value
+([2014 edition](https://pe.usps.com/Archive/HTML/DMMArchive20140728/604.htm)). The current US text and Correos de Chile's
+rules weren't checked.
+
+Paper tips:
+- **Black is the only ink, so the paper is the colour.** Outline seals look like coloured stickers; the wax ones
+  (`wax-heart`, `wax-monogram`, `christmas-wax`, `wizard-wax`) turn round: the drawing takes the paper's colour.
+- Try one print at normal darkness first; coloured and sticker coatings can need one step more. The wax seals are about
+  half black: if they come out streaky, let the printer cool and charge it.
+- Cut just outside the edge. Scalloped, zigzag and wax edges hide a wobbly cut better than a plain circle.
+- Thermal prints fade with light, heat, solvents and some glues. Don't put clear tape over them; don't laminate.
 
 ## How it works
 A template is an ordinary SVG file. The art is drawn by **resvg** on PCs (`resvg_py`) and **AndroidSVG** on
@@ -55,7 +81,7 @@ extra attributes. Then add the iPreent namespace and mark the text boxes with in
 | On the root `<svg>` | |
 |---|---|
 | `ip:name` | Name in the gallery (default: from the file name). |
-| `ip:category` | `love`, `frames`, `lists`, `notes`, `party`, `food`, `labels`, `christmas` or `holidays` (your own files always show under Mine). |
+| `ip:category` | `love`, `frames`, `lists`, `notes`, `party`, `food`, `labels`, `seals`, `stamps`, `christmas` or `holidays` (your own files always show under Mine). Several, separated by spaces, put it under each: `christmas seals`. The first is the main one: only its chip moves to the front in season. |
 | `ip:season` | Optional: `MM-DD..MM-DD`, inclusive, may wrap past New Year (`12-15..01-06`). In season, the template and its chip come first in the galleries. |
 | `ip:stretch` | Optional: y of the row to repeat when a box crossing it needs more room. Pick a row where only straight vertical lines cross (sides of a frame), not a curve. |
 
@@ -116,4 +142,8 @@ Windows app, or *Your own SVG* on Android. An SVG without text boxes prints as a
 - **Food (2026-11-18)**: kawaii line art (little faces, sparkles), junk and healthy: burger, pizza, fries, hot dog
   (*completo* in the Spanish texts), donut, ice cream, avocado (*palta*), apple, broccoli, salad bowl. Uses: party
   invitations, lunch-box labels, notes. Files 90-99, after the holidays.
+- **Envelope seals and stamps (2026-12-23)**: shops sell round seals at 1.5 to 2.5 inches
+  ([UPrinting](https://www.uprinting.com/envelope-seals.html)); 37 mm is the 1.5 inch one and fits 48 mm of print head.
+  Buyers complain that long text can't be read at that size, so most seals carry one short line. The wizard set is
+  inspired by the genre: original drawings, no names, logos or quotes from any book or film.
 - **Art**: all designs were drawn for iPreent (MIT, like the code), so there are no third-party artwork licences.

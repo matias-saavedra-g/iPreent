@@ -41,7 +41,7 @@ HERE = Path(__file__).parent / "templates"
 
 # Gallery categories, in the order the filter chips show them. "mine" = the user's own SVG files.
 CATEGORIES = {"love": "Love", "frames": "Frames", "lists": "Lists", "notes": "Notes", "party": "Party",
-              "food": "Food", "labels": "Labels", "christmas": "Christmas", "holidays": "Holidays", "mine": "Mine"}
+              "food": "Food", "labels": "Labels", "seals": "Envelope seals", "stamps": "Stamps", "christmas": "Christmas", "holidays": "Holidays", "mine": "Mine"}
 
 
 def category_name(key):
@@ -94,6 +94,11 @@ class Template:
     svg: str = dfield(repr=False, compare=False)
     path: str = ""
     season: tuple | None = None   # ((month, day), (month, day)), inclusive; may wrap past New Year
+    also: tuple = ()              # further categories: `ip:category="christmas seals"` is Christmas, also Envelope seals
+
+    @property
+    def categories(self):
+        return (self.category, *self.also)
 
     def in_season(self, month, day):
         """True if (month, day) falls in the template's `ip:season` (e.g. 11-01..12-26)."""
@@ -170,9 +175,9 @@ def parse(svg, id="template", path=""):
             valign="top" if _ip(el, "valign") == "top" else "middle",
             list=mark if mark in LISTS else "none", lines=int(_num(_ip(el, "lines"), 0)),
             color="white" if _ip(el, "color") == "white" else "black"))
-    category = _ip(root, "category", "mine")
+    cats = list(dict.fromkeys(c for c in _ip(root, "category", "").split() if c in CATEGORIES)) or ["mine"]
     return Template(id=id, name=_ip(root, "name") or id.replace("-", " ").capitalize(),
-                    category=category if category in CATEGORIES else "mine",
+                    category=cats[0], also=tuple(cats[1:]),
                     width=w, height=h, stretch=stretch, fields=tuple(f for f in fields if f.w > 0 and f.h > 0),
                     svg=svg, path=path, season=_season(_ip(root, "season")))
 
@@ -196,9 +201,16 @@ def localize(t):
     return replace(t, name=texts.get("name") or t.name, fields=tuple(field(f) for f in t.fields))
 
 
+def _file_order(name):
+    """Gallery order of a built-in file: by its number (100 comes after 99), then by name."""
+    m = re.match(r"\d+", name)
+    return int(m.group()) if m else 0, name
+
+
 @lru_cache(maxsize=1)
 def builtin():
-    return tuple(localize(parse(p.read_text(encoding="utf-8"), _id(p), str(p))) for p in sorted(HERE.glob("*.svg")))
+    files = sorted(HERE.glob("*.svg"), key=lambda p: _file_order(p.name))
+    return tuple(localize(parse(p.read_text(encoding="utf-8"), _id(p), str(p))) for p in files)
 
 
 def user_dir():
@@ -210,7 +222,7 @@ def mine():
     out = []
     for p in sorted(user_dir().glob("*.svg")) if user_dir().is_dir() else ():
         try:
-            out.append(replace(parse(p.read_text(encoding="utf-8"), _id(p), str(p)), category="mine"))
+            out.append(replace(parse(p.read_text(encoding="utf-8"), _id(p), str(p)), category="mine", also=()))
         except (OSError, UnicodeDecodeError, TemplateError):
             continue
     return tuple(out)
@@ -228,8 +240,9 @@ def gallery_order(items, month, day):
 
 def category_order(items, month, day):
     """Category keys for the filter chips: those with a template in season first, then CATEGORIES order;
-    only categories that have templates."""
-    used = [k for k in CATEGORIES if any(t.category == k for t in items)]
+    only categories that have templates. Only a template's first category counts as in season: a Christmas seal
+    brings Christmas to the front, not Envelope seals."""
+    used = [k for k in CATEGORIES if any(k in t.categories for t in items)]
     hot = {t.category for t in items if t.in_season(month, day)}
     return sorted(used, key=lambda k: k not in hot)
 

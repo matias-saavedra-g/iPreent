@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Love lock" ip:category="love seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="192" cy="160" r="138" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M154 122 V92 Q154 50 192 50 Q230 50 230 92 V122" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M192 133.8 C167.4 77.4 104 91.5 104 151.4 C104 200.6 156.8 225.3 192 260.5 C227.2 225.3 280 200.6 280 151.4 C280 91.5 216.6 77.4 192 133.8Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M192 139 C170.4 89.8 115 102.1 115 154.4 C115 197.6 161.2 219.1 192 249.9 C222.8 219.1 269 197.6 269 154.4 C269 102.1 213.6 89.8 192 139Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 8"/>
+  <path d="M92 81 Q95 93 107 96 Q95 99 92 111 Q89 99 77 96 Q89 93 92 81Z" fill="#000"/>
+  <path d="M292 81 Q295 93 307 96 Q295 99 292 111 Q289 99 277 96 Q289 93 292 81Z" fill="#000"/>
+  <path d="M192 269 Q193.8 276.2 201 278 Q193.8 279.8 192 287 Q190.2 279.8 183 278 Q190.2 276.2 192 269Z" fill="#000"/>
+  <rect ip:field="message" ip:label="Message" ip:default="Only&#10;for you" ip:font="script" ip:size="36" ip:min="14" ip:lines="2" x="132" y="144" width="120" height="72" fill="none"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Winged ball seal" ip:category="seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="331" cy="160" r="3" fill="#000"/>
+  <circle cx="329.3" cy="181.7" r="3" fill="#000"/>
+  <circle cx="324.2" cy="203" r="3" fill="#000"/>
+  <circle cx="315.8" cy="223.1" r="3" fill="#000"/>
+  <circle cx="304.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="290.3" cy="258.3" r="3" fill="#000"/>
+  <circle cx="273.7" cy="272.5" r="3" fill="#000"/>
+  <circle cx="255.1" cy="283.8" r="3" fill="#000"/>
+  <circle cx="235" cy="292.2" r="3" fill="#000"/>
+  <circle cx="213.7" cy="297.3" r="3" fill="#000"/>
+  <circle cx="192" cy="299" r="3" fill="#000"/>
+  <circle cx="170.3" cy="297.3" r="3" fill="#000"/>
+  <circle cx="149" cy="292.2" r="3" fill="#000"/>
+  <circle cx="128.9" cy="283.8" r="3" fill="#000"/>
+  <circle cx="110.3" cy="272.5" r="3" fill="#000"/>
+  <circle cx="93.7" cy="258.3" r="3" fill="#000"/>
+  <circle cx="79.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="68.2" cy="223.1" r="3" fill="#000"/>
+  <circle cx="59.8" cy="203" r="3" fill="#000"/>
+  <circle cx="54.7" cy="181.7" r="3" fill="#000"/>
+  <circle cx="53" cy="160" r="3" fill="#000"/>
+  <circle cx="54.7" cy="138.3" r="3" fill="#000"/>
+  <circle cx="59.8" cy="117" r="3" fill="#000"/>
+  <circle cx="68.2" cy="96.9" r="3" fill="#000"/>
+  <circle cx="79.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="93.7" cy="61.7" r="3" fill="#000"/>
+  <circle cx="110.3" cy="47.5" r="3" fill="#000"/>
+  <circle cx="128.9" cy="36.2" r="3" fill="#000"/>
+  <circle cx="149" cy="27.8" r="3" fill="#000"/>
+  <circle cx="170.3" cy="22.7" r="3" fill="#000"/>
+  <circle cx="192" cy="21" r="3" fill="#000"/>
+  <circle cx="213.7" cy="22.7" r="3" fill="#000"/>
+  <circle cx="235" cy="27.8" r="3" fill="#000"/>
+  <circle cx="255.1" cy="36.2" r="3" fill="#000"/>
+  <circle cx="273.7" cy="47.5" r="3" fill="#000"/>
+  <circle cx="290.3" cy="61.7" r="3" fill="#000"/>
+  <circle cx="304.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="315.8" cy="96.9" r="3" fill="#000"/>
+  <circle cx="324.2" cy="117" r="3" fill="#000"/>
+  <circle cx="329.3" cy="138.3" r="3" fill="#000"/>
+  <circle cx="192" cy="160" r="128" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g transform="translate(192 130) scale(1.08)"><path d="M20 -12 Q36 -56 82 -58 Q80 -44 70 -38 Q82 -36 80 -28 Q72 -18 60 -20 Q68 -14 62 -6 Q44 2 24 -2Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M30 -14 Q48 -40 70 -44 M34 -8 Q52 -24 66 -26" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><g transform="scale(-1 1)"><path d="M20 -12 Q36 -56 82 -58 Q80 -44 70 -38 Q82 -36 80 -28 Q72 -18 60 -20 Q68 -14 62 -6 Q44 2 24 -2Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M30 -14 Q48 -40 70 -44 M34 -8 Q52 -24 66 -26" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><circle cx="0" cy="6" r="30" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"/><path d="M-28 -4 Q0 12 28 -4 M-28 16 Q0 0 28 16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="M0 -24 Q-14 6 0 36 M0 -24 Q14 6 0 36" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M-44 34 q-12 6 -20 2 M-40 46 q-14 10 -26 6 M44 34 q12 6 20 2 M40 46 q14 10 26 6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></g>
+  <path d="M192 48 L194.6 54.4 L201.5 54.9 L196.3 59.4 L197.9 66.1 L192 62.5 L186.1 66.1 L187.7 59.4 L182.5 54.9 L189.4 54.4Z" fill="#000"/>
+  <rect ip:field="message" ip:label="Message" ip:default="Catch me!" ip:font="script" ip:size="38" ip:min="16" ip:lines="1" x="104" y="203" width="176" height="50" fill="none"/>
+</svg>

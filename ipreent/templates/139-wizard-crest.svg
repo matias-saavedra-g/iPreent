@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Wizard school crest" ip:category="seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="331" cy="160" r="3" fill="#000"/>
+  <circle cx="329.3" cy="181.7" r="3" fill="#000"/>
+  <circle cx="324.2" cy="203" r="3" fill="#000"/>
+  <circle cx="315.8" cy="223.1" r="3" fill="#000"/>
+  <circle cx="304.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="290.3" cy="258.3" r="3" fill="#000"/>
+  <circle cx="273.7" cy="272.5" r="3" fill="#000"/>
+  <circle cx="255.1" cy="283.8" r="3" fill="#000"/>
+  <circle cx="235" cy="292.2" r="3" fill="#000"/>
+  <circle cx="213.7" cy="297.3" r="3" fill="#000"/>
+  <circle cx="192" cy="299" r="3" fill="#000"/>
+  <circle cx="170.3" cy="297.3" r="3" fill="#000"/>
+  <circle cx="149" cy="292.2" r="3" fill="#000"/>
+  <circle cx="128.9" cy="283.8" r="3" fill="#000"/>
+  <circle cx="110.3" cy="272.5" r="3" fill="#000"/>
+  <circle cx="93.7" cy="258.3" r="3" fill="#000"/>
+  <circle cx="79.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="68.2" cy="223.1" r="3" fill="#000"/>
+  <circle cx="59.8" cy="203" r="3" fill="#000"/>
+  <circle cx="54.7" cy="181.7" r="3" fill="#000"/>
+  <circle cx="53" cy="160" r="3" fill="#000"/>
+  <circle cx="54.7" cy="138.3" r="3" fill="#000"/>
+  <circle cx="59.8" cy="117" r="3" fill="#000"/>
+  <circle cx="68.2" cy="96.9" r="3" fill="#000"/>
+  <circle cx="79.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="93.7" cy="61.7" r="3" fill="#000"/>
+  <circle cx="110.3" cy="47.5" r="3" fill="#000"/>
+  <circle cx="128.9" cy="36.2" r="3" fill="#000"/>
+  <circle cx="149" cy="27.8" r="3" fill="#000"/>
+  <circle cx="170.3" cy="22.7" r="3" fill="#000"/>
+  <circle cx="192" cy="21" r="3" fill="#000"/>
+  <circle cx="213.7" cy="22.7" r="3" fill="#000"/>
+  <circle cx="235" cy="27.8" r="3" fill="#000"/>
+  <circle cx="255.1" cy="36.2" r="3" fill="#000"/>
+  <circle cx="273.7" cy="47.5" r="3" fill="#000"/>
+  <circle cx="290.3" cy="61.7" r="3" fill="#000"/>
+  <circle cx="304.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="315.8" cy="96.9" r="3" fill="#000"/>
+  <circle cx="324.2" cy="117" r="3" fill="#000"/>
+  <circle cx="329.3" cy="138.3" r="3" fill="#000"/>
+  <circle cx="192" cy="160" r="128" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g transform="translate(192 136) scale(1.08)"><path d="M-62 -70 Q-31 -62 0 -78 Q31 -62 62 -70 V0 Q62 50 0 78 Q-62 50 -62 0Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M0 -70 Q30 -56 57 -63 V0 H0Z" fill="#000"/><path d="M-57 0 H0 V70 Q-54 46 -57 0Z" fill="#000"/><path d="M0 -76 V76 M-60 0 H60" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M-30 -52 L-25.2 -40.6 L-12.9 -39.6 L-22.3 -31.5 L-19.4 -19.4 L-30 -25.9 L-40.6 -19.4 L-37.7 -31.5 L-47.1 -39.6 L-34.8 -40.6Z" fill="#000"/><path d="M29 -20 V-46 M29 -46 l-10 8 M29 -46 l10 8 M22 -20 H36" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><circle cx="29" cy="-50" r="5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M-36 14 a15 15 0 1 0 14 24 a12 12 0 1 1 -14 -24Z" fill="#fff"/><path d="M20 14 H34 M23 14 V24 L13 42 Q12 48 18 48 H36 Q42 48 41 42 L31 24 V14" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M17 36 H37 L40 43 Q40 46 36 46 H18 Q14 46 15 42Z" fill="#000"/></g>
+  <path d="M112 92 q-20 34 0 74 M272 92 q20 34 0 74" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" stroke-dasharray="1 9"/>
+  <path d="M114 227 L78 227 L91 246 L78 265 L114 265Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M270 227 L306 227 L293 246 L306 265 L270 265Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="100" y="217" width="184" height="38" rx="6" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect ip:field="school" ip:label="School" ip:default="School of Magic" ip:size="24" ip:min="12" ip:lines="1" x="106" y="219" width="172" height="34" fill="none"/>
+</svg>

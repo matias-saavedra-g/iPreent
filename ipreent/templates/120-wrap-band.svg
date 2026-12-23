@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
+     ip:name="Wrap-around band" ip:category="labels seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M0 6 H384 M0 414 H384" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="10 8"/>
+  <path d="M24 6 V414 M360 6 V414" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M36 6 V414 M348 6 V414" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 8"/>
+  <path d="M192 38.7 C188.9 31.7 181 33.4 181 40.9 C181 47.1 187.6 50.2 192 54.6 C196.4 50.2 203 47.1 203 40.9 C203 33.4 195.1 31.7 192 38.7Z" fill="#000"/>
+  <path d="M192 370.7 C188.9 363.7 181 365.4 181 372.9 C181 379.1 187.6 382.2 192 386.6 C196.4 382.2 203 379.1 203 372.9 C203 365.4 195.1 363.7 192 370.7Z" fill="#000"/>
+  <path d="M140 39.9 C137.6 34.5 131.5 35.8 131.5 41.6 C131.5 46.4 136.6 48.8 140 52.2 C143.4 48.8 148.5 46.4 148.5 41.6 C148.5 35.8 142.4 34.5 140 39.9Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M244 39.9 C241.6 34.5 235.5 35.8 235.5 41.6 C235.5 46.4 240.6 48.8 244 52.2 C247.4 48.8 252.5 46.4 252.5 41.6 C252.5 35.8 246.4 34.5 244 39.9Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M140 371.9 C137.6 366.5 131.5 367.8 131.5 373.6 C131.5 378.4 136.6 380.8 140 384.2 C143.4 380.8 148.5 378.4 148.5 373.6 C148.5 367.8 142.4 366.5 140 371.9Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M244 371.9 C241.6 366.5 235.5 367.8 235.5 373.6 C235.5 378.4 240.6 380.8 244 384.2 C247.4 380.8 252.5 378.4 252.5 373.6 C252.5 367.8 246.4 366.5 244 371.9Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="96" cy="44" r="4" fill="#000"/>
+  <circle cx="288" cy="44" r="4" fill="#000"/>
+  <circle cx="96" cy="376" r="4" fill="#000"/>
+  <circle cx="288" cy="376" r="4" fill="#000"/>
+  <path d="M48 78 H336 M48 342 H336" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="192" cy="210" r="116" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="192" cy="210" r="104" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M192 126 L195.2 133.6 L203.4 134.3 L197.1 139.7 L199.1 147.7 L192 143.4 L184.9 147.7 L186.9 139.7 L180.6 134.3 L188.8 133.6Z" fill="#000"/>
+  <path d="M192 270 L195.2 277.6 L203.4 278.3 L197.1 283.7 L199.1 291.7 L192 287.4 L184.9 291.7 L186.9 283.7 L180.6 278.3 L188.8 277.6Z" fill="#000"/>
+  <rect ip:field="message" ip:label="Message" ip:default="Hugs&#10;inside" ip:font="script" ip:size="50" ip:min="18" ip:lines="2" x="109" y="154" width="166" height="112" fill="none"/>
+</svg>

@@ -1287,7 +1287,7 @@ private fun TemplateGallery(all: List<Templates.Template>, pick: (Templates.Temp
     val ordered = remember(all, today) { Templates.galleryOrder(all, today.monthValue, today.dayOfMonth) }
     val cats = listOf("all" to stringResource(R.string.templates_all)) +
         Templates.categoryOrder(all, today.monthValue, today.dayOfMonth).map { it to categoryLabel(it) }
-    val shown = ordered.filter { category == "all" || it.category == category }
+    val shown = ordered.filter { category == "all" || category in it.categories }
     Column(Modifier.fillMaxSize()) {
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(cats, key = { it.first }) { (key, label) -> FilterChip(category == key, { category = key }, { Text(label) }) }
@@ -1331,6 +1331,8 @@ private fun categoryLabel(key: String) = stringResource(when (key) {
     "party" -> R.string.category_party
     "food" -> R.string.category_food
     "labels" -> R.string.category_labels
+    "seals" -> R.string.category_seals
+    "stamps" -> R.string.category_stamps
     "christmas" -> R.string.category_christmas
     "holidays" -> R.string.category_holidays
     else -> R.string.category_mine

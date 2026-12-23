@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Floral monogram" ip:category="frames seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="1 9"/>
+  <circle cx="192" cy="160" r="112" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M300.2 189 Q312.8 196 311.1 210.4 Q298.5 203.3 300.2 189Z" fill="#000"/>
+  <path d="M289 216 Q299.1 205.7 312.5 211 Q302.4 221.3 289 216Z" fill="#000"/>
+  <path d="M271.2 239.2 Q278.6 251.6 269.9 263.2 Q262.6 250.8 271.2 239.2Z" fill="#000"/>
+  <path d="M221 268.2 Q221.2 282.6 207.9 288.3 Q207.7 273.9 221 268.2Z" fill="#000"/>
+  <path d="M192 272 Q206 275.6 208.1 289.8 Q194.1 286.3 192 272Z" fill="#000"/>
+  <path d="M163 268.2 Q156 280.8 141.6 279.1 Q148.7 266.5 163 268.2Z" fill="#000"/>
+  <path d="M112.8 239.2 Q100.4 246.6 88.8 237.9 Q101.2 230.6 112.8 239.2Z" fill="#000"/>
+  <path d="M95 216 Q98.9 229.9 87.6 238.8 Q83.7 224.9 95 216Z" fill="#000"/>
+  <path d="M83.8 189 Q69.4 189.2 63.7 175.9 Q78.1 175.7 83.8 189Z" fill="#000"/>
+  <path d="M83.8 131 Q71.2 124 72.9 109.6 Q85.5 116.7 83.8 131Z" fill="#000"/>
+  <path d="M95 104 Q84.9 114.3 71.5 109 Q81.6 98.7 95 104Z" fill="#000"/>
+  <path d="M112.8 80.8 Q105.4 68.4 114.1 56.8 Q121.4 69.2 112.8 80.8Z" fill="#000"/>
+  <path d="M163 51.8 Q162.8 37.4 176.1 31.7 Q176.3 46.1 163 51.8Z" fill="#000"/>
+  <path d="M192 48 Q178 44.4 175.9 30.2 Q189.9 33.7 192 48Z" fill="#000"/>
+  <path d="M221 51.8 Q228 39.2 242.4 40.9 Q235.3 53.5 221 51.8Z" fill="#000"/>
+  <path d="M271.2 80.8 Q283.6 73.4 295.2 82.1 Q282.8 89.4 271.2 80.8Z" fill="#000"/>
+  <path d="M289 104 Q285.1 90.1 296.4 81.2 Q300.3 95.1 289 104Z" fill="#000"/>
+  <path d="M300.2 131 Q314.6 130.8 320.3 144.1 Q305.9 144.3 300.2 131Z" fill="#000"/>
+  <ellipse cx="211.8" cy="46" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5"/>
+  <ellipse cx="201.9" cy="63.1" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(60 201.9 63.1)"/>
+  <ellipse cx="182.1" cy="63.1" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(120 182.1 63.1)"/>
+  <ellipse cx="172.2" cy="46" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(180 172.2 46)"/>
+  <ellipse cx="182.1" cy="28.9" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(240 182.1 28.9)"/>
+  <ellipse cx="201.9" cy="28.9" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(300 201.9 28.9)"/>
+  <circle cx="192" cy="46" r="8.9" fill="#000"/>
+  <ellipse cx="306.3" cy="103" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5"/>
+  <ellipse cx="298.5" cy="116.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(60 298.5 116.5)"/>
+  <ellipse cx="282.9" cy="116.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(120 282.9 116.5)"/>
+  <ellipse cx="275.1" cy="103" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(180 275.1 103)"/>
+  <ellipse cx="282.9" cy="89.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(240 282.9 89.5)"/>
+  <ellipse cx="298.5" cy="89.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(300 298.5 89.5)"/>
+  <circle cx="290.7" cy="103" r="7" fill="#000"/>
+  <ellipse cx="310.5" cy="217" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5"/>
+  <ellipse cx="300.6" cy="234.1" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(60 300.6 234.1)"/>
+  <ellipse cx="280.8" cy="234.1" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(120 280.8 234.1)"/>
+  <ellipse cx="270.9" cy="217" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(180 270.9 217)"/>
+  <ellipse cx="280.8" cy="199.9" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(240 280.8 199.9)"/>
+  <ellipse cx="300.6" cy="199.9" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(300 300.6 199.9)"/>
+  <circle cx="290.7" cy="217" r="8.9" fill="#000"/>
+  <ellipse cx="207.6" cy="274" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5"/>
+  <ellipse cx="199.8" cy="287.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(60 199.8 287.5)"/>
+  <ellipse cx="184.2" cy="287.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(120 184.2 287.5)"/>
+  <ellipse cx="176.4" cy="274" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(180 176.4 274)"/>
+  <ellipse cx="184.2" cy="260.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(240 184.2 260.5)"/>
+  <ellipse cx="199.8" cy="260.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(300 199.8 260.5)"/>
+  <circle cx="192" cy="274" r="7" fill="#000"/>
+  <ellipse cx="113.1" cy="217" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5"/>
+  <ellipse cx="103.2" cy="234.1" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(60 103.2 234.1)"/>
+  <ellipse cx="83.4" cy="234.1" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(120 83.4 234.1)"/>
+  <ellipse cx="73.5" cy="217" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(180 73.5 217)"/>
+  <ellipse cx="83.4" cy="199.9" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(240 83.4 199.9)"/>
+  <ellipse cx="103.2" cy="199.9" rx="13.9" ry="9.9" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(300 103.2 199.9)"/>
+  <circle cx="93.3" cy="217" r="8.9" fill="#000"/>
+  <ellipse cx="108.9" cy="103" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5"/>
+  <ellipse cx="101.1" cy="116.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(60 101.1 116.5)"/>
+  <ellipse cx="85.5" cy="116.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(120 85.5 116.5)"/>
+  <ellipse cx="77.7" cy="103" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(180 77.7 103)"/>
+  <ellipse cx="85.5" cy="89.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(240 85.5 89.5)"/>
+  <ellipse cx="101.1" cy="89.5" rx="10.9" ry="7.8" fill="#fff" stroke="#000" stroke-width="3.5" transform="rotate(300 101.1 89.5)"/>
+  <circle cx="93.3" cy="103" r="7" fill="#000"/>
+  <rect ip:field="initial" ip:label="Initial" ip:default="A" ip:font="script" ip:size="110" ip:min="30" ip:lines="1" x="122" y="100" width="140" height="120" fill="none"/>
+</svg>

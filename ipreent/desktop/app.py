@@ -757,7 +757,7 @@ class MainWindow(QMainWindow):
                     continue
                 it = QListWidgetItem(QIcon(pix), t.name)
                 it.setData(Qt.UserRole, t)
-                it.setToolTip(f"{t.name} · {templates.category_name(t.category)}")
+                it.setToolTip(f"{t.name} · {', '.join(map(templates.category_name, t.categories))}")
                 self.gallery.addItem(it)
                 if pick is None or t.id == want:
                     pick = it
@@ -790,7 +790,7 @@ class MainWindow(QMainWindow):
         cat = b.property("category") if b else "all"
         for i in range(self.gallery.count()):
             it = self.gallery.item(i)
-            it.setHidden(cat != "all" and it.data(Qt.UserRole).category != cat)
+            it.setHidden(cat != "all" and cat not in it.data(Qt.UserRole).categories)
 
     def template_chosen(self, item, _prev=None):
         t = item.data(Qt.UserRole) if item else None

@@ -287,7 +287,8 @@ def _template_list(category=None):
     wname = max([18, *(len(t.name) for t in items)])
     for cat in templates.CATEGORIES:
         label = templates.category_name(cat)
-        group = [(n, t) for n, t in enumerate(items, 1) if t.category == cat]
+        # The full list names each template once, under its last category (a Christmas seal under Envelope seals).
+        group = [(n, t) for n, t in enumerate(items, 1) if (cat in t.categories if category else t.categories[-1] == cat)]
         if not group or (category and category != cat):
             continue
         print(label)
@@ -299,7 +300,7 @@ def _template_list(category=None):
 
 
 def _template_fields(t):
-    print(f"{t.name} ({t.id}, {templates.category_name(t.category)}):")
+    print(f"{t.name} ({t.id}, {', '.join(map(templates.category_name, t.categories))}):")
     if not t.fields:
         print(tr("  no text boxes: prints the picture as it is"))
     for f in t.fields:

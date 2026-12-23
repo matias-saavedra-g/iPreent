@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Wax heart seal" ip:category="love seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M335.1 161.1 C333.9 183.1 328.5 207.3 321.6 225.3 C314.6 243.3 311.1 256.9 293.4 269 C275.6 281.1 236.2 292.6 215 297.9 C193.9 303.3 186.4 304 166.6 301.2 C146.8 298.4 115 293.6 96.4 281.1 C77.9 268.7 64.2 245.2 55.4 226.5 C46.5 207.8 42.1 192.4 43.2 169.1 C44.4 145.8 51.9 108.2 62.2 86.9 C72.5 65.5 90.8 52.7 105.1 41 C119.3 29.4 127.3 21.8 147.7 17.2 C168.2 12.6 207.1 9.7 227.9 13.5 C248.7 17.4 255.5 27.1 272.3 40.4 C289.2 53.7 318.5 73.1 329 93.2 C339.4 113.4 336.4 139.1 335.1 161.1Z" fill="#000"/>
+  <circle cx="192" cy="160" r="121" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="192" cy="160" r="112" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="1 8"/>
+  <path d="M192 122.7 C167.9 67.7 106 81.4 106 139.9 C106 188.1 157.6 212.2 192 246.6 C226.4 212.2 278 188.1 278 139.9 C278 81.4 216.1 67.7 192 122.7Z" fill="#fff"/>
+  <path d="M192 129 C171.6 82.2 119 93.9 119 143.6 C119 184.4 162.8 204.9 192 234.1 C221.2 204.9 265 184.4 265 143.6 C265 93.9 212.4 82.2 192 129Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 8"/>
+  <rect ip:field="initial" ip:label="Initial" ip:default="M" ip:font="script" ip:size="84" ip:min="24" ip:lines="1" x="136" y="115" width="112" height="90" fill="none"/>
+</svg>

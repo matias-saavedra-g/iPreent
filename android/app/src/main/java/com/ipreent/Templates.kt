@@ -25,7 +25,8 @@ object Templates {
     const val NS = "urn:ipreent:template"
     private const val SVG_NS = "http://www.w3.org/2000/svg"
     val CATEGORIES = linkedMapOf("love" to "Love", "frames" to "Frames", "lists" to "Lists", "notes" to "Notes",
-        "party" to "Party", "food" to "Food", "labels" to "Labels", "christmas" to "Christmas", "holidays" to "Holidays", "mine" to "Mine")
+        "party" to "Party", "food" to "Food", "labels" to "Labels",
+        "seals" to "Envelope seals", "stamps" to "Stamps", "christmas" to "Christmas", "holidays" to "Holidays", "mine" to "Mine")
     val FONTS = listOf("round", "script", "sans", "bold")
     val LISTS = listOf("none", "check", "dot", "heart")
     const val LINE_HEIGHT = 1.25
@@ -49,7 +50,10 @@ object Templates {
         val id: String, val name: String, val category: String,
         val width: Double, val height: Double, val stretch: Double?, val fields: List<Field>,
         val svg: String, val season: Season? = null,
+        /** Further categories: `ip:category="christmas seals"` is Christmas, also Envelope seals. */
+        val also: List<String> = emptyList(),
     ) {
+        val categories get() = listOf(category) + also
         fun defaults() = fields.associate { it.key to it.default }
         /** True if [month]/[day] falls in the template's `ip:season`. */
         fun inSeason(month: Int, day: Int) = season?.contains(month, day) ?: false
@@ -85,10 +89,11 @@ object Templates {
     /** Templates in season first, the rest in file order (same as templates.gallery_order). */
     fun galleryOrder(items: List<Template>, month: Int, day: Int) = items.sortedBy { !it.inSeason(month, day) }
 
-    /** Category keys for the chips: those with a template in season first, then [CATEGORIES] order; only used ones. */
+    /** Category keys for the chips: those with a template in season first, then [CATEGORIES] order; only used ones.
+     *  Only a template's first category counts as in season: a Christmas seal brings Christmas to the front, not Envelope seals. */
     fun categoryOrder(items: List<Template>, month: Int, day: Int): List<String> {
         val hot = items.filter { it.inSeason(month, day) }.map { it.category }.toSet()
-        return CATEGORIES.keys.filter { k -> items.any { it.category == k } }.sortedBy { it !in hot }
+        return CATEGORIES.keys.filter { k -> items.any { k in it.categories } }.sortedBy { it !in hot }
     }
 
     private fun halfUp(v: Double) = floor(v + 0.5).toInt()
@@ -102,6 +107,9 @@ object Templates {
 
     /** `10-big-heart.svg` → `big-heart` (the number only orders the gallery). */
     fun idOf(fileName: String) = fileName.substringAfterLast('/').substringBeforeLast('.').replace(Regex("^\\d+-"), "")
+
+    /** Gallery order of a built-in file: by its number (100 comes after 99), then by name. */
+    fun fileOrder(names: Iterable<String>) = names.sortedWith(compareBy({ it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }, { it }))
 
     fun parse(svg: String, id: String = "template"): Template {
         val f = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
@@ -142,10 +150,10 @@ object Templates {
                 color = if (el.ip("color") == "white") "white" else "black",
             )
         }
-        val category = root.ip("category") ?: "mine"
+        val cats = (root.ip("category") ?: "").split(Regex("\\s+")).filter { it in CATEGORIES }.distinct().ifEmpty { listOf("mine") }
         return Template(id, root.ip("name")?.takeIf { it.isNotEmpty() } ?: id.replace("-", " ").replaceFirstChar { it.uppercase() },
-            if (category in CATEGORIES) category else "mine", w, h, stretch, fields.filter { it.w > 0 && it.h > 0 }, svg,
-            season(root.ip("season")))
+            cats[0], w, h, stretch, fields.filter { it.w > 0 && it.h > 0 }, svg,
+            season(root.ip("season")), cats.drop(1))
     }
 
     // ---- layout: the same rules (and test cases) as templates.py ----

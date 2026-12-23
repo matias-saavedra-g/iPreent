@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Postmark" ip:category="labels stamps">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="192" cy="160" r="100" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M317 151 L319.4 156.7 L325.6 157.2 L320.9 161.3 L322.3 167.3 L317 164.1 L311.7 167.3 L313.1 161.3 L308.4 157.2 L314.6 156.7Z" fill="#000"/>
+  <path d="M67 151 L69.4 156.7 L75.6 157.2 L70.9 161.3 L72.3 167.3 L67 164.1 L61.7 167.3 L63.1 161.3 L58.4 157.2 L64.6 156.7Z" fill="#000"/>
+  <path d="M96 126 H288 M96 194 H288" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M301.4 195.5 L322.3 202.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M294.5 212.2 L314.1 222.2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M285 227.6 L302.8 240.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M273.3 241.3 L288.9 256.9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M259.6 253 L272.5 270.8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M244.2 262.5 L254.2 282.1" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M227.5 269.4 L234.3 290.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M210 273.6 L213.4 295.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M192 275 L192 297" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M174 273.6 L170.6 295.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M156.5 269.4 L149.7 290.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M139.8 262.5 L129.8 282.1" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M124.4 253 L111.5 270.8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M110.7 241.3 L95.1 256.9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M99 227.6 L81.2 240.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M89.5 212.2 L69.9 222.2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M82.6 195.5 L61.7 202.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M82.6 124.5 L61.7 117.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M89.5 107.8 L69.9 97.8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M99 92.4 L81.2 79.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M110.7 78.7 L95.1 63.1" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M124.4 67 L111.5 49.2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M139.8 57.5 L129.8 37.9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M156.5 50.6 L149.7 29.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M174 46.4 L170.6 24.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M192 45 L192 23" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M210 46.4 L213.4 24.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M227.5 50.6 L234.3 29.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M244.2 57.5 L254.2 37.9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M259.6 67 L272.5 49.2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M273.3 78.7 L288.9 63.1" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M285 92.4 L302.8 79.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M294.5 107.8 L314.1 97.8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M301.4 124.5 L322.3 117.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="place" ip:label="Place" ip:default="HOME" ip:size="30" ip:min="14" ip:lines="1" x="137" y="78" width="110" height="40" fill="none"/>
+  <rect ip:field="date" ip:label="Date" ip:default="24 DEC 2026" ip:size="34" ip:min="16" ip:lines="1" x="100" y="133" width="184" height="54" fill="none"/>
+  <rect ip:field="note" ip:label="Note" ip:default="AIR MAIL" ip:size="24" ip:min="13" ip:lines="1" x="136" y="202" width="112" height="38" fill="none"/>
+</svg>

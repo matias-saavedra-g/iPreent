@@ -128,5 +128,177 @@
     "message": {"label": "Mensaje", "default": "Con cariño, mamá"}}},
   "salad-bowl": {"name": "Ensalada", "fields": {
     "title": {"label": "Título", "default": "Almuerzo de hoy"},
-    "message": {"label": "Mensaje", "default": "Ensalada César\npara Matías"}}}
+    "message": {"label": "Mensaje", "default": "Ensalada César\npara Matías"}}},
+  "wax-heart": {"name": "Sello de lacre con corazón", "fields": {"initial": {"label": "Inicial", "default": "M"}}},
+  "sealed-with-love": {"name": "Sellado con amor", "fields": {"message": {"label": "Mensaje", "default": "Sellado\ncon amor"}}},
+  "love-lock": {"name": "Candado de amor", "fields": {"message": {"label": "Mensaje", "default": "Solo\npara ti"}}},
+  "kiss-envelope": {"name": "Correo de amor", "fields": {"message": {"label": "Mensaje", "default": "Con todo mi amor"}}},
+  "laurel-monogram": {"name": "Monograma con laureles", "fields": {
+    "initial": {"label": "Inicial", "default": "M"},
+    "name": {"label": "Nombre", "default": "Familia"}}},
+  "floral-monogram": {"name": "Monograma floral", "fields": {"initial": {"label": "Inicial", "default": "A"}}},
+  "wax-monogram": {"name": "Monograma de lacre", "fields": {"initial": {"label": "Inicial", "default": "S"}}},
+  "mini-seals": {"name": "Cuatro sellos mini", "fields": {
+    "i1": {"label": "Sello 1", "default": "M"},
+    "i2": {"label": "Sello 2", "default": "M"},
+    "i3": {"label": "Sello 3", "default": "M"},
+    "i4": {"label": "Sello 4", "default": "M"}}},
+  "signed-sealed": {"name": "Firmada, sellada, enviada", "fields": {"items": {"label": "Elementos (uno por línea)", "default": "Escrita\nFirmada\nSellada"}}},
+  "paper-plane": {"name": "Avión de papel", "fields": {"message": {"label": "Mensaje", "default": "¡Tienes carta!"}}},
+  "open-when": {"name": "Ábrela cuando…", "fields": {
+    "title": {"label": "Título", "default": "Ábrela cuando"},
+    "message": {"label": "Mensaje", "default": "me extrañes"}}},
+  "sunny-seal": {"name": "Sello de sol", "fields": {"message": {"label": "Mensaje", "default": "Buenas\nnoticias"}}},
+  "birthday-seal": {"name": "Sello de cumpleaños", "fields": {"message": {"label": "Mensaje", "default": "¡Feliz cumple!"}}},
+  "rosette": {"name": "Escarapela", "fields": {"message": {"label": "Mensaje", "default": "Muchas\ngracias"}}},
+  "confetti-seal": {"name": "Sello de confeti", "fields": {
+    "title": {"label": "Título", "default": "¡Hurra!"},
+    "message": {"label": "Mensaje", "default": "Abre y celebra"}}},
+  "donut-seal": {"name": "Sello de dona", "fields": {"message": {"label": "Mensaje", "default": "Dulce\ncorreo"}}},
+  "cookie-seal": {"name": "Sello de galleta", "fields": {"message": {"label": "Mensaje", "default": "Un gustito\nadentro"}}},
+  "coffee-seal": {"name": "Sello de café", "fields": {"message": {"label": "Mensaje", "default": "Lee con cafecito"}}},
+  "postmark": {"name": "Matasellos", "fields": {
+    "place": {"label": "Lugar", "default": "CASA"},
+    "date": {"label": "Fecha", "default": "24 DIC 2026"},
+    "note": {"label": "Nota", "default": "POR AVIÓN"}}},
+  "return-address": {"name": "Remitente", "fields": {
+    "name": {"label": "Nombre", "default": "La familia"},
+    "address": {"label": "Dirección", "default": "Calle Feliz 1\nNuestra ciudad"}}},
+  "wrap-band": {"name": "Faja para sobre", "fields": {"message": {"label": "Mensaje", "default": "Abrazos\nadentro"}}},
+  "snowman-seal": {"name": "Sello muñeco de nieve", "fields": {"message": {"label": "Mensaje", "default": "Abrazo calentito"}}},
+  "reindeer-seal": {"name": "Sello de reno", "fields": {"message": {"label": "Mensaje", "default": "Entrega especial"}}},
+  "gingerbread-seal": {"name": "Sello de jengibre", "fields": {"message": {"label": "Mensaje", "default": "Horneado con amor"}}},
+  "santa-seal": {"name": "Sello del Viejito Pascuero", "fields": {"message": {"label": "Mensaje", "default": "Desde el Polo Norte"}}},
+  "north-pole-postmark": {"name": "Matasellos del Polo Norte", "fields": {
+    "date": {"label": "Fecha", "default": "24 DIC 2026"},
+    "place": {"label": "Lugar", "default": "POLO NORTE"}}},
+  "wreath-monogram": {"name": "Monograma con corona", "fields": {
+    "initial": {"label": "Inicial", "default": "N"},
+    "name": {"label": "Nombre", "default": "2026"}}},
+  "christmas-wax": {"name": "Sello de lacre navideño", "fields": {"message": {"label": "Mensaje", "default": "Feliz Navidad"}}},
+  "bells-seal": {"name": "Sello de campanas", "fields": {"message": {"label": "Mensaje", "default": "No abrir antes\ndel 24"}}},
+  "new-year-seal": {"name": "Sello de Año Nuevo", "fields": {
+    "year": {"label": "Año", "default": "2027"},
+    "message": {"label": "Mensaje", "default": "Feliz Año Nuevo"}}},
+  "fiestas-patrias-seal": {"name": "Sello de Fiestas Patrias", "fields": {"message": {"label": "Mensaje", "default": "¡Viva Chile!"}}},
+  "ghost-seal": {"name": "Sello de fantasma", "fields": {"message": {"label": "Mensaje", "default": "Ábrela si te atreves"}}},
+  "cupid-seal": {"name": "Sello de Cupido", "fields": {
+    "initials": {"label": "Iniciales", "default": "M + Y"},
+    "message": {"label": "Mensaje", "default": "Feliz San Valentín"}}},
+  "bunny-seal": {"name": "Sello de conejito", "fields": {"message": {"label": "Mensaje", "default": "¡Feliz Pascua!"}}},
+  "tulip-seal": {"name": "Sello del Día de la Madre", "fields": {"message": {"label": "Mensaje", "default": "Para ti, mamá"}}},
+  "moustache-seal": {"name": "Sello del Día del Padre", "fields": {"message": {"label": "Mensaje", "default": "El mejor papá"}}},
+  "pinwheel-seal": {"name": "Sello del Día del Niño", "fields": {"message": {"label": "Mensaje", "default": "¡A jugar!"}}},
+  "apple-seal": {"name": "Sello para profes", "fields": {"message": {"label": "Mensaje", "default": "¡Gracias, profe!"}}},
+  "owl-post": {"name": "Correo por lechuza", "fields": {"message": {"label": "Mensaje", "default": "Entrega por lechuza"}}},
+  "wizard-crest": {"name": "Escudo de escuela de magia", "fields": {"school": {"label": "Escuela", "default": "Escuela de Magia"}}},
+  "wizard-wax": {"name": "Lacre del director", "fields": {
+    "initial": {"label": "Inicial", "default": "H"},
+    "message": {"label": "Mensaje", "default": "vía lechuza"}}},
+  "glasses-and-bolt": {"name": "Lentes y rayo", "fields": {"message": {"label": "Mensaje", "default": "La carta elegida"}}},
+  "wizard-hat": {"name": "Sello de sombrero de mago", "fields": {"message": {"label": "Mensaje", "default": "Sellado con magia"}}},
+  "potion-seal": {"name": "Sello de poción", "fields": {"message": {"label": "Mensaje", "default": "Frágil: poción"}}},
+  "winged-ball": {"name": "Sello de bola alada", "fields": {"message": {"label": "Mensaje", "default": "¡Atrápame!"}}},
+  "castle-seal": {"name": "Sello de castillo", "fields": {"message": {"label": "Mensaje", "default": "Te invito"}}},
+  "stag-seal": {"name": "Sello de ciervo guardián", "fields": {"message": {"label": "Mensaje", "default": "Buen viaje"}}},
+  "wand-seal": {"name": "Sello de varita", "fields": {"message": {"label": "Mensaje", "default": "Agita, gira y abre"}}},
+  "magic-express": {"name": "Sello del tren mágico", "fields": {"message": {"label": "Mensaje", "default": "Expreso mágico"}}},
+  "love-stamp": {"name": "Estampilla de tortolitos", "fields": {
+    "value": {"label": "Valor", "default": "1 beso"},
+    "place": {"label": "Lugar", "default": "CORREO DE AMOR"}}},
+  "balloon-stamp": {"name": "Estampilla de globo", "fields": {
+    "value": {"label": "Valor", "default": "100%"},
+    "place": {"label": "Lugar", "default": "HECHO CON AMOR"}}},
+  "monogram-stamp": {"name": "Estampilla con monograma", "fields": {
+    "initial": {"label": "Inicial", "default": "M"},
+    "place": {"label": "Lugar", "default": "CORREO FAMILIAR"}}},
+  "list-stamp": {"name": "Estampilla de lista", "fields": {
+    "value": {"label": "Valor", "default": "¡Listo!"},
+    "place": {"label": "Lugar", "default": "ESCRITA Y ENVIADA"}}},
+  "airmail-stamp": {"name": "Estampilla de correo aéreo", "fields": {
+    "value": {"label": "Valor", "default": "1 abrazo"},
+    "place": {"label": "Lugar", "default": "POR AVIÓN"}}},
+  "cat-stamp": {"name": "Estampilla de gato", "fields": {
+    "value": {"label": "Valor", "default": "1 ronroneo"},
+    "place": {"label": "Lugar", "default": "CORREO GATUNO"}}},
+  "party-stamp": {"name": "Estampilla de cumpleaños", "fields": {
+    "value": {"label": "Valor", "default": "¡Yupi!"},
+    "place": {"label": "Lugar", "default": "FELIZ CUMPLEAÑOS"}}},
+  "cupcake-stamp": {"name": "Estampilla de cupcake", "fields": {
+    "value": {"label": "Valor", "default": "1 mordisco"},
+    "place": {"label": "Lugar", "default": "CORREO DULCE"}}},
+  "avocado-stamp": {"name": "Estampilla de palta", "fields": {
+    "value": {"label": "Valor", "default": "1 pan"},
+    "place": {"label": "Lugar", "default": "CORREO PALTA"}}},
+  "mountain-stamp": {"name": "Estampilla de cordillera", "fields": {
+    "value": {"label": "Valor", "default": "1 abrazo"},
+    "place": {"label": "Lugar", "default": "CORREO DE CASA"}}},
+  "blank-stamp": {"name": "Estampilla para dibujar", "fields": {
+    "value": {"label": "Valor", "default": "1"},
+    "place": {"label": "Lugar", "default": "MI ESTAMPILLA"}}},
+  "mini-stamps": {"name": "Cuatro estampillas mini", "fields": {
+    "t1": {"label": "Estampilla 1", "default": "CON AMOR"},
+    "t2": {"label": "Estampilla 2", "default": "LECHUZA"},
+    "t3": {"label": "Estampilla 3", "default": "NAVIDAD"},
+    "t4": {"label": "Estampilla 4", "default": "HOLA"}}},
+  "tree-stamp": {"name": "Estampilla de arbolito", "fields": {
+    "value": {"label": "Valor", "default": "25"},
+    "place": {"label": "Lugar", "default": "NAVIDAD 2026"}}},
+  "snowman-stamp": {"name": "Estampilla muñeco de nieve", "fields": {
+    "value": {"label": "Valor", "default": "¡Brr!"},
+    "place": {"label": "Lugar", "default": "CORREO NEVADO"}}},
+  "reindeer-stamp": {"name": "Estampilla de reno", "fields": {
+    "value": {"label": "Valor", "default": "Expreso"},
+    "place": {"label": "Lugar", "default": "CORREO DE RENOS"}}},
+  "santa-stamp": {"name": "Estampilla del Viejito Pascuero", "fields": {
+    "value": {"label": "Valor", "default": "¡Jo jo jo!"},
+    "place": {"label": "Lugar", "default": "CORREO POLO NORTE"}}},
+  "gingerbread-stamp": {"name": "Estampilla de jengibre", "fields": {
+    "value": {"label": "Valor", "default": "¡Ñam!"},
+    "place": {"label": "Lugar", "default": "NAVIDAD 2026"}}},
+  "new-year-stamp": {"name": "Estampilla de Año Nuevo", "fields": {
+    "value": {"label": "Valor", "default": "2027"},
+    "place": {"label": "Lugar", "default": "FELIZ AÑO NUEVO"}}},
+  "kite-stamp": {"name": "Estampilla de Fiestas Patrias", "fields": {
+    "value": {"label": "Valor", "default": "18"},
+    "place": {"label": "Lugar", "default": "CORREO DIECIOCHERO"}}},
+  "ghost-stamp": {"name": "Estampilla de Halloween", "fields": {
+    "value": {"label": "Valor", "default": "¡Bu!"},
+    "place": {"label": "Lugar", "default": "CORREO FANTASMA"}}},
+  "cupid-stamp": {"name": "Estampilla de San Valentín", "fields": {
+    "value": {"label": "Valor", "default": "14 feb"},
+    "place": {"label": "Lugar", "default": "PARA MI AMOR"}}},
+  "bunny-stamp": {"name": "Estampilla de Pascua", "fields": {
+    "value": {"label": "Valor", "default": "¡Hop!"},
+    "place": {"label": "Lugar", "default": "FELIZ PASCUA"}}},
+  "tulip-stamp": {"name": "Estampilla del Día de la Madre", "fields": {
+    "value": {"label": "Valor", "default": "Mamá n.º 1"},
+    "place": {"label": "Lugar", "default": "CON AMOR"}}},
+  "moustache-stamp": {"name": "Estampilla del Día del Padre", "fields": {
+    "value": {"label": "Valor", "default": "Papá n.º 1"},
+    "place": {"label": "Lugar", "default": "CORREO PAPÁ"}}},
+  "pinwheel-stamp": {"name": "Estampilla del Día del Niño", "fields": {
+    "value": {"label": "Valor", "default": "¡A jugar!"},
+    "place": {"label": "Lugar", "default": "CORREO INFANTIL"}}},
+  "apple-stamp": {"name": "Estampilla para profes", "fields": {
+    "value": {"label": "Valor", "default": "7,0"},
+    "place": {"label": "Lugar", "default": "GRACIAS, PROFE"}}},
+  "owl-stamp": {"name": "Estampilla de lechuza", "fields": {
+    "value": {"label": "Valor", "default": "1 pluma"},
+    "place": {"label": "Lugar", "default": "CORREO LECHUZA"}}},
+  "castle-stamp": {"name": "Estampilla de castillo", "fields": {
+    "value": {"label": "Valor", "default": "7 varitas"},
+    "place": {"label": "Lugar", "default": "ESCUELA DE MAGIA"}}},
+  "hat-stamp": {"name": "Estampilla de sombrero de mago", "fields": {
+    "value": {"label": "Valor", "default": "3 hechizos"},
+    "place": {"label": "Lugar", "default": "CORREO MÁGICO"}}},
+  "train-stamp": {"name": "Estampilla del tren mágico", "fields": {
+    "value": {"label": "Valor", "default": "1 pasaje"},
+    "place": {"label": "Lugar", "default": "EXPRESO MÁGICO"}}},
+  "potion-stamp": {"name": "Estampilla de poción", "fields": {
+    "value": {"label": "Valor", "default": "1 gota"},
+    "place": {"label": "Lugar", "default": "POCIONES"}}},
+  "stag-stamp": {"name": "Estampilla de ciervo guardián", "fields": {
+    "value": {"label": "Valor", "default": "Siempre"},
+    "place": {"label": "Lugar", "default": "CORREO DEL BOSQUE"}}}
 }

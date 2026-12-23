@@ -108,6 +108,19 @@ def test_seasons_and_gallery_order():
     assert t.category_order(items, 7, 1) == ["love", "christmas", "holidays"]
 
 
+def test_a_template_can_be_in_several_categories():
+    # Same cases as TemplatesTest.kt.
+    def tp(cats, extra=""):
+        return t.parse(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 100" '
+                       f'ip:category="{cats}" {extra}/>', "x")
+    assert tp("christmas seals").category == "christmas" and tp("christmas seals").categories == ("christmas", "seals")
+    assert tp(" seals  nope seals ").categories == ("seals",)
+    assert tp("nope").categories == ("mine",) and tp("").categories == ("mine",)
+    items = [tp("love seals"), tp("christmas seals stamps", 'ip:season="11-01..12-26"'), tp("notes")]
+    assert t.category_order(items, 7, 1) == ["love", "notes", "seals", "stamps", "christmas"]
+    assert t.category_order(items, 12, 1) == ["christmas", "love", "notes", "seals", "stamps"]
+
+
 # ---- Python only -------------------------------------------------------------------------------
 
 def test_builtin_collection_is_complete_and_sane():
@@ -128,6 +141,42 @@ def test_builtin_collection_is_complete_and_sane():
         # the defaults fit without shrinking to the minimum or stretching
         lay = t.layout(x, None, 384, t.measure)
         assert lay.extra == 0, x.id
+
+
+def test_seals_and_stamps_cover_every_theme():
+    items = t.builtin()
+    themes = set(t.CATEGORIES) - {"mine", "seals", "stamps"}
+    for kind in ("seals", "stamps"):
+        got = [x for x in items if kind in x.categories]
+        assert len(got) >= 25
+        assert {x.category for x in got} >= themes, kind
+        assert any(x.category == kind for x in got)               # the wizard ones have no other theme
+
+
+def test_builtin_order_follows_the_file_numbers():
+    # 100-... comes after 99-..., so the numbers `ipreent template N` takes don't move when files are added.
+    ids = [x.id for x in t.builtin()]
+    assert ids[0] == "big-heart" and ids.index("salad-bowl") + 1 == ids.index("wax-heart")
+    assert ids[2] == "heart-garland" and ids[46] == "salad-bowl"
+
+
+def test_example_texts_stay_readable_in_every_language(monkeypatch):
+    # Seals and stamps are small: their example texts must fit their boxes, in English and Spanish.
+    pytest.importorskip("resvg_py")
+    from ipreent import i18n
+    for lang in ("en", "es"):
+        monkeypatch.setenv("IPREENT_LANG", lang)
+        i18n.reload()
+        t.builtin.cache_clear()
+        for x in t.builtin():
+            if not {"seals", "stamps"} & set(x.categories):
+                continue
+            for f in x.fields:
+                got = t.fit(f.default, f.w, f.h, f.size, f.min, lambda s, size, font=f.font: t.measure(s, size, font), f.list, f.lines)
+                assert got.fits, (lang, x.id, f.key)
+    monkeypatch.setenv("IPREENT_LANG", "en")
+    i18n.reload()
+    t.builtin.cache_clear()
 
 
 def test_android_has_the_same_templates_and_fonts():

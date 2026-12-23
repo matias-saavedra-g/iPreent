@@ -273,6 +273,8 @@
     <string name="category_party">Fiesta</string>
     <string name="category_food">Comida</string>
     <string name="category_labels">Etiquetas</string>
+    <string name="category_seals">Sellos de sobre</string>
+    <string name="category_stamps">Estampillas</string>
     <string name="category_christmas">Navidad</string>
     <string name="category_holidays">Fechas especiales</string>
     <string name="category_mine">Mis diseños</string>

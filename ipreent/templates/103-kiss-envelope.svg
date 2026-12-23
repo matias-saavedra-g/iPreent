@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Love mail" ip:category="love seals">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="331" cy="160" r="3" fill="#000"/>
+  <circle cx="329.3" cy="181.7" r="3" fill="#000"/>
+  <circle cx="324.2" cy="203" r="3" fill="#000"/>
+  <circle cx="315.8" cy="223.1" r="3" fill="#000"/>
+  <circle cx="304.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="290.3" cy="258.3" r="3" fill="#000"/>
+  <circle cx="273.7" cy="272.5" r="3" fill="#000"/>
+  <circle cx="255.1" cy="283.8" r="3" fill="#000"/>
+  <circle cx="235" cy="292.2" r="3" fill="#000"/>
+  <circle cx="213.7" cy="297.3" r="3" fill="#000"/>
+  <circle cx="192" cy="299" r="3" fill="#000"/>
+  <circle cx="170.3" cy="297.3" r="3" fill="#000"/>
+  <circle cx="149" cy="292.2" r="3" fill="#000"/>
+  <circle cx="128.9" cy="283.8" r="3" fill="#000"/>
+  <circle cx="110.3" cy="272.5" r="3" fill="#000"/>
+  <circle cx="93.7" cy="258.3" r="3" fill="#000"/>
+  <circle cx="79.5" cy="241.7" r="3" fill="#000"/>
+  <circle cx="68.2" cy="223.1" r="3" fill="#000"/>
+  <circle cx="59.8" cy="203" r="3" fill="#000"/>
+  <circle cx="54.7" cy="181.7" r="3" fill="#000"/>
+  <circle cx="53" cy="160" r="3" fill="#000"/>
+  <circle cx="54.7" cy="138.3" r="3" fill="#000"/>
+  <circle cx="59.8" cy="117" r="3" fill="#000"/>
+  <circle cx="68.2" cy="96.9" r="3" fill="#000"/>
+  <circle cx="79.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="93.7" cy="61.7" r="3" fill="#000"/>
+  <circle cx="110.3" cy="47.5" r="3" fill="#000"/>
+  <circle cx="128.9" cy="36.2" r="3" fill="#000"/>
+  <circle cx="149" cy="27.8" r="3" fill="#000"/>
+  <circle cx="170.3" cy="22.7" r="3" fill="#000"/>
+  <circle cx="192" cy="21" r="3" fill="#000"/>
+  <circle cx="213.7" cy="22.7" r="3" fill="#000"/>
+  <circle cx="235" cy="27.8" r="3" fill="#000"/>
+  <circle cx="255.1" cy="36.2" r="3" fill="#000"/>
+  <circle cx="273.7" cy="47.5" r="3" fill="#000"/>
+  <circle cx="290.3" cy="61.7" r="3" fill="#000"/>
+  <circle cx="304.5" cy="78.3" r="3" fill="#000"/>
+  <circle cx="315.8" cy="96.9" r="3" fill="#000"/>
+  <circle cx="324.2" cy="117" r="3" fill="#000"/>
+  <circle cx="329.3" cy="138.3" r="3" fill="#000"/>
+  <circle cx="192" cy="160" r="128" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <rect x="104" y="104" width="176" height="112" rx="10" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"/>
+  <path d="M106 110 L192 172 L278 110" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M106 210 L164 154 M278 210 L220 154" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="192" cy="166" r="21" fill="#fff"/>
+  <path d="M192 158.4 C186.4 145.6 172 148.8 172 162.4 C172 173.6 184 179.2 192 187.2 C200 179.2 212 173.6 212 162.4 C212 148.8 197.6 145.6 192 158.4Z" fill="#000"/>
+  <path d="M192 65.8 C188.4 57.4 179 59.5 179 68.4 C179 75.6 186.8 79.3 192 84.5 C197.2 79.3 205 75.6 205 68.4 C205 59.5 195.6 57.4 192 65.8Z" fill="#000"/>
+  <path d="M150 80.2 C147.8 75 142 76.3 142 81.8 C142 86.2 146.8 88.5 150 91.7 C153.2 88.5 158 86.2 158 81.8 C158 76.3 152.2 75 150 80.2Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M234 80.2 C231.8 75 226 76.3 226 81.8 C226 86.2 230.8 88.5 234 91.7 C237.2 88.5 242 86.2 242 81.8 C242 76.3 236.2 75 234 80.2Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <rect ip:field="message" ip:label="Message" ip:default="With all my love" ip:font="script" ip:size="30" ip:min="14" ip:lines="1" x="107" y="223" width="170" height="38" fill="none"/>
+</svg>

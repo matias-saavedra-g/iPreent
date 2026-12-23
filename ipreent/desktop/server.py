@@ -15,8 +15,8 @@ Endpoints (all answer JSON):
     POST /barcode             body = plain text, or JSON {"text"} (Code 128)
     POST /receipt             JSON {"business", "address", "url", "footer", "number",
                               "items": [{"name", "price", "qty"}]} (total in CLP, barcode)
-    GET  /templates           the template collection: [{"id", "name", "category", "fields": [{"key", "label",
-                              "default", "multiline"}]}]
+    GET  /templates           the template collection: [{"id", "name", "category", "categories",
+                              "fields": [{"key", "label", "default", "multiline"}]}]
     POST /template            JSON {"name": "big-heart", "values": {"message": "..."}}, or ?name=big-heart with
                               plain text for the first box (missing boxes keep their example text)
     POST /feed                ?lines=100
@@ -281,7 +281,7 @@ class _Handler(BaseHTTPRequestHandler):
         return {**job, "number": r.number, "total": r.total}
 
     def get_templates(self, q):
-        return [{"id": t.id, "name": t.name, "category": t.category,
+        return [{"id": t.id, "name": t.name, "category": t.category, "categories": list(t.categories),
                  "fields": [{"key": f.key, "label": f.label, "default": f.default, "multiline": f.multiline}
                             for f in t.fields]} for t in templates.all_templates()]
 

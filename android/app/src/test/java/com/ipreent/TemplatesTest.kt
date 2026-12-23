@@ -99,6 +99,24 @@ class TemplatesTest {
         assertEquals(listOf("love", "christmas", "holidays"), Templates.categoryOrder(items, 7, 1))
     }
 
+    @Test fun aTemplateCanBeInSeveralCategories() {
+        fun tp(cats: String, extra: String = "") = Templates.parse("""<svg xmlns="http://www.w3.org/2000/svg" """ +
+            """xmlns:ip="urn:ipreent:template" viewBox="0 0 384 100" ip:category="$cats" $extra/>""", "x")
+        assertEquals("christmas", tp("christmas seals").category)
+        assertEquals(listOf("christmas", "seals"), tp("christmas seals").categories)
+        assertEquals(listOf("seals"), tp(" seals  nope seals ").categories)
+        assertEquals(listOf("mine"), tp("nope").categories)
+        assertEquals(listOf("mine"), tp("").categories)
+        val items = listOf(tp("love seals"), tp("christmas seals stamps", "ip:season=\"11-01..12-26\""), tp("notes"))
+        assertEquals(listOf("love", "notes", "seals", "stamps", "christmas"), Templates.categoryOrder(items, 7, 1))
+        assertEquals(listOf("christmas", "love", "notes", "seals", "stamps"), Templates.categoryOrder(items, 12, 1))
+    }
+
+    @Test fun builtInFilesAreOrderedByNumber() {
+        assertEquals(listOf("10-a.svg", "99-b.svg", "100-c.svg", "101-a.svg"),
+            Templates.fileOrder(listOf("100-c.svg", "101-a.svg", "10-a.svg", "99-b.svg")))
+    }
+
     @Test fun bundledTemplatesParse() {
         val files = File("src/main/assets/templates").listFiles { f -> f.name.endsWith(".svg") }!!.sortedBy { it.name }
         assertTrue(files.size >= 15)

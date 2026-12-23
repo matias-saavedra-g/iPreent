@@ -34,7 +34,7 @@ object TemplateArt {
             "sans" to Typeface.DEFAULT, "bold" to Typeface.DEFAULT_BOLD,
         )
         mineDir = File(ctx.filesDir, "templates")
-        builtin = (a.list("templates") ?: emptyArray()).filter { it.endsWith(".svg") }.sorted().map { name ->
+        builtin = Templates.fileOrder((a.list("templates") ?: emptyArray()).filter { it.endsWith(".svg") }).map { name ->
             Templates.parse(a.open("templates/$name").bufferedReader().use { it.readText() }, Templates.idOf(name))
         }
     }
@@ -66,7 +66,7 @@ object TemplateArt {
 
     private fun mine(): List<Templates.Template> =
         (mineDir.listFiles { f -> f.name.endsWith(".svg", ignoreCase = true) } ?: emptyArray()).sortedBy { it.name }.mapNotNull { f ->
-            runCatching { Templates.parse(f.readText(), Templates.idOf(f.name)).copy(category = "mine") }.getOrNull()
+            runCatching { Templates.parse(f.readText(), Templates.idOf(f.name)).copy(category = "mine", also = emptyList()) }.getOrNull()
         }
 
     /** Copies a picked SVG into Mine after checking it can be drawn. Returns the new template. */
@@ -75,7 +75,7 @@ object TemplateArt {
             ?: throw Templates.TemplateError("can't read the file", R.string.err_tpl_unreadable)
         val name = (Sources.displayName(ctx, uri) ?: "my-template").substringBeforeLast('.')
             .replace(Regex("[^A-Za-z0-9_-]+"), "-").trim('-').ifEmpty { "my-template" }
-        val t = Templates.parse(text, Templates.idOf(name)).copy(category = "mine")
+        val t = Templates.parse(text, Templates.idOf(name)).copy(category = "mine", also = emptyList())
         render(t, null, 64)
         mineDir.mkdirs()
         File(mineDir, "${t.id}.svg").writeText(text)      // named by id, so delete() finds it
