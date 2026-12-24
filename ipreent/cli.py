@@ -8,6 +8,7 @@ Examples:
   ipreent receipt -b "My shop" -i "Coffee" 1800 -i "Empanada" 2990 2
   ipreent template                   cute designs to fill in: hearts, frames, lists, tags
   ipreent template big-heart "Te quiero"   print one with your text
+  ipreent code wifi "My network" "password"   QR codes and barcodes: Wi-Fi, contact, EAN-13...
   ipreent ruler 150                  a 15 cm ruler, millimetre accurate (also to time the printer)
   ipreent queue                      what is printing and how long it has left
   ipreent settings darkness darker   change the default darkness
@@ -22,7 +23,7 @@ import time
 
 from PIL import Image
 
-from . import __version__, api, busy, config, convert, features, imaging, protocol, receipt, ruler, templates
+from . import __version__, api, busy, codes, config, convert, features, imaging, protocol, receipt, ruler, templates
 from .models import details, lookup
 from . import i18n
 from .i18n import tr, trn
@@ -360,6 +361,72 @@ async def cmd_template(args):
     await _print_items(args, items, f"{t.name}: {first.splitlines()[0][:30]}" if first != t.name else t.name)
 
 
+def _code_list():
+    for group, title in (("qr", tr("QR codes")), ("bar", tr("Barcodes and other codes"))):
+        print(title)
+        for k in codes.kinds(group):
+            print(f"  {k.id:<12}{k.name}")
+        print()
+    print(tr("What to fill in: ipreent code KIND --fields"))
+
+
+def _code_fields(k):
+    print(f"{k.id}: {k.name}")
+    print(k.help + "\n")
+    for f in k.fields:
+        notes = [f.hint] if f.hint else []
+        if f.type == "choice":
+            notes.append(tr("one of: {0} (default {1})", ", ".join(i for i, _ in f.options), f.options[0][0]))
+        elif f.type == "check":
+            notes.append(tr("yes or no"))
+        if f.required:
+            notes.append(tr("required"))
+        print(f"  {f.key:<10}{f.label}" + (f"  ({'; '.join(notes)})" if notes else ""))
+
+
+def _code_values(k, args):
+    """Fields from the texts in order (- = stdin) and --set KEY=TEXT."""
+    if len(args.text) > len(k.fields):
+        sys.exit(tr("Error: {0} takes up to {1} texts; quote the ones with spaces.", k.id, len(k.fields)))
+    values = {f.key: sys.stdin.read().rstrip("\n") if t == "-" else t for f, t in zip(k.fields, args.text)}
+    for pair in args.set or ():
+        key, eq, value = pair.partition("=")
+        if not eq or key not in [f.key for f in k.fields]:
+            sys.exit(tr("Error: use --set KEY=TEXT with one of: {0}", ", ".join(f.key for f in k.fields)))
+        values[key] = value
+    return {key: v.replace("\\n", "\n") if k.field(key).type == "lines" else v for key, v in values.items()}
+
+
+async def cmd_code(args):
+    if not args.kind:
+        _code_list()
+        return
+    k = codes.kind(args.kind)
+    if args.fields:
+        _code_fields(k)
+        return
+    values = _code_values(k, args)
+
+    def make(width):
+        return codes.make(k.id, values, width, args.size, args.level, args.caption or "", args.along, args.details)
+    m = _offline_model(args)
+    width = args.width or m.width
+    try:
+        code = make(width)                      # checks the data before taking the printer
+    except codes.CodeError as e:
+        sys.exit(tr("Error: {0}", e))
+    if code.note(m.dpi):
+        print(code.note(m.dpi), file=sys.stderr)
+    if args.preview:
+        rows, _ = api.rows_for([(code.image, True)], width)
+        img = Image.new("1", (width, len(rows)), 1)
+        img.putdata([0 if px else 1 for row in rows for px in row])
+        img.save(args.preview)
+        print(tr("Wrote {0}: {1}, {2}x{3} dots", args.preview, k.name, width, len(rows)))
+        return
+    await _print_items(args, lambda w: [(make(w).image, True)], k.name)
+
+
 async def cmd_status(args):
     info = busy.current()
     if info:                               # it can't take a second connection while printing
@@ -678,6 +745,7 @@ HOME = {
     "text": ('ipreent text "Hello"', tr("a note (or pipe text in)")),
     "receipt": ('ipreent receipt -i "Coffee" 1800', tr("a receipt with total and barcode")),
     "template": ('ipreent template', tr("cute designs: hearts, frames, lists, tags")),
+    "code": ("ipreent code", tr("QR codes and barcodes: Wi-Fi, contact, EAN-13...")),
     "status": ("ipreent status", tr("paper and battery")),
     "preview": ("ipreent preview FILE", tr("PNG of what would print")),
     "queue": ("ipreent queue", tr("what is printing, time left")),
@@ -849,6 +917,37 @@ def main(argv=None):
     s.add_argument("--feed", type=int, help=tr("blank lines after the print (default ~96)"))
     queue_args(s)
     s.set_defaults(fn=cmd_template)
+
+    s = sub.add_parser(
+        "code", help=tr("QR codes and barcodes: Wi-Fi, contact, WhatsApp, event, EAN-13, Code 128..."),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=tr("Print a QR code or a barcode. Choose what it holds and give the texts in order, or by name "
+                    "with --set.\nThe data is checked first (check digits, IBAN, dates). Without KIND, lists them all."),
+        epilog=tr("examples:\n"
+               "  ipreent code                                      # every kind\n"
+               "  ipreent code wifi \"My network\" \"password\" --details\n"
+               "  ipreent code link example.com/menu --caption \"Our menu\"\n"
+               "  ipreent code contact --set first=Ana --set phone=+56912345678\n"
+               "  ipreent code event \"Party\" \"2027-03-20 19:30\" --set place=\"My house\"\n"
+               "  ipreent code ean13 200123456789                   # adds the check digit\n"
+               "  ipreent code code128 BOX-0042 --size small --preview box.png\n"
+               "  ipreent code wifi --fields                        # what you can fill in"))
+    s.add_argument("kind", nargs="?", choices=[k.id for k in codes.kinds()], metavar="KIND",
+                   help=tr("what it holds, from the list"))
+    s.add_argument("text", nargs="*", help=tr("the texts, in the order --fields shows (- = stdin)"))
+    s.add_argument("-s", "--set", action="append", metavar="KEY=TEXT", help=tr("one field by name (repeatable)"))
+    s.add_argument("--fields", action="store_true", help=tr("show what this kind needs and stop"))
+    s.add_argument("--size", choices=codes.SIZES, help=tr("default: medium for square codes, large for barcodes"))
+    s.add_argument("--level", choices=codes.LEVELS, default="M",
+                   help=tr("QR error correction: L, M (default), Q or H; more survives damage but makes a denser code"))
+    s.add_argument("--caption", metavar="TEXT", help=tr("text to print below"))
+    s.add_argument("--details", action="store_true", help=tr("write what a QR code holds below it too"))
+    s.add_argument("--along", action="store_true", help=tr("barcodes: print along the paper (long ones do it on their own)"))
+    s.add_argument("--preview", metavar="PNG", help=tr("save a picture instead of printing"))
+    s.add_argument("-n", "--copies", type=int, default=1)
+    s.add_argument("--feed", type=int, help=tr("blank lines after the print (default ~96)"))
+    queue_args(s)
+    s.set_defaults(fn=cmd_code)
 
     s = sub.add_parser("status", help=tr("paper / battery"))
     s.add_argument("--json", action="store_true")

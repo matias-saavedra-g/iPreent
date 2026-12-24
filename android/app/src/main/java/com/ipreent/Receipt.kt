@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
-import com.google.zxing.oned.Code128Writer
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.SimpleDateFormat
@@ -204,7 +203,7 @@ object ReceiptArt {
         s.y += px(18f)
         for (line in wrap(r.footer, footer, width - 2 * m)) { s.text(line, footer, 'c'); s.y += lh(footer) }
         s.y += px(14f)
-        val mods = BooleanArray(10) + Code128Writer().encode(r.number) + BooleanArray(10)   // quiet zones
+        val mods = List(10) { false } + Codes.code128(r.number) + List(10) { false }   // quiet zones
         val scale = width / mods.size
         if (scale <= 0) fail(R.string.err_barcode_long, "receipt number too long for a barcode on this paper")
         val left = ((width - mods.size * scale) / 2).toFloat()

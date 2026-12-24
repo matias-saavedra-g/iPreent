@@ -2,6 +2,23 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
+## Unreleased
+**QR codes and barcodes for everything**: choose what the code is for, fill in the fields, and the app writes it the way
+phones and scanners expect. In the phone app, Windows, the command line and the HTTP API, in English and Spanish.
+- **14 kinds of QR code**: link, text, Wi-Fi, contact, WhatsApp, phone call, SMS, email, location, calendar event, social
+  profile, SEPA bank transfer, Bitcoin and two-step login (TOTP) backup.
+- **14 kinds of barcode**: Code 128, EAN-13, EAN-8, UPC-A, UPC-E, ISBN, ITF-14, GS1-128 (batch and expiry), Code 39,
+  Interleaved 2 of 5, Codabar, Data Matrix, PDF417 and Aztec.
+- Mistakes are caught before printing: check digits are added or checked, and so are IBANs, dates and Wi-Fi password lengths.
+- Three sizes, how much damage a QR code survives, a text below, and what the code holds written out for people.
+- Barcodes too long for the paper turn along it on their own, instead of failing. The apps warn when bars are so thin that they
+  may not scan.
+- Codes print sharper to scan: QR codes now have the full white border, and accents always go in as UTF-8.
+- **Command line**: `ipreent code wifi "My network" "password"`; `ipreent code` lists every kind. **HTTP API**: `GET /codes`, and
+  `"type"` in `POST /qr` and `POST /barcode`; plain text works as before.
+- Wi-Fi passwords and two-step keys are not remembered by the apps. On Android a two-step login code isn't kept in the history;
+  a printed Wi-Fi code is, as a picture.
+
 ## v0.13.0
 **Search in Templates**, by name or by what you mean, in English and Spanish: "boda" finds the monograms, "gatito" the
 cat stamp. It forgives typos, shows results as you type and works without internet.

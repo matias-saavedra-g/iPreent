@@ -249,9 +249,7 @@
     <string name="job_holegrid">%1$d × %2$d holes</string>
     <string name="code_qr" translatable="false">QR</string>
     <string name="code_barcode">Barcode</string>
-    <string name="code_content">Link or text</string>
-    <string name="code_caption">Caption (optional)</string>
-    <string name="job_code">code</string>
+    <string name="code_pick_date">Choose the date</string>
 
     <!-- Receipt -->
     <string name="receipt_business_details">Business details</string>

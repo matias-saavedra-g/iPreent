@@ -10,9 +10,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.annotation.StringRes
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.MultiFormatWriter
-import com.google.zxing.EncodeHintType
 
 enum class Dither(@StringRes val label: Int) {
     FLOYD(R.string.dither_floyd), ATKINSON(R.string.dither_atkinson), THRESHOLD(R.string.dither_threshold)
@@ -74,13 +71,14 @@ object Imaging {
         return Bitmap.createBitmap(px, width, h, Bitmap.Config.ARGB_8888)
     }
 
-    fun textBitmap(text: String, width: Int, size: Float = 28f, bold: Boolean = false, margin: Int = 4): Bitmap {
+    fun textBitmap(text: String, width: Int, size: Float = 28f, bold: Boolean = false, margin: Int = 4,
+                   centred: Boolean = false): Bitmap {
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = size; color = Color.BLACK
             typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         }
         val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, width - 2 * margin)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
+            .setAlignment(if (centred) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL).build()
         val bmp = Bitmap.createBitmap(width, layout.height + 2 * margin, Bitmap.Config.ARGB_8888)
         Canvas(bmp).apply { drawColor(Color.WHITE); translate(margin.toFloat(), margin.toFloat()); layout.draw(this) }
         return bmp
@@ -115,17 +113,5 @@ object Imaging {
         val strip = Bitmap.createBitmap(len, tall, Bitmap.Config.ARGB_8888)
         Canvas(strip).apply { drawColor(Color.WHITE); drawText(text, 10f, -fm.ascent, paint) }
         return Bitmap.createBitmap(strip, 0, 0, len, tall, Matrix().apply { postRotate(90f) }, true)
-    }
-
-    fun codeBitmap(content: String, format: BarcodeFormat, width: Int): Bitmap {
-        val square = format == BarcodeFormat.QR_CODE
-        val w = if (square) width * 3 / 4 else width - 16
-        val h = if (square) w else width / 3
-        val m = MultiFormatWriter().encode(content, format, w, h, mapOf(EncodeHintType.MARGIN to 1))
-        val bmp = Bitmap.createBitmap(width, m.height + 16, Bitmap.Config.ARGB_8888)
-        bmp.eraseColor(Color.WHITE)
-        val left = (width - m.width) / 2
-        for (y in 0 until m.height) for (x in 0 until m.width) if (m[x, y]) bmp.setPixel(left + x, 8 + y, Color.BLACK)
-        return bmp
     }
 }

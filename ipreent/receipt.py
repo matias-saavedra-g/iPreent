@@ -17,7 +17,7 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from PIL import Image, ImageDraw
 
-from . import imaging
+from . import codes, imaging
 from .i18n import tr
 
 DEFAULT_FOOTER = "¡Gracias por su compra!"
@@ -142,7 +142,7 @@ class Receipt:
                 number=str(data.get("number") or ""))
         if not r.items:
             raise ValueError(tr("a receipt needs at least one product"))
-        imaging.code128(r.number)        # fails early on a number the barcode can't hold
+        codes.code128(r.number)        # fails early on a number the barcode can't hold
         return r
 
     def image(self, width):
@@ -280,7 +280,7 @@ def render(r, width):
         s.text(line, px(24), "bold", "center")
         s.y += lh(px(24))
     s.y += px(14)
-    mods = [0] * 10 + imaging.code128(r.number) + [0] * 10      # quiet zones
+    mods = [0] * 10 + codes.code128(r.number) + [0] * 10      # quiet zones
     scale = width // len(mods)
     if not scale:
         raise ValueError(tr("receipt number too long for a barcode on this paper: {0}", r.number))

@@ -33,6 +33,7 @@ from ..models import details, lookup
 from .. import i18n
 from ..i18n import tr, trn
 from . import spool
+from .code_editor import CodeEditor
 from .gallery import ANY_HEIGHT, TemplateGallery, thumb_qimage
 from .server import Server
 from .worker import Worker
@@ -513,26 +514,27 @@ class MainWindow(QMainWindow):
         cl.addWidget(self.list_items)
         add("list", cw)
 
-        # Banner, QR
+        # Banner
         self.banner = QLineEdit(placeholderText=tr("Banner text (prints along the paper)"))
-        self.qr = QLineEdit(placeholderText=tr("Link or text for the QR code"))
         add("banner", self._editor(self.banner))
-        add("qr", self._editor(self.qr))
 
-        # Barcode
-        self.barcode = QLineEdit(placeholderText=tr("Product code, order number… (Code 128)"))
-        self.barcode_error = QLabel()
-        self.barcode_error.setStyleSheet("color: palette(placeholder-text)")
-        bw = self._editor(self.barcode)
-        bw.layout().insertWidget(1, self.barcode_error)
-        add("barcode", bw)
-        self.barcode.textChanged.connect(self.schedule)
+        # QR code, barcode: the same editor over the two halves of codes.json
+        self.code_editors = {}
+        for mode, group in (("qr", "qr"), ("barcode", "bar")):
+            try:
+                saved = json.loads(self.settings.value("code_" + group, "{}"))
+            except (TypeError, ValueError):
+                saved = {}
+            e = self.code_editors[mode] = CodeEditor(group, saved if isinstance(saved, dict) else {})
+            e.changed.connect(self.schedule)
+            e.kind_box.currentIndexChanged.connect(self.fit_editor)
+            add(mode, e)
         add("receipt", self._receipt_editor())
         add("template", self._template_editor())
         add("ruler", self._ruler_editor())
         for e in (self.text, self.list_items):
             e.textChanged.connect(self.schedule)
-        for e in (self.list_title, self.banner, self.qr):
+        for e in (self.list_title, self.banner):
             e.textChanged.connect(self.schedule)
         self.text_size.valueChanged.connect(self.schedule)
         self.editors.setMaximumHeight(200)
@@ -844,10 +846,12 @@ class MainWindow(QMainWindow):
         self.gallery.set_expanded(on)
         self.fit_editor()
 
-    def fit_editor(self):
+    def fit_editor(self, *_):
         """The editor takes what it needs and the preview gets the rest."""
         mode = self.mode()
-        if mode != "template":
+        if mode in self.code_editors:
+            height = self.code_editors[mode].wanted_height()
+        elif mode != "template":
             height = {"receipt": 280, "ruler": 440}.get(mode, 200)
         elif self.tpl_expand.isChecked():
             height = ANY_HEIGHT
@@ -1310,6 +1314,8 @@ class MainWindow(QMainWindow):
             s.setValue("ruler_100mm", self.ruler_measured.value())
         if getattr(self, "tpl_current", None) is not None:
             s.setValue("template_id", self.tpl_current.id)
+        for e in getattr(self, "code_editors", {}).values():
+            s.setValue("code_" + e.group, json.dumps(e.state(), ensure_ascii=False))
         if hasattr(self, "tpl_values"):
             s.setValue("template_values", json.dumps(self.tpl_values, ensure_ascii=False))
         if hasattr(self, "r_items"):
@@ -1407,9 +1413,9 @@ class MainWindow(QMainWindow):
         if mode == "banner":
             t = self.banner.text().strip()
             return [(imaging.banner_image(t, width), True)] if t else []
-        if mode == "qr":
-            t = self.qr.text().strip()
-            return [(imaging.qr_image(t, width), True)] if t else []
+        if mode in self.code_editors:
+            code = self.code_editors[mode].make(width, self.model().dpi)
+            return [(code.image, True)] if code else []
         if mode == "receipt":
             r = self.receipt()
             return [(r.image(width), True)] if r else []
@@ -1432,15 +1438,7 @@ class MainWindow(QMainWindow):
             except templates.TemplateError as e:
                 self.tpl_note.setText(tr("Can't draw this template: {0}", e))
                 return []
-        t = self.barcode.text().strip()
-        self.barcode_error.setText("")
-        if not t:
-            return []
-        try:
-            return [(imaging.barcode_image(t, width), True)]
-        except ValueError as e:
-            self.barcode_error.setText(tr("Can't make this barcode: {0}", e))
-            return []
+        return []
 
     def snapshot(self, method=None):
         """Current image settings. Taken on the UI thread; jobs build rows on the worker thread."""
@@ -1555,6 +1553,8 @@ class MainWindow(QMainWindow):
             self.template_printed(self.tpl_current)
         if mode == "ruler":
             label = self.ruler_label()
+        if mode in self.code_editors:
+            label = self.code_editors[mode].kind.name
         if not self.confirm_busy(label):
             return
 

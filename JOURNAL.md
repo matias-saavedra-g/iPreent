@@ -677,3 +677,33 @@ Robolectric test (home, busy home, tool screen, printer sheet, busy dialog, queu
   whether the labels hold in the freezer and on spice jars.
 - [ ] Try the new Android gallery on a modest phone (it runs well on a Galaxy S24 FE), and *Recent* after a real print.
 - [ ] Look at ML Kit GenAI Embeddings again when it leaves preview.
+
+## 2026-12-24
+- **QR codes and barcodes of every kind** (28: 14 contents for a QR code, 14 barcodes and other codes), asked for by the user.
+  `codes.py` + `codes.json` ↔ `Codes.kt`; what each format is and why, what was left out and the sources: docs/CODES.md.
+- Decision: names, fields, help and errors live in one `codes.json` in both languages, and both apps build their forms from it.
+  A new kind of QR content is an entry there and a builder in each language.
+- Decision: own encoders for the linear codes (identical bars in both apps, receipts included), libraries for the square ones:
+  segno and ZXing. New Python dependency `zxing-cpp` (Apache 2.0, 2,159 stars, released this month); segno moved from the desktop
+  extra to the main ones, since the command line prints codes too. `imaging.qr_image` / `barcode_image` / `code128` are gone.
+- Bugs found on the way:
+  - The phone's QR codes turned characters outside Latin-1 (€, emoji) into “?”: ZXing encodes as Latin-1 unless told otherwise.
+  - The QR white border was 1 square instead of 4, with the caption right under it.
+  - Long barcodes failed (“too long for this paper”) or came out with bars of 1 dot, 0.125 mm. They now turn along the paper.
+  - ZXing 3.5.3 for Java throws `IllegalStateException` on emoji in Data Matrix (now a message) and refuses them in PDF417's text
+    mode (now byte mode).
+- `T:SAE` in Wi-Fi codes, which many generators write for WPA3, is not in the WPA3 specification: it is `T:WPA`, plus `R:1` for
+  WPA3-only networks, and Android 15's parser reads it that way.
+- Research: specifications and Android's source first, then GitHub by stars and last push, then Reddit through Gemini, which again
+  could see neither votes nor dates (**unranked and unchecked**). One of its claims (that `SMSTO:` fails on Android) contradicts
+  the source of ZXing and Binary Eye, so it was not followed.
+- Checked: every kind at the three sizes, across and along, drawn by Python and by the Android code (Robolectric, outside the repo)
+  and read back with zxing-cpp, all right; 1,500 random barcodes read back, none wrong; Wi-Fi and SEPA texts equal to segno's own.
+  Windows editor and Android screen looked at as pictures. Trial portable exe built (82 MB; not started) and release APK 4.8 MB.
+
+### Open
+- [ ] **Nothing printed yet.** Print and scan with an iPhone and an Android phone: Wi-Fi, contact, event (the least sure), location with
+  `geo:`, an EAN-13, a Code 128 at 0.25 mm and one along the paper.
+- [ ] ZXing for Java 3.6.0 came out on 2026-12-19: look at it when it has settled, it may take emoji.
+- [ ] The Chilean interoperable payment QR, when its format is published.
+- [ ] Ideas not built: a numbered batch of labels (BOX-001 to BOX-050) or from a CSV, a code inside a template (Wi-Fi card).

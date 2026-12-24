@@ -88,7 +88,7 @@ These printers don't show that they're working unless you look at the paper slot
 (or run it from source with `ipreent-desktop`).
 - Fluent look (Windows 11 style, Mica, system accent); follows the light/dark setting live.
 - **Photo** and **Document** modes (pictures dithered; PDFs and text sharp by default), plus text, checklist,
-  banner, QR, barcode, **ruler**, **receipt** and **templates** (174 designs to fill in, with search by meaning and
+  banner, **QR and barcodes** (28 kinds: Wi-Fi, contact, EAN-13…), **ruler**, **receipt** and **templates** (174 designs to fill in, with search by meaning and
   a full-page gallery; add your own SVGs) modes, with an exact preview, paper length and print time. The mode list is
   ordered by how likely you are to use it (same weights as the phone).
 - The printer card at the top left (or its gear) opens the printer settings: darkness, status and battery,
@@ -115,8 +115,11 @@ curl -X POST localhost:8787/print --data-binary @photo.jpg            # image, P
 curl -X POST "localhost:8787/print?pages=1&dither=threshold" --data-binary @ticket.pdf
 curl -X POST localhost:8787/checklist -H "Content-Type: application/json" -d '{"title":"Today","items":["a","b"]}'
 curl -X POST localhost:8787/qr -d "https://example.com"
+curl -X POST localhost:8787/qr -H "Content-Type: application/json" \
+     -d '{"type":"wifi","ssid":"Guests","password":"welcome123","details":true}'  # GET /codes lists every type
 curl -X POST localhost:8787/banner -d "HAPPY BIRTHDAY"
 curl -X POST localhost:8787/barcode -d "ORDER-12345"                     # Code 128
+curl -X POST localhost:8787/barcode -H "Content-Type: application/json" -d '{"type":"ean13","data":"200123456789"}'
 curl -X POST localhost:8787/receipt -H "Content-Type: application/json" \
      -d '{"business":"My shop","items":[{"name":"Coffee","price":1800,"qty":2}]}'   # see Receipts
 curl -X POST localhost:8787/template -H "Content-Type: application/json" \
@@ -171,6 +174,8 @@ ipreent ruler 150                   # a 15 cm millimetre ruler (film it printing
 ipreent ruler rect 30 50            # measuring templates: grid [MM], rect W H, holes [FROM TO], rings, protractor
 ipreent ruler pair 4 128            # drilling guides: hole, pair, row, corners, circle, holegrid (ipreent ruler -h)
 ipreent receipt -b "My shop" -i "Coffee" 1800 2 -i "Bread" 1.200   # see Receipts below
+ipreent code wifi "Guests" "welcome123" --details   # QR codes: Wi-Fi, contact, WhatsApp, event... (docs/CODES.md)
+ipreent code ean13 200123456789     # barcodes: EAN, UPC, Code 128, ISBN, GS1-128...; `ipreent code` lists every kind
 ipreent template                    # cute designs: hearts, frames, lists, cards, seals, stamps, Christmas (docs/TEMPLATES.md)
 ipreent template --search wedding   # find one by its words or by what it means, in English or Spanish
 ipreent template big-heart "Te quiero"              # print one with your text

@@ -59,7 +59,7 @@ version that already exists replaces its files but leaves its tag. **Never move 
 - Code: `ipreent/desktop/` (PySide6) on top of the shared `ipreent/` package.
 - Build: `pip install -e ".[desktop]" pyinstaller` then `python tools/build_windows.py` → `dist/iPreent.exe`
   (PyInstaller `--onefile --windowed`; `--debug` builds a console version that shows tracebacks). It renders the
-  `.ico` from `assets/brand/*.svg`, bundles `models.json`, `ipreent/desktop/icons`, `ipreent/templates`,
+  `.ico` from `assets/brand/*.svg`, bundles `models.json`, `codes.json`, `ipreent/desktop/icons`, `ipreent/templates`,
   `ipreent/fonts`, `ipreent/search` (word table) and `ipreent/locales`, collects `resvg_py` (draws the template SVGs), `bleak` + `winrt`,
   and leaves out unused Qt modules. **Only builds on Windows** (WinRT Bluetooth, `winreg`), hence the Windows runner.
 - Not code-signed: SmartScreen may warn on first start ("More info → Run anyway").
@@ -75,7 +75,7 @@ version that already exists replaces its files but leaves its tag. **Never move 
   Windows or an emoji font).
 - Install: Python 3.10+ (pyproject says `>=3.10` since v0.6: `resvg_py` needs it), then `pip install .` in the
   unzipped folder; gives the `ipreent` command (and `ipreent-desktop` if `.[desktop]` is installed). Dependencies:
-  bleak, Pillow, pyserial, pypdfium2, resvg_py (templates; prebuilt wheels for Windows, macOS and Linux).
+  bleak, Pillow, pyserial, pypdfium2, resvg_py (templates), segno (QR) and zxing-cpp (Data Matrix, PDF417, Aztec); prebuilt wheels for Windows, macOS and Linux.
 - Update: unzip the new version and `pip install .` again. Settings in the config dir (see ARCHITECTURE.md) stay.
 - Works on Windows, Linux (BlueZ) and macOS; only the Windows app is Windows-only.
 

@@ -45,6 +45,7 @@ def main():
         "--icon", str(ico), "--paths", str(ROOT), "--collect-submodules", "ipreent",
         "--distpath", str(ROOT / "dist"), "--workpath", str(BUILD / "work"), "--specpath", str(BUILD),
         "--add-data", f"{ROOT / 'ipreent' / 'models.json'}{';'}ipreent",
+        "--add-data", f"{ROOT / 'ipreent' / 'codes.json'}{';'}ipreent",
         "--add-data", f"{ROOT / 'ipreent' / 'desktop' / 'icons'}{';'}ipreent/desktop/icons",
         "--add-data", f"{ROOT / 'ipreent' / 'templates'}{';'}ipreent/templates",
         "--add-data", f"{ROOT / 'ipreent' / 'fonts'}{';'}ipreent/fonts",

@@ -244,9 +244,7 @@
     <string name="job_circle">%1$d agujeros en Ø%2$s mm</string>
     <string name="job_holegrid">%1$d × %2$d agujeros</string>
     <string name="code_barcode">Código de barras</string>
-    <string name="code_content">Enlace o texto</string>
-    <string name="code_caption">Leyenda (opcional)</string>
-    <string name="job_code">código</string>
+    <string name="code_pick_date">Elegir la fecha</string>
 
     <!-- Boleta -->
     <string name="receipt_business_details">Datos del negocio</string>

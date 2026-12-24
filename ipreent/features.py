@@ -18,7 +18,7 @@ DESKTOP = {"photo": 0.22, "document": 0.19, "text": 0.14, "receipt": 0.13, "temp
            "banner": 0.05, "qr": 0.04, "barcode": 0.02, "ruler": 0.02}
 
 # Command-line subcommands, for the home screen and the order in `ipreent --help`.
-CLI = {"print": 0.27, "text": 0.20, "receipt": 0.14, "status": 0.07, "template": 0.07, "preview": 0.07,
+CLI = {"print": 0.26, "text": 0.19, "receipt": 0.13, "status": 0.07, "template": 0.07, "preview": 0.06, "code": 0.04,
        "queue": 0.05, "scan": 0.04, "feed": 0.03, "settings": 0.02, "ruler": 0.02, "forget": 0.01, "bench": 0.01}
 
 

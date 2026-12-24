@@ -2,6 +2,8 @@ package com.ipreent
 
 import android.Manifest
 import android.app.Activity
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -40,6 +42,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -70,6 +74,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -81,7 +86,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.google.zxing.BarcodeFormat
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -91,7 +95,9 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.DateFormat
+import java.time.LocalDateTime
 import java.util.Date
+import java.util.Locale
 import kotlin.math.roundToInt
 
 private val BabyBlue = Color(0xFF89CFF0)
@@ -105,6 +111,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Printers.init(this)
         TemplateArt.init(this)
+        Codes.init(this)
         handle(intent)
         setContent {
             val dark = androidx.compose.foundation.isSystemInDarkTheme()
@@ -310,7 +317,7 @@ private fun App(shared: MutableState<Sources.Loaded?>) {
                                 Tool.TEXT -> TextTab(text, { text = it }, print)
                                 Tool.LIST -> ListTab(print)
                                 Tool.BANNER -> BannerTab(print)
-                                Tool.CODE -> CodeTab(print)
+                                Tool.CODE -> CodeTab { job, save -> print(job, save) }
                                 Tool.RECEIPT -> ReceiptTab(print)
                                 Tool.TEMPLATE -> TemplatesTab { job, id -> template = job to id; print(job) }
                                 Tool.RULER -> RulerTab(print)
@@ -1142,30 +1149,133 @@ private fun MeasureEditor(kind: String, print: (Job) -> Unit) {
     }
 }
 
+/** QR codes and barcodes: the kind, its fields and all texts come from codes.json ([Codes]). [print] gets the job and
+ *  whether to keep it in the history. What you type is remembered, except passwords and secret keys. */
 @Composable
-private fun CodeTab(print: (Job) -> Unit) {
+private fun CodeTab(print: (Job, Boolean) -> Unit) {
     val ctx = LocalContext.current
-    var content by remember { mutableStateOf("") }
+    val lang = remember { Lang.code(ctx) }
+    val prefs = remember { ctx.getSharedPreferences("codes", Context.MODE_PRIVATE) }
+    var group by remember { mutableStateOf(prefs.getString("group", "qr").takeIf { it == "bar" } ?: "qr") }
+    val kinds = remember(group) { Codes.kinds(group) }
+    val chosen = remember { mutableStateMapOf("qr" to prefs.getString("kind_qr", null).orEmpty(), "bar" to prefs.getString("kind_bar", null).orEmpty()) }
+    val kind = kinds.firstOrNull { it.id == chosen[group] } ?: kinds[0]
+    val sizes = remember { mutableStateMapOf("qr" to (prefs.getString("size_qr", null) ?: "medium"), "bar" to (prefs.getString("size_bar", null) ?: "large")) }
+    val size = sizes.getValue(group)
+    var level by remember { mutableStateOf(prefs.getString("level", null)?.takeIf { it in Codes.LEVELS } ?: "M") }
+    var details by remember { mutableStateOf(prefs.getBoolean("details", true)) }
+    var turn by remember { mutableStateOf(prefs.getBoolean("turn", false)) }
     var caption by remember { mutableStateOf("") }
-    var format by remember { mutableStateOf(BarcodeFormat.QR_CODE) }
-    val formats = listOf(BarcodeFormat.QR_CODE to stringResource(R.string.code_qr), BarcodeFormat.CODE_128 to stringResource(R.string.code_barcode))
-    val rows = rememberRows(content, caption, format) { w ->
-        if (content.isBlank()) null else runCatching {
-            val code = textRows(Imaging.codeBitmap(content, format, w), w)
-            code + if (caption.isBlank()) emptyList() else textRows(Imaging.textBitmap(caption, w), w)
-        }.getOrNull()
+    val typed = remember {            // "kind/field" -> text
+        mutableStateMapOf<String, String>().apply {
+            runCatching { JSONObject(prefs.getString("values", "{}")!!).let { o -> o.keys().forEach { put(it, o.getString(it)) } } }
+        }
     }
+    val values = kind.fields.associate { it.key to typed["${kind.id}/${it.key}"].orEmpty() }
+    LaunchedEffect(group, kind, size, level, details, turn, typed.toMap()) {
+        val secret = (Codes.kinds()).flatMap { k -> k.fields.filter { it.type == "secret" }.map { "${k.id}/${it.key}" } }.toSet()
+        prefs.edit().putString("group", group).putString("kind_$group", kind.id).putString("size_$group", size).putString("level", level)
+            .putBoolean("details", details).putBoolean("turn", turn)
+            .putString("values", JSONObject(typed.toMap().filter { (k, v) -> v.isNotEmpty() && k !in secret }).toString()).apply()
+    }
+    var error by remember { mutableStateOf<Codes.CodeError?>(null) }
+    var note by remember { mutableStateOf<String?>(null) }
+    val rows = rememberRows(kind, values, size, level, details, turn, caption) { w ->
+        try {
+            val code = CodeArt.make(kind.id, values, w, size, level, caption, turn, details && group == "qr", lang)
+            error = null
+            note = code.note(Printers.model().dpi, lang)
+            textRows(code.bitmap, w)
+        } catch (e: Codes.CodeError) { error = e; note = null; null }
+    }
+    val chips = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp)
+    val gap = Arrangement.spacedBy(6.dp)
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Row(Modifier.padding(16.dp, 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                formats.forEach { (f, l) -> FilterChip(format == f, { format = f }, { Text(l) }) }
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(16.dp, 8.dp)) {
+                listOf("qr" to R.string.code_qr, "bar" to R.string.code_barcode).forEachIndexed { i, (g, label) ->
+                    SegmentedButton(group == g, { group = g }, SegmentedButtonDefaults.itemShape(i, 2)) { Text(stringResource(label)) }
+                }
             }
-            OutlinedTextField(content, { content = it }, Modifier.fillMaxWidth().padding(16.dp, 4.dp), label = { Text(stringResource(R.string.code_content)) })
-            OutlinedTextField(caption, { caption = it }, Modifier.fillMaxWidth().padding(16.dp, 4.dp), label = { Text(stringResource(R.string.code_caption)) })
-            Preview(rows?.let { Imaging.preview(it, Printers.width) })
+            val list = rememberLazyListState()
+            LaunchedEffect(group) { list.scrollToItem(kinds.indexOf(kind).coerceAtLeast(0)) }
+            LazyRow(state = list, contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = gap) {
+                items(kinds, key = { it.id }) { k -> FilterChip(kind == k, { chosen[group] = k.id }, { Text(k.name[lang]) }) }
+            }
+            Text(kind.help[lang], Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            for (f in kind.fields.filter { it.shown(values) }) key(kind.id, f.key) {
+                CodeField(f, values.getValue(f.key), lang) { typed["${kind.id}/${f.key}"] = it }
+            }
+            OutlinedTextField(caption, { caption = it }, Modifier.fillMaxWidth().padding(16.dp, 4.dp),
+                label = { Text(Codes.text("caption", lang)) })
+            if (group == "qr") SwitchRow(Codes.text("details", lang), details) { details = it }
+            else if (!kind.square) SwitchRow(Codes.text("turn", lang), turn) { turn = it }
+            Row(chips, gap, Alignment.CenterVertically) {
+                Text(Codes.text("size", lang), style = MaterialTheme.typography.labelLarge)
+                Codes.SIZES.forEach { s -> FilterChip(size == s, { sizes[group] = s }, { Text(Codes.text(s, lang)) }) }
+            }
+            if (group == "qr" && kind.id != "sepa") Row(chips, gap, Alignment.CenterVertically) {
+                Text(Codes.text("level", lang), style = MaterialTheme.typography.labelLarge)
+                Codes.LEVELS.zip(listOf(7, 15, 25, 30)).forEach { (l, share) -> FilterChip(level == l, { level = l }, { Text("$share %") }) }
+            }
+            // Fields still empty are not an error to shout about.
+            (error?.text(lang) ?: note)?.let {
+                val calm = error?.key in setOf("need", "need_name")
+                Text(it, Modifier.padding(16.dp, 4.dp), style = MaterialTheme.typography.bodySmall,
+                    color = if (calm) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error)
+            }
+            Preview(rows?.let { Imaging.preview(it, Printers.width) }, Modifier.heightIn(max = 600.dp))
         }
-        PrintBar(rows?.size) { n -> rows?.let { print(Job(ctx.getString(R.string.job_code), it, Printers.width, copies = n)) } }
+        // A two-step login key stays out of the history: its picture would hold the key.
+        PrintBar(rows?.size) { n -> rows?.let { print(Job(kind.name[lang], it, Printers.width, Protocol.MODE_TEXT, n), kind.id != "otp") } }
     }
+}
+
+@Composable
+private fun SwitchRow(label: String, on: Boolean, set: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = set).padding(16.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f))
+        Switch(on, null)
+    }
+}
+
+/** One field of a code, with the keyboard its type needs. */
+@Composable
+private fun CodeField(f: Codes.Field, value: String, lang: String, set: (String) -> Unit) {
+    val ctx = LocalContext.current
+    val label = f.label[lang]
+    val wide = Modifier.fillMaxWidth().padding(16.dp, 4.dp)
+    val hint: (@Composable () -> Unit)? = f.hint?.let { { Text(it[lang]) } }
+    when (f.type) {
+        "check" -> SwitchRow(label, value == "yes") { set(if (it) "yes" else "") }
+        "choice" -> Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+            Text(label, style = MaterialTheme.typography.labelLarge)
+            f.choices.forEachIndexed { i, (id, name) -> FilterChip(value == id || value.isEmpty() && i == 0, { set(id) }, { Text(name[lang]) }) }
+        }
+        "date" -> OutlinedTextField(value, set, wide, label = { Text(label) }, placeholder = hint, singleLine = true,
+            trailingIcon = { IconButton({ pickDateTime(ctx, value, set) }) { Icon(Icons.Default.DateRange, stringResource(R.string.code_pick_date)) } })
+        else -> OutlinedTextField(value, set, wide, label = { Text(label) }, placeholder = hint, singleLine = f.type != "lines",
+            keyboardOptions = when (f.type) {
+                "digits" -> KeyboardOptions(keyboardType = KeyboardType.Number)
+                "number" -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                "phone" -> KeyboardOptions(keyboardType = KeyboardType.Phone)
+                "email" -> KeyboardOptions(keyboardType = KeyboardType.Email)
+                "url" -> KeyboardOptions(keyboardType = KeyboardType.Uri)
+                "secret" -> KeyboardOptions(keyboardType = KeyboardType.Password)     // shown, but the keyboard doesn't learn it
+                else -> KeyboardOptions.Default
+            })
+    }
+}
+
+/** The system's date and then time dialogs; gives "2027-03-20 19:30". */
+private fun pickDateTime(ctx: Context, value: String, set: (String) -> Unit) {
+    val old = runCatching { LocalDateTime.parse(value.replace(' ', 'T')) }.getOrNull() ?: LocalDateTime.now().plusHours(1).withMinute(0)
+    DatePickerDialog(ctx, { _, y, m, d ->
+        val day = "%04d-%02d-%02d".format(Locale.ROOT, y, m + 1, d)
+        set(day)
+        TimePickerDialog(ctx, { _, h, min -> set(day + " %02d:%02d".format(Locale.ROOT, h, min)) }, old.hour, old.minute, android.text.format.DateFormat.is24HourFormat(ctx)).show()
+    }, old.year, old.monthValue - 1, old.dayOfMonth).show()
 }
 
 /** One product row in the receipt editor, as typed. */

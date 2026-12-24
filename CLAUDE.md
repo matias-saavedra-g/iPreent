@@ -12,12 +12,12 @@ change makes any of these wrong, fix the doc in the same commit.
 - **Languages** (English + Spanish): Android strings are in `res/values*/strings.xml`; the CLI and Windows app wrap
   every text people read in `tr("English text {0}", value)` (`ipreent/i18n.py`) and translate it in
   `ipreent/locales/es.json`. Anything untranslated must stay working in English. New texts: add the Spanish too,
-  keep `%`/`{0}` placeholders the same (tests check). HTTP API messages stay English. `IPREENT_LANG=es` tries it.
+  keep `%`/`{0}` placeholders the same (tests check). The QR and barcode tool's texts are all in `codes.json`, both languages. HTTP API messages stay English. `IPREENT_LANG=es` tries it.
 - **JOURNAL.md** is the project log: add findings, decisions and open questions under today's date (newest at the
   bottom). Old entries say `freeprint`; that's history.
 - The Android app is a port of the Python code: `protocol.py` ↔ `Protocol.kt`, `imaging.py` ↔ `Imaging.kt`,
-  `receipt.py` ↔ `Receipt.kt`, `ruler.py` ↔ `Ruler.kt`, `features.py` ↔ `Features.kt`, `templates.py` ↔ `Templates.kt`,
-  `search.py` ↔ `Search.kt` (the template SVGs, fonts and `search/words.bin` are copied into
+  `receipt.py` ↔ `Receipt.kt`, `ruler.py` ↔ `Ruler.kt`, `features.py` ↔ `Features.kt`, `codes.py` ↔ `Codes.kt`, `templates.py` ↔ `Templates.kt`,
+  `search.py` ↔ `Search.kt` (the template SVGs, fonts, `codes.json` and `search/words.bin` are copied into
   `android/app/src/main/assets`; tests check they match). Change both and keep the shared test cases in step
   (`tests/` ↔ `android/app/src/test`). Print-time estimates live in `protocol.py` / `Protocol.kt` too.
 - Python tests never touch the real config dir (`tests/conftest.py` points it at a temp dir); keep it that way, since

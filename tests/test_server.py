@@ -127,3 +127,26 @@ def test_templates_search(server):
     assert call(port, "/templates?q=xqzwvk") == (200, [])
     everything = call(port, "/templates")[1]
     assert call(port, "/templates?q=%20")[1] == everything and "similar" not in everything[0]
+
+
+def test_codes(server):
+    s, queued = server
+    assert s.start("127.0.0.1", 0, "tok")
+    port = s.httpd.server_address[1]
+    as_json = {"Content-Type": "application/json"}
+
+    def post(path, obj):
+        return call(port, path, json.dumps(obj).encode(), as_json)
+    code, kinds = call(port, "/codes")
+    assert code == 200 and {"wifi", "ean13"} <= {k["id"] for k in kinds}
+    assert call(port, "/qr", b"https://example.com")[0] == 200                          # as before: plain text
+    assert call(port, "/barcode", b"ORDER-12345")[0] == 200
+    assert post("/qr", {"text": "hola"})[0] == 200 and post("/barcode", {"text": "A-1"})[0] == 200
+    assert post("/qr", {"type": "wifi", "ssid": "Casa", "password": "clave1234", "hidden": True, "details": True})[0] == 200
+    assert post("/barcode", {"type": "ean13", "data": 400638133393, "size": "small", "caption": "Tea"})[0] == 200
+    assert len(queued) == 6 and all(items[0][0].width == 384 for _, items, _ in queued)
+    code, err = post("/barcode", {"type": "ean13", "data": "4006381333930"})
+    assert code == 400 and "should be 1" in err["error"]
+    for path, bad in (("/qr", {"type": "ean13"}), ("/qr", {"type": "wifi"}), ("/qr", {"text": "x", "size": "huge"}), ("/qr", [])):
+        assert post(path, bad)[0] == 400, bad
+    assert call(port, "/qr", b"  ")[0] == 400 and len(queued) == 6

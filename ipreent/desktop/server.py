@@ -11,8 +11,13 @@ Endpoints (all answer JSON):
     POST /text                body = plain text, or JSON {"text", "size"}
     POST /checklist           JSON {"title", "items": [...]}
     POST /banner              body = plain text, or JSON {"text"}
-    POST /qr                  body = plain text, or JSON {"text"}
-    POST /barcode             body = plain text, or JSON {"text"} (Code 128)
+    GET  /codes               kinds of QR code and barcode: [{"id", "group": qr|bar, "name", "fields": [{"key", "label",
+                              "type", "required", "choices"}]}]
+    POST /qr                  body = plain text or link, or JSON {"type": "wifi", "ssid": "...", "password": "..."}
+                              with the fields of any qr kind (no type = {"text"})
+    POST /barcode             body = plain text (Code 128), or JSON {"type": "ean13", "data": "..."} with any bar kind
+                              ("text" works for "data"). Both also take "size" small|medium|large, "caption", "details"
+                              (true writes what it holds below), "level" L|M|Q|H (qr), "along" (true: along the paper)
     POST /receipt             JSON {"business", "address", "url", "footer", "number",
                               "items": [{"name", "price", "qty"}]} (total in CLP, barcode)
     GET  /templates           the template collection: [{"id", "name", "category", "categories",
@@ -38,7 +43,7 @@ from urllib.parse import parse_qs, urlparse
 
 from PIL import Image
 
-from .. import __version__, config, imaging, receipt, templates
+from .. import __version__, codes, config, imaging, receipt, templates
 
 MAX_BODY = 64 * 1024 * 1024
 
@@ -256,19 +261,46 @@ class _Handler(BaseHTTPRequestHandler):
             raise ApiError(400, "no text")
         return self._queue(q, "API banner", lambda w: [(imaging.banner_image(text.strip(), w), True)])
 
+    def get_codes(self, q):
+        return [{"id": k.id, "group": k.group, "name": k.name,
+                 "fields": [{"key": f.key, "label": f.label, "type": f.type, "required": f.required,
+                             **({"choices": [i for i, _ in f.options]} if f.options else {})} for f in k.fields]}
+                for k in codes.kinds()]
+
+    def _code(self, q, group, label, default, key):
+        """A code from plain text (the [default] kind's field [key]) or from JSON with "type" and its fields."""
+        text, data = self._text_arg(key)
+        if not isinstance(data, dict):
+            raise ApiError(400, "send a JSON object")
+        kind_id = str(data.get("type") or default)
+        if kind_id not in [k.id for k in codes.kinds(group)]:
+            raise ApiError(400, f"type must be one of {', '.join(k.id for k in codes.kinds(group))}")
+        values = {f.key: data.get(f.key) for f in codes.kind(kind_id).fields}
+        values = {k: "yes" if v is True else "" if v is None or v is False else str(v) for k, v in values.items()}
+        if not data:
+            values = {key: text.strip()}
+        elif group == "bar" and not values["data"]:
+            values["data"] = str(data.get("text") or "").strip()
+        size, level = data.get("size") or q.get("size"), data.get("level") or q.get("level") or "M"
+        if size and size not in codes.SIZES:
+            raise ApiError(400, f"size must be one of {', '.join(codes.SIZES)}")
+        if level not in codes.LEVELS:
+            raise ApiError(400, f"level must be one of {', '.join(codes.LEVELS)}")
+
+        def make(width):
+            return codes.make(kind_id, values, width, size, level, str(data.get("caption") or ""),
+                              bool(data.get("along")), bool(data.get("details")))
+        try:
+            make(384)                    # says what is wrong now, not when it's its turn to print
+        except codes.CodeError as e:
+            raise ApiError(400, e.english)
+        return self._queue(q, label, lambda w: [(make(w).image, True)])
+
     def post_qr(self, q):
-        text, _ = self._text_arg()
-        if not text.strip():
-            raise ApiError(400, "no text")
-        return self._queue(q, "API QR code", lambda w: [(imaging.qr_image(text.strip(), w), True)])
+        return self._code(q, "qr", "API QR code", "text", "text")
 
     def post_barcode(self, q):
-        text, _ = self._text_arg()
-        try:
-            imaging.code128(text.strip())
-        except ValueError as e:
-            raise ApiError(400, str(e))
-        return self._queue(q, "API barcode", lambda w: [(imaging.barcode_image(text.strip(), w), True)])
+        return self._code(q, "bar", "API barcode", "code128", "data")
 
     def post_receipt(self, q):
         try:
