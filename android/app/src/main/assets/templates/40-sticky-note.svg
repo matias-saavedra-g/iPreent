@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 340" width="384" height="340"
-     ip:name="Sticky note" ip:category="notes" ip:stretch="170">
+     ip:name="Sticky note" ip:category="notes" ip:stretch="170"
+     ip:tags="memo post-it pin recado papelito apunte nota adhesiva">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M30 40 L354 40 L354 270 L300 324 L30 324 Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M354 270 L310 270 Q300 270 300 280 L300 324" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>

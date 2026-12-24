@@ -7,12 +7,13 @@ moves something described here, update this file in the same commit.
 ```
                 ┌──────────── ipreent/ (Python package) ────────────┐
                 │ protocol  models  imaging  receipt  convert       │
-                │ templates ruler features busy config api ble spp  │
+                │ templates search ruler features busy config       │
+                │ api ble spp                                       │
                 └──────┬───────────────────────────────┬────────────┘
            cli.py (command line)           desktop/ (Windows app, PySide6)
-                                                   app · worker · server · spool
+                                                   app · gallery · worker · server · spool
 
-   android/app/src/main/java/com/ipreent/  ← Kotlin port of protocol, models, imaging, receipt, templates, ruler, features
+   android/app/src/main/java/com/ipreent/  ← Kotlin port of protocol, models, imaging, receipt, templates, search, ruler, features
 ```
 The printer protocol is in [PROTOCOL.md](../PROTOCOL.md): frames `51 78 CMD 00 LEN DATA CRC8 FF`, one 1-bit row
 of 384 dots per line frame (raw or run-length), energy/speed/feed commands, and the printer's flow-control
@@ -25,7 +26,8 @@ notification. Everything prints by turning content into a list of rows (0/1 per 
 | `models.py` + `models.json` | 187 printer profiles (width, dpi, speeds, MTU, RLE, serial-only flag, paper class, label mode) looked up by the longest model number that prefixes the Bluetooth name; `details()` = what the settings screens show (paper to buy, die-cut labels if supported, print width, resolution) and deliberately not ink, speed, transport tuning or vendor flags | `Model.kt` (+ `assets/models.json`) |
 | `imaging.py` | Images → gray → 1-bit rows (Floyd–Steinberg, Atkinson, threshold), text with emoji fallback, checklist, banner, QR (segno), Code 128 | `Imaging.kt` |
 | `receipt.py` | Receipts (BOLETA): CLP parsing/formatting, totals, layout, receipt number = print time | `Receipt.kt` |
-| `templates.py` + `templates/*.svg` + `fonts/` | Templates (docs/TEMPLATES.md): SVG designs with `ip:` text boxes; `parse`, `wrap`/`fit`/`layout` (shrink to fit, stretch at `ip:stretch`), `gallery_order`/`category_order` (`ip:season`: in-season templates and chips first), `categories` (a template can be in several: `ip:category="christmas seals"`; the first is the main one), built-in files ordered by their number (`_file_order`: 100 after 99; add new ones at the end so `ipreent template N` keeps its meaning), `render` (art with resvg_py, text with `imaging.draw_text` and the bundled Fredoka/Pacifico fonts), user SVGs from `<config dir>/templates` (Mine) | `Templates.kt` (layout) + `TemplateArt.kt` (AndroidSVG drawing; `assets/templates`, `assets/fonts`) |
+| `templates.py` + `templates/*.svg` + `fonts/` | Templates (docs/TEMPLATES.md): SVG designs with `ip:` text boxes; `parse`, `wrap`/`fit`/`layout` (shrink to fit, stretch at `ip:stretch`), `gallery_order`/`category_order` (`ip:season`: in-season templates and chips first), `categories` (`CATEGORIES`, in gallery order; a template can be in several: `ip:category="christmas seals"`; the first is the main one), built-in files ordered by their number (`_file_order`: 100 after 99; add new ones at the end so `ipreent template N` keeps its meaning), `render` (art with resvg_py, text with `imaging.draw_text` and the bundled Fredoka/Pacifico fonts), user SVGs from `<config dir>/templates` (Mine) | `Templates.kt` (layout) + `TemplateArt.kt` (AndroidSVG drawing; `assets/templates`, `assets/fonts`) |
+| `search.py` + `search/words.bin` | Finds templates by words or by meaning, offline (docs/TEMPLATES.md, Search). `Index(items, category_name).search(text)` → `Hit(template, score, similar)`: name, id, categories and `ip:tags` compared by letters (same, prefix, longer form, typo) and by word vectors (cosine); templates with the typed words first, then up to 24 similar ones. `words.bin` = 38,162 English and Spanish words × 64 signed bytes + a weight per word, made by `tools/build_search_words.py`; read once, on the first search; without it only letters count. `templates.search` is the shortcut the CLI and the HTTP API use | `Search.kt` (+ `assets/search/words.bin`) |
 | `ruler.py` | Millimetre ruler along the paper as pure geometry (seven-segment digits, no fonts, so both apps print identical dots): ticks each rounded on their own from mm × rows per mm, scale across the paper, timing track for filming; `measured` = feed correction (what a printed 100 mm measured, 90-110). **Measuring templates** (`KINDS`, `shape_rows`/`shape_image`): grid, rectangle (`clamp_rect`: up to the head across, `head_mm` = width ÷ dots per mm), hole & bolt gauge (`HOLES`, `gauge_sizes`), ring sizer (`RING_SIZES`, US → 11.63 + 0.8128 × US mm, EU = circumference), protractor. Drawn in mm on `_Sheet` (x = dots, y = rows × feed correction); circles and protractor ticks are tested per pixel with only + − × ÷ √ (and sin/cos for the 181 tick directions), so Python and Kotlin give identical dots; the inner edge of a circle's line is its size. **Drilling guides** (`hole`, `pair`, `row`, `corners`, `circle`, `holegrid`; parameters in the frozen `Drill` dataclass, `clamped()`): holes are `_Sheet.mark` (circle + cross on the exact centre), `spacing` turns a distance measured as `MODES` (centres, edges, outside, span) into centre to centre, `drill_check` says overlap / too wide / too long; optional cut lines (`edge`, `start`). `GALLERY` = the two thumbnail sections, `thumb_rows` = a thumbnail's rows | `Ruler.kt` |
 | `convert.py` | File type detection, PDF pages (pypdfium2), text files → images | `Sources.kt` (Android loading) |
 | `features.py` | Tool weights + decayed usage → home-screen order (`DESKTOP`, `CLI` tables) | `Features.kt` (`ANDROID` table) |
@@ -38,13 +40,14 @@ notification. Everything prints by turning content into a list of rows (0/1 per 
 
 Shared test cases: `tests/test_protocol.py` ↔ `ProtocolTest.kt` (incl. the SC03h details), `test_receipt.py` ↔ `ReceiptTest.kt`,
 `test_features.py` ↔ `FeaturesTest.kt`, `test_templates.py` ↔ `TemplatesTest.kt`, `test_ruler.py` ↔ `RulerTest.kt`
-(height, black dots and a position hash of whole rulers must match). Change both sides together. The template
-SVGs and fonts exist twice (`ipreent/templates`, `ipreent/fonts` and `android/app/src/main/assets/`); a Python test
-fails if the copies differ.
+(height, black dots and a position hash of whole rulers must match), `test_search.py` ↔ `SearchTest.kt` with
+`tests/search_cases.json` (typed text → templates, scores, similar or not). Change both sides together. The template SVGs,
+the fonts and `words.bin` exist twice (`ipreent/templates`, `ipreent/fonts`, `ipreent/search` and
+`android/app/src/main/assets/`); Python tests fail if the copies differ.
 
 ## Command line (`ipreent/cli.py`)
 - Subcommands, listed in `--help` by `features.CLI` weight: `print`, `text`, `receipt`, `status`, `template`
-  (list, `--fields`, print or `--preview` a template; texts in field order or `--set KEY=TEXT`), `preview`,
+  (list, `--search WORDS`, `--fields`, print or `--preview` a template; texts in field order or `--set KEY=TEXT`), `preview`,
   `queue`, `scan`, `feed`, `settings` (darkness; `paper-speed` = the debug speed for estimates, `reset` = 10 mm/s),
   `forget`, `ruler` (`ipreent ruler [MM | grid [MM] | rect W H | holes [FROM TO] | rings | protractor | hole D | pair D DIST |
   row D N DIST | corners D W H | circle D PCD N | holegrid D COLS ROWS SX SY] [--mode --edge --start --centre --turn] [--preview PNG]`;
@@ -68,16 +71,19 @@ fails if the copies differ.
   afterwards, QSettings `debug_unlocked`). Changing the language restarts the app (the windows are built with their
   texts), unless a print is in progress. Qt's own texts (OK, Cancel, file dialogs) come from `qtbase_<lang>.qm`.
   The HTTP API (`server.py`) keeps its messages in English on purpose: programs read them.
-  Templates mode: filter chips (scroll sideways; in-season category first) + a horizontal strip of thumbnails (made the first time the mode opens) above the
-  chosen template's text boxes; *Add SVG…*/dropped `.svg` files are copied to `<config dir>/templates` (Mine).
+  Templates mode: search box (Ctrl+F, `search.Index` over the whole collection, built on the first search), category
+  drop-down with counts (*Recent*, then in-season first), *Show all*, the *Mine* menu (add SVG, open folder), and the thumbnails (`gallery.py`) above the chosen
+  template's text boxes, which scroll when there are many. Choosing a category clears the search; *Add SVG…*/dropped `.svg` files are copied to `<config dir>/templates` (Mine).
   Measurements mode (key `ruler`): a strip of thumbnails (`load_measure_strip`, made the first time the mode opens) above
   a form whose rows show per kind (`KIND_FIELDS`); `drill()` builds the `ruler.Drill`; problems show under the form.
   Print → `confirm_busy` (asks if a job is open here or another program holds the lock) → paper-slip animation →
   `worker.print_job(..., lines=)`.
+- `gallery.py`: `TemplateGallery`, one line of thumbnails or a full-page grid (`set_expanded`). Thumbnails are drawn one at a
+  time on a background thread (`_draw`: no widgets or pixmaps there) and only when in view, then kept in memory; `thumb_qimage` also serves the Measurements strip.
 - `worker.py`: one asyncio thread for all Bluetooth work (bleak's WinRT backend can't share Qt's thread). Jobs run
   one at a time; the worker holds the cross-program lock while its queue has jobs. Signals: `queued, started,
   progress, estimate, blocked, finished, status, found`.
-- `server.py`: HTTP API (incl. `GET /templates`, `POST /template`, by name only, never a file path), off by default; `127.0.0.1:8787` with no token but refusing browser requests (`Origin`)
+- `server.py`: HTTP API (incl. `GET /templates`, `GET /templates?q=` to search, `POST /template`, by name only, never a file path), off by default; `127.0.0.1:8787` with no token but refusing browser requests (`Origin`)
   and non-localhost `Host` (DNS rebinding); LAN mode (`0.0.0.0`) needs the bearer token.
 - `spool.py`: "iPreent" printer in Windows print dialogs = Microsoft Print to PDF writing
   `C:\ProgramData\iPreent\spool\job.pdf`; the app polls it every second. Install/uninstall via one UAC prompt.
@@ -89,7 +95,7 @@ fails if the copies differ.
   printer chip (name + gear → `PrinterSheet`: darkness, status/battery, find, forget; tapping the printer's name
   7 times opens `DebugSettings`, the paper speed for estimates). Print → `BusyDialog` if
   a job is open → `Fly` paper slip to the Queue icon → `Printers.enqueue`. History reprints use the same path.
-  Templates tool: `TemplateGallery` (filter chips, in-season templates and chip first, adaptive grid of thumbnails, *Your own SVG* card →
+  Templates tool: `TemplateGallery` (search field with a *Similar* section, filter chips with *Recent*, hidden while searching; in-season templates and chip first; adaptive grid of thumbnails, drawn off the main thread when they come into view and kept in a small memory cache, *Your own SVG* card →
   `filesDir/templates`) → `TemplateEditor` (one text field per box, exact preview, PrintBar); back returns to the gallery.
   Measurements tool (`Tool.RULER`, key `ruler`): `MeasureGallery` (two sections from `Ruler.GALLERY`, thumbnails from
   `Ruler.thumbRows`) → `MeasureEditor` (fields per kind from `KIND_FIELDS`/`DRILL_FIELDS`, way of measuring as chips,
@@ -123,10 +129,10 @@ fails if the copies differ.
 | | `timing.json` | `debug_mm_per_s` (debug speed for estimates; absent = 10 mm/s), number of timed prints, `log` of the last 100 timed prints (energy, lines, seconds, black share, whether the printer said "printing"); older files' learnt `speeds` are ignored and dropped |
 | | `print.lock`, `busy.json` | cross-program lock and the job holding it |
 | CLI | `receipt.json`, `settings.json`, `usage.json` | receipt header; default darkness, `ruler_100mm` (ruler feed correction); command usage |
-| Windows | registry `HKCU\Software\iPreent\iPreent` (QSettings) | print settings, mode, receipt form, template texts (`template_values`, `template_id`), measurements (`ruler_kind`, `ruler_mm`, `ruler_rect_w`, `ruler_rect_h`, `ruler_100mm`, `drill_<field>`, `drill_mode`, `drill_turn`), API settings + token, usage, `debug_unlocked` |
+| Windows | registry `HKCU\Software\iPreent\iPreent` (QSettings) | print settings, mode, receipt form, template texts (`template_values`, `template_id`), last 12 printed templates (`template_recent`, ids separated by commas), measurements (`ruler_kind`, `ruler_mm`, `ruler_rect_w`, `ruler_rect_h`, `ruler_100mm`, `drill_<field>`, `drill_mode`, `drill_turn`), API settings + token, usage, `debug_unlocked` |
 | | `HKCU\...\CurrentVersion\Run` | "Start with Windows" |
 | CLI + Windows | config dir: `templates/*.svg` | the user's own templates (Mine) |
-| Android | SharedPreferences `printer`, `receipt`, `usage`, `templates`, `ruler` (`mm`, `rect_w`, `rect_h`, `measured_100mm`, `drill_<field>` strings, `drill_mode`, `drill_turn`); `filesDir/history/*.png`, `filesDir/templates/*.svg` | printer, darkness, `debug_mm_per_s`, `debug_unlocked`, `language`, `last_measured_mm_per_s` (shown in the debug settings only); receipt form; tool usage; template texts (id → JSON); print history; own templates (Mine) |
+| Android | SharedPreferences `printer`, `receipt`, `usage`, `templates`, `recent_templates` (`ids`: the last 12 printed), `ruler` (`mm`, `rect_w`, `rect_h`, `measured_100mm`, `drill_<field>` strings, `drill_mode`, `drill_turn`); `filesDir/history/*.png`, `filesDir/templates/*.svg` | printer, darkness, `debug_mm_per_s`, `debug_unlocked`, `language`, `last_measured_mm_per_s` (shown in the debug settings only); receipt form; tool usage; template texts (id → JSON); print history; own templates (Mine) |
 
 ## Checking changes without hardware
 - `pytest -q` (two known Linux failures: no emoji font; `winreg`). Tests never touch the real config dir

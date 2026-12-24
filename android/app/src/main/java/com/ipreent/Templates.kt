@@ -17,7 +17,7 @@ import org.xml.sax.InputSource
  * so this file runs in plain JVM unit tests.
  *
  * Format (docs/TEMPLATES.md): an ordinary SVG; attributes in the `urn:ipreent:template` namespace name it
- * (`ip:name`, `ip:category`), mark invisible rectangles as text boxes (`ip:field`, `ip:label`, `ip:default`,
+ * (`ip:name`, `ip:category`, `ip:tags`), mark invisible rectangles as text boxes (`ip:field`, `ip:label`, `ip:default`,
  * `ip:font`, `ip:size`, `ip:min`, `ip:align`, `ip:valign`, `ip:list`, `ip:lines`, `ip:color`) and let the design
  * grow taller at one row (`ip:stretch`) when a box crossing it needs more room than its smallest font gives.
  */
@@ -25,7 +25,8 @@ object Templates {
     const val NS = "urn:ipreent:template"
     private const val SVG_NS = "http://www.w3.org/2000/svg"
     val CATEGORIES = linkedMapOf("love" to "Love", "frames" to "Frames", "lists" to "Lists", "notes" to "Notes",
-        "party" to "Party", "food" to "Food", "labels" to "Labels",
+        "journal" to "Journal", "party" to "Party", "food" to "Food", "labels" to "Labels",
+        "coupons" to "Coupons & tickets", "games" to "Games",
         "seals" to "Envelope seals", "stamps" to "Stamps", "christmas" to "Christmas", "holidays" to "Holidays", "mine" to "Mine")
     val FONTS = listOf("round", "script", "sans", "bold")
     val LISTS = listOf("none", "check", "dot", "heart")
@@ -52,6 +53,8 @@ object Templates {
         val svg: String, val season: Season? = null,
         /** Further categories: `ip:category="christmas seals"` is Christmas, also Envelope seals. */
         val also: List<String> = emptyList(),
+        /** `ip:tags`: words people may search for, in any language (see [Search]). */
+        val tags: String = "",
     ) {
         val categories get() = listOf(category) + also
         fun defaults() = fields.associate { it.key to it.default }
@@ -153,7 +156,7 @@ object Templates {
         val cats = (root.ip("category") ?: "").split(Regex("\\s+")).filter { it in CATEGORIES }.distinct().ifEmpty { listOf("mine") }
         return Template(id, root.ip("name")?.takeIf { it.isNotEmpty() } ?: id.replace("-", " ").replaceFirstChar { it.uppercase() },
             cats[0], w, h, stretch, fields.filter { it.w > 0 && it.h > 0 }, svg,
-            season(root.ip("season")), cats.drop(1))
+            season(root.ip("season")), cats.drop(1), root.ip("tags") ?: "")
     }
 
     // ---- layout: the same rules (and test cases) as templates.py ----

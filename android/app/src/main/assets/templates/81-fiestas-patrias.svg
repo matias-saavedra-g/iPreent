@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Fiestas Patrias" ip:category="holidays" ip:season="09-01..09-20">
+     ip:name="Fiestas Patrias" ip:category="holidays" ip:season="09-01..09-20"
+     ip:tags="chile independence september kite flag chile septiembre dieciocho volantín cueca">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M86 22 L146 82 L86 142 L26 82 Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M86 22 L86 142 M26 82 L146 82" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>

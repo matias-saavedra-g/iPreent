@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Easter egg" ip:category="holidays" ip:season="03-10..04-25">
+     ip:name="Easter egg" ip:category="holidays" ip:season="03-10..04-25"
+     ip:tags="egg bunny spring chocolate huevo conejo primavera chocolate pascua">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <defs><clipPath id="egg"><path d="M192 62 C258 62 290 160 290 206 C290 264 248 294 192 294 C136 294 94 264 94 206 C94 160 126 62 192 62 Z"/></clipPath></defs>
   <path d="M150 112 C120 40 136 6 156 10 C176 14 178 60 170 104" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

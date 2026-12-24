@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
+     ip:name="Mix in a jar" ip:category="labels food" ip:stretch="254"
+     ip:tags="gift recipe baking dry ingredients cookies regalo receta hornear ingredientes mezcla frasco">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="384" rx="20" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(74 80) scale(1.05)"><rect x="-34" y="-46" width="68" height="16" rx="5" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-30 -30 H30 Q42 -26 42 -12 V38 Q42 50 30 50 H-30 Q-42 50 -42 38 V-12 Q-42 -26 -30 -30Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-40 -4 Q-20 -12 0 -4 T40 -4 M-40 14 Q-20 6 0 14 T40 14 M-40 32 Q-20 24 0 32 T40 32" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><circle cx="-24" cy="4" r="3" fill="#000"/><circle cx="-4" cy="6" r="3" fill="#000"/><circle cx="18" cy="4" r="3" fill="#000"/><circle cx="-14" cy="23" r="3" fill="#000"/><circle cx="10" cy="24" r="3" fill="#000"/><circle cx="28" cy="22" r="3" fill="#000"/><circle cx="-22" cy="41" r="3" fill="#000"/><circle cx="4" cy="42" r="3" fill="#000"/><circle cx="24" cy="41" r="3" fill="#000"/></g>
+  <path d="M24 148.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M24 258.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Brownie mix" ip:font="script" ip:size="42" ip:min="16" ip:lines="2" x="134" y="22" width="226" height="74" fill="none"/>
+  <rect ip:field="for" ip:label="For" ip:default="For Camila" ip:size="25" ip:min="12" ip:lines="1" x="134" y="98" width="226" height="38" fill="none"/>
+  <rect ip:field="inside" ip:label="In the jar" ip:default="In the jar: flour, cocoa, sugar, chocolate chips, salt" ip:size="24" ip:min="15" x="24" y="156" width="336" height="99" fill="none"/>
+  <rect ip:field="how" ip:label="What to do" ip:default="Add 2 eggs and 100 g of melted butter. Mix and bake for 25 min at 180 °C." ip:size="24" ip:min="13" x="28" y="268" width="328" height="112" fill="none"/>
+</svg>

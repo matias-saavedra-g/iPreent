@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Pizza slice" ip:category="food">
+     ip:name="Pizza slice" ip:category="food"
+     ip:tags="slice cheese italian pedazo queso italiana">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M94 70 L192 252 L290 70 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M78 60 Q192 14 306 60 Q302 82 288 78 Q192 44 96 78 Q82 82 78 60 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>

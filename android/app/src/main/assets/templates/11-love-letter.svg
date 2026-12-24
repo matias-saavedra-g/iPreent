@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 480" width="384" height="480"
-     ip:name="Love letter" ip:category="love">
+     ip:name="Love letter" ip:category="love"
+     ip:tags="heart envelope romantic letter partner boyfriend girlfriend carta sobre amor pareja romántico novio novia pololo polola">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <rect x="34" y="70" width="316" height="250" rx="10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M34 80 L192 196 L350 80" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>

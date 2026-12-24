@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 190" width="384" height="190"
+     ip:name="Admit one" ip:category="coupons party"
+     ip:tags="show theatre concert entry pass ticket espectáculo teatro concierto pase función boleto entrada general">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M8 8 H376 V74 A21 21 0 0 0 376 116 V182 H8 V116 A21 21 0 0 0 8 74Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="44.5" y="22.5" width="296" height="146" rx="6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M44 62 H340 V124 H44Z" fill="#000"/>
+  <path d="M66 79 L69.7 87.9 L79.3 88.7 L72 94.9 L74.2 104.3 L66 99.3 L57.8 104.3 L60 94.9 L52.7 88.7 L62.3 87.9Z" fill="#fff"/>
+  <path d="M318 79 L321.7 87.9 L331.3 88.7 L324 94.9 L326.2 104.3 L318 99.3 L309.8 104.3 L312 94.9 L304.7 88.7 L314.3 87.9Z" fill="#fff"/>
+  <rect ip:field="title" ip:label="Title" ip:default="ADMIT ONE" ip:size="42" ip:min="16" ip:lines="1" ip:color="white" x="86" y="64" width="212" height="58" fill="none"/>
+  <rect ip:field="event" ip:label="Event" ip:default="Living room theatre" ip:size="24" ip:min="12" ip:lines="1" x="54" y="26" width="276" height="33" fill="none"/>
+  <rect ip:field="when" ip:label="When" ip:default="Saturday 18:00" ip:size="24" ip:min="12" ip:lines="1" x="54" y="128" width="276" height="34" fill="none"/>
+</svg>

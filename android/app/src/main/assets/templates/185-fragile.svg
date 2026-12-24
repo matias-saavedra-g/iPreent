@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 290" width="384" height="290"
+     ip:name="Fragile, this side up" ip:category="labels"
+     ip:tags="glass careful handle parcel shipping delicate breakable box vidrio cuidado paquete envío delicado quebradizo caja frágil arriba">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="274" rx="8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <g transform="translate(192 82) scale(1.05)"><path d="M-30 -56 H30 L24 -6 Q20 16 0 16 Q-20 16 -24 -6Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M0 16 V50 M-24 54 H24" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/><path d="M-6 -54 L6 -36 L-6 -22 L4 -6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g transform="translate(70 88)"><path d="M0 -46 L30 -8 H12 V44 H-12 V-8 H-30Z" fill="#000"/></g>
+  <g transform="translate(314 88)"><path d="M0 -46 L30 -8 H12 V44 H-12 V-8 H-30Z" fill="#000"/></g>
+  <path d="M8 152 H376 V218 H8Z" fill="#000"/>
+  <rect ip:field="title" ip:label="Title" ip:default="FRAGILE" ip:size="56" ip:min="20" ip:lines="1" ip:color="white" x="20" y="154" width="344" height="62" fill="none"/>
+  <rect ip:field="note" ip:label="Note" ip:default="This side up" ip:size="34" ip:min="14" ip:lines="1" x="20" y="222" width="344" height="50" fill="none"/>
+</svg>

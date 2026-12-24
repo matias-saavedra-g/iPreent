@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Sunshine seal" ip:category="notes seals">
+     ip:name="Sunshine seal" ip:category="notes seals"
+     ip:tags="sun cheerful happy sol alegre feliz sunshine sello">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M310 160 L340 160" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
   <path d="M306 190.5 L323.4 195.2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>

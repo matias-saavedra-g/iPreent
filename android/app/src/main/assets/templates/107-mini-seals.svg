@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 384" width="384" height="384"
-     ip:name="Four mini seals" ip:category="frames seals">
+     ip:name="Four mini seals" ip:category="frames seals"
+     ip:tags="small sheet several four pequeños hoja varios cuatro sellos">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M180 100 A15 15 0 0 1 175.2 127.4 A15 15 0 0 1 161.3 151.4 A15 15 0 0 1 140 169.3 A15 15 0 0 1 113.9 178.8 A15 15 0 0 1 86.1 178.8 A15 15 0 0 1 60 169.3 A15 15 0 0 1 38.7 151.4 A15 15 0 0 1 24.8 127.4 A15 15 0 0 1 20 100 A15 15 0 0 1 24.8 72.6 A15 15 0 0 1 38.7 48.6 A15 15 0 0 1 60 30.7 A15 15 0 0 1 86.1 21.2 A15 15 0 0 1 113.9 21.2 A15 15 0 0 1 140 30.7 A15 15 0 0 1 161.3 48.6 A15 15 0 0 1 175.2 72.6 A15 15 0 0 1 180 100Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/>
   <circle cx="100" cy="100" r="69" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 7"/>

@@ -31,10 +31,10 @@ English and Spanish, following the system language (the debug settings can force
 - The **printer button** at the top right (name + gear) opens the printer settings: darkness, status and battery,
   printer details (which paper to buy, print width, resolution), find printers, forget the printer.
 - **Templates**: cute designs to fill in (hearts, frames, to-do and shopping lists, notes, birthday and
-  thank-you cards, **food** (burger, pizza, fries, hot dog, donut, ice cream, avocado, apple, broccoli, salad), gift tags, jar labels, name tags, **Christmas** and other holidays: New Year, Fiestas Patrias,
+  thank-you cards, journal stickers, home and gift labels, coupons and tickets, small games, **food** (burger, pizza, fries, hot dog, donut, ice cream, avocado, apple, broccoli, salad), gift tags, jar labels, name tags, **Christmas** and other holidays: New Year, Fiestas Patrias,
   Halloween, Valentine's, Easter, Mother's, Father's, Children's and Teachers' Day; the ones in season come
-  first). Pick one from the gallery, type your text (it shrinks to
-  fit; lists grow longer), print. *Your own SVG* adds any SVG file. See [docs/TEMPLATES.md](docs/TEMPLATES.md).
+  first). **Search** by name or by meaning, in English or Spanish, without internet ("wedding" finds the monograms).
+  Pick one, type your text (it shrinks to fit; lists grow longer), print. *Your own SVG* adds any SVG file. See [docs/TEMPLATES.md](docs/TEMPLATES.md).
 - Share a photo, PDF or text to iPreent from any app, or print from Chrome/Files with the iPreent print service.
 
 ## Languages
@@ -88,8 +88,8 @@ These printers don't show that they're working unless you look at the paper slot
 (or run it from source with `ipreent-desktop`).
 - Fluent look (Windows 11 style, Mica, system accent); follows the light/dark setting live.
 - **Photo** and **Document** modes (pictures dithered; PDFs and text sharp by default), plus text, checklist,
-  banner, QR, barcode, **ruler**, **receipt** and **templates** (hearts, frames, lists, cards and labels to fill in; add your
-  own SVGs) modes, with an exact preview, paper length and print time. The mode list is
+  banner, QR, barcode, **ruler**, **receipt** and **templates** (174 designs to fill in, with search by meaning and
+  a full-page gallery; add your own SVGs) modes, with an exact preview, paper length and print time. The mode list is
   ordered by how likely you are to use it (same weights as the phone).
 - The printer card at the top left (or its gear) opens the printer settings: darkness, status and battery,
   printer details (paper, print width, resolution), change printer, feed paper, forget.
@@ -121,6 +121,7 @@ curl -X POST localhost:8787/receipt -H "Content-Type: application/json" \
      -d '{"business":"My shop","items":[{"name":"Coffee","price":1800,"qty":2}]}'   # see Receipts
 curl -X POST localhost:8787/template -H "Content-Type: application/json" \
      -d '{"name":"birthday","values":{"name":"Yuliana"}}'                    # GET /templates lists them
+curl "localhost:8787/templates?q=wedding"                 # finds templates by words or meaning
 curl -X POST "localhost:8787/feed?lines=100"
 curl localhost:8787/status        # printer + queue
 curl localhost:8787/jobs/3        # queued | printing | done | failed, "seconds": time estimate
@@ -171,6 +172,7 @@ ipreent ruler rect 30 50            # measuring templates: grid [MM], rect W H, 
 ipreent ruler pair 4 128            # drilling guides: hole, pair, row, corners, circle, holegrid (ipreent ruler -h)
 ipreent receipt -b "My shop" -i "Coffee" 1800 2 -i "Bread" 1.200   # see Receipts below
 ipreent template                    # cute designs: hearts, frames, lists, cards, seals, stamps, Christmas (docs/TEMPLATES.md)
+ipreent template --search wedding   # find one by its words or by what it means, in English or Spanish
 ipreent template big-heart "Te quiero"              # print one with your text
 ipreent template to-do "Hoy" "Leche\nPan\nCafé"      # boxes in order; \n = new line
 ipreent template birthday --set name=Yuliana --preview cake.png
@@ -236,3 +238,5 @@ Full map, shared logic between the apps and where each app keeps its settings: [
 
 ## License
 [MIT](LICENSE). `models.json` holds printer parameters read from the vendor app for interoperability.
+The search word table is made from potion-multilingual-128M (MIT) and word counts from [Tatoeba](https://tatoeba.org)
+(CC BY 2.0 FR); see `ipreent/search/LICENSES.txt`.

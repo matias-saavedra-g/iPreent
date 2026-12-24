@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Broccoli" ip:category="food">
+     ip:name="Broccoli" ip:category="food"
+     ip:tags="vegetable healthy verdura saludable brócoli">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M144 132 Q172 164 162 240 Q192 252 222 240 Q212 164 240 132 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M118 142 C92 142 88 100 120 96 C114 62 154 50 172 70 C180 38 228 40 232 72 C254 54 294 70 282 102 C310 110 300 150 268 142 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>

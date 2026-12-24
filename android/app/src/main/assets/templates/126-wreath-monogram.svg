@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Wreath monogram" ip:category="christmas seals" ip:season="11-01..12-26">
+     ip:name="Wreath monogram" ip:category="christmas seals" ip:season="11-01..12-26"
+     ip:tags="holly initial acebo inicial monograma corona">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M310 160 Q327 168.3 327 187.1 Q310 178.9 310 160Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
   <path d="M310 160 Q310 178.9 293 187.1 Q293 168.3 310 160Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>

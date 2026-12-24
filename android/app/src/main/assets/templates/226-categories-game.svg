@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
+     ip:name="Categories game" ip:category="games"
+     ip:tags="scattergories stop words letters party stop basta tutti frutti palabras letras bachillerato">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="404" rx="14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M8 78 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M8 122 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M8 170.1 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M8 217.7 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M8 265.3 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M8 312.9 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M8 360.5 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M58 78 V412" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M137.5 78 V412" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M217.0 78 V412" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M296.5 78 V412" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M29.7 105.1Q29.9 105.6 29.9 105.9Q29.9 106.3 29.7 106.5Q29.5 106.8 29 107.1Q28.2 107.4 27.7 107.3Q27.3 107.1 26.9 106.3L23 98.1L19.1 106.3Q18.7 107.1 18.2 107.3Q17.8 107.4 17 107Q16.5 106.8 16.3 106.5Q16 106.3 16.1 105.9Q16.1 105.5 16.3 105L21.6 94.1Q21.8 93.7 22.2 93.4Q22.6 93.2 23 93.2Q23.3 93.2 23.6 93.3Q23.8 93.4 24 93.6Q24.2 93.8 24.4 94.1ZM19.6 103.9 20.9 101.3H25.1L26.4 103.9ZM31.6 103.3Q31.3 103.3 31 103.2Q30.7 103.1 30.5 102.8Q30.3 102.5 30.3 101.9Q30.3 101.2 30.5 100.9Q30.7 100.6 31 100.6Q31.3 100.5 31.6 100.5H36.3Q36.6 100.5 36.9 100.6Q37.2 100.6 37.4 100.9Q37.6 101.2 37.6 101.9Q37.6 102.5 37.4 102.8Q37.2 103.1 36.9 103.2Q36.6 103.3 36.3 103.3ZM40.2 107.2Q39.6 107.2 39.1 106.8Q38.7 106.4 38.7 105.7Q38.7 105.4 38.7 105.2Q38.8 105 38.9 104.9L45.1 96.2H40.3Q39.9 96.2 39.5 96.1Q39.2 96 38.9 95.7Q38.7 95.4 38.7 94.7Q38.7 94 38.9 93.7Q39.1 93.3 39.5 93.3Q39.8 93.2 40.2 93.2H47.9Q48.6 93.2 49 93.6Q49.4 94.1 49.4 94.7Q49.4 95 49.4 95.2Q49.3 95.4 49.2 95.6L43.1 104.3H48.2Q48.6 104.3 49 104.3Q49.3 104.4 49.5 104.7Q49.7 105 49.7 105.7Q49.7 106.4 49.5 106.8Q49.3 107.1 48.9 107.2Q48.6 107.2 48.2 107.2Z" fill="#000"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Categories" ip:font="script" ip:size="38" ip:min="16" ip:lines="1" x="24" y="12" width="336" height="56" fill="none"/>
+  <rect ip:field="c1" ip:label="Column 1" ip:default="Name" ip:size="19" ip:min="10" ip:lines="1" x="62" y="82" width="72" height="36" fill="none"/>
+  <rect ip:field="c2" ip:label="Column 2" ip:default="Animal" ip:size="19" ip:min="10" ip:lines="1" x="142" y="82" width="72" height="36" fill="none"/>
+  <rect ip:field="c3" ip:label="Column 3" ip:default="Food" ip:size="19" ip:min="10" ip:lines="1" x="221" y="82" width="72" height="36" fill="none"/>
+  <rect ip:field="c4" ip:label="Column 4" ip:default="Place" ip:size="19" ip:min="10" ip:lines="1" x="300" y="82" width="72" height="36" fill="none"/>
+</svg>

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Postmark" ip:category="labels stamps">
+     ip:name="Postmark" ip:category="labels stamps"
+     ip:tags="post office cancel date mail correo fecha oficina matasellos">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <circle cx="192" cy="160" r="100" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>

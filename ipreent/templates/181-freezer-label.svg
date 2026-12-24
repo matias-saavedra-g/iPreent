@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 280" width="384" height="280"
+     ip:name="Freezer label" ip:category="labels food"
+     ip:tags="frozen food date kitchen meal prep congelado comida fecha cocina freezer etiqueta congelador">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="264" rx="18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M8 26 Q8 8 26 8 H358 Q376 8 376 26 V78 H8Z" fill="#000"/>
+  <path d="M44 43 L44 19 M44 29.8 L38.5 25.2 M44 29.8 L49.5 25.2 M44 23.8 L40.3 20.7 M44 23.8 L47.7 20.7 M44 43 L64.8 31 M55.4 36.4 L56.7 29.3 M55.4 36.4 L62.2 38.9 M60.6 33.4 L61.5 28.7 M60.6 33.4 L65.1 35 M44 43 L64.8 55 M55.4 49.6 L62.2 47.1 M55.4 49.6 L56.7 56.7 M60.6 52.6 L65.1 51 M60.6 52.6 L61.5 57.3 M44 43 L44 67 M44 56.2 L49.5 60.8 M44 56.2 L38.5 60.8 M44 62.2 L47.7 65.3 M44 62.2 L40.3 65.3 M44 43 L23.2 55 M32.6 49.6 L31.3 56.7 M32.6 49.6 L25.8 47.1 M27.4 52.6 L26.5 57.3 M27.4 52.6 L22.9 51 M44 43 L23.2 31 M32.6 36.4 L25.8 38.9 M32.6 36.4 L31.3 29.3 M27.4 33.4 L22.9 35 M27.4 33.4 L26.5 28.7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M340 43 L340 19 M340 29.8 L334.5 25.2 M340 29.8 L345.5 25.2 M340 23.8 L336.3 20.7 M340 23.8 L343.7 20.7 M340 43 L360.8 31 M351.4 36.4 L352.7 29.3 M351.4 36.4 L358.2 38.9 M356.6 33.4 L357.5 28.7 M356.6 33.4 L361.1 35 M340 43 L360.8 55 M351.4 49.6 L358.2 47.1 M351.4 49.6 L352.7 56.7 M356.6 52.6 L361.1 51 M356.6 52.6 L357.5 57.3 M340 43 L340 67 M340 56.2 L345.5 60.8 M340 56.2 L334.5 60.8 M340 62.2 L343.7 65.3 M340 62.2 L336.3 65.3 M340 43 L319.2 55 M328.6 49.6 L327.3 56.7 M328.6 49.6 L321.8 47.1 M323.4 52.6 L322.5 57.3 M323.4 52.6 L318.9 51 M340 43 L319.2 31 M328.6 36.4 L321.8 38.9 M328.6 36.4 L327.3 29.3 M323.4 33.4 L318.9 35 M323.4 33.4 L322.5 28.7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M24 184.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <path d="M192 200 V256" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="title" ip:label="Title" ip:default="FREEZER" ip:size="38" ip:min="16" ip:lines="1" ip:color="white" x="82" y="14" width="220" height="58" fill="none"/>
+  <rect ip:field="what" ip:label="What" ip:default="Lentil stew" ip:size="54" ip:min="18" ip:lines="2" x="24" y="88" width="336" height="88" fill="none"/>
+  <rect ip:field="frozen" ip:label="Frozen on" ip:default="Frozen&#10;23 Dec" ip:size="27" ip:min="13" ip:lines="2" x="22" y="194" width="162" height="68" fill="none"/>
+  <rect ip:field="useby" ip:label="Use by" ip:default="Use by&#10;23 Mar" ip:size="27" ip:min="13" ip:lines="2" x="200" y="194" width="162" height="68" fill="none"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 332" width="384" height="332"
+     ip:name="Decorative strips" ip:category="journal"
+     ip:tags="washi tape border scrapbook decoration cinta washi borde decoración álbum decorative tiras decorativas">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M8 10 H376 M8 74 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M28 35.3 C24.1 26.3 14 28.6 14 38.1 C14 45.9 22.4 49.8 28 55.4 C33.6 49.8 42 45.9 42 38.1 C42 28.6 31.9 26.3 28 35.3Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M69 35.3 C65.1 26.3 55 28.6 55 38.1 C55 45.9 63.4 49.8 69 55.4 C74.6 49.8 83 45.9 83 38.1 C83 28.6 72.9 26.3 69 35.3Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M110 35.3 C106.1 26.3 96 28.6 96 38.1 C96 45.9 104.4 49.8 110 55.4 C115.6 49.8 124 45.9 124 38.1 C124 28.6 113.9 26.3 110 35.3Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M151 35.3 C147.1 26.3 137 28.6 137 38.1 C137 45.9 145.4 49.8 151 55.4 C156.6 49.8 165 45.9 165 38.1 C165 28.6 154.9 26.3 151 35.3Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M192 35.3 C188.1 26.3 178 28.6 178 38.1 C178 45.9 186.4 49.8 192 55.4 C197.6 49.8 206 45.9 206 38.1 C206 28.6 195.9 26.3 192 35.3Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M233 35.3 C229.1 26.3 219 28.6 219 38.1 C219 45.9 227.4 49.8 233 55.4 C238.6 49.8 247 45.9 247 38.1 C247 28.6 236.9 26.3 233 35.3Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M274 35.3 C270.1 26.3 260 28.6 260 38.1 C260 45.9 268.4 49.8 274 55.4 C279.6 49.8 288 45.9 288 38.1 C288 28.6 277.9 26.3 274 35.3Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M315 35.3 C311.1 26.3 301 28.6 301 38.1 C301 45.9 309.4 49.8 315 55.4 C320.6 49.8 329 45.9 329 38.1 C329 28.6 318.9 26.3 315 35.3Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M356 35.3 C352.1 26.3 342 28.6 342 38.1 C342 45.9 350.4 49.8 356 55.4 C361.6 49.8 370 45.9 370 38.1 C370 28.6 359.9 26.3 356 35.3Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M8 98 H376 M8 162 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M8 186 H376 M8 250 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M8 218 Q31 204 54 218 Q77 232 100 218 Q123 204 146 218 Q169 232 192 218 Q215 204 238 218 Q261 232 284 218 Q307 204 330 218 Q353 232 376 218" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M31 211 Q30.4 198 42 191.9 Q42.6 205 31 211Z" fill="#000"/>
+  <path d="M77 225 Q88.6 231 88 244.1 Q76.4 238 77 225Z" fill="#000"/>
+  <path d="M123 211 Q122.4 198 134 191.9 Q134.6 205 123 211Z" fill="#000"/>
+  <path d="M169 225 Q180.6 231 180 244.1 Q168.4 238 169 225Z" fill="#000"/>
+  <path d="M215 211 Q214.4 198 226 191.9 Q226.6 205 215 211Z" fill="#000"/>
+  <path d="M261 225 Q272.6 231 272 244.1 Q260.4 238 261 225Z" fill="#000"/>
+  <path d="M307 211 Q306.4 198 318 191.9 Q318.6 205 307 211Z" fill="#000"/>
+  <path d="M353 225 Q364.6 231 364 244.1 Q352.4 238 353 225Z" fill="#000"/>
+  <rect x="8" y="274" width="368" height="48" rx="0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M8 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M31 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M54 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M77 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M100 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M123 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M146 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M169 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M192 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M215 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M238 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M261 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M284 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M307 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M330 274 h23 v24 h-23Z" fill="#000"/>
+  <path d="M353 298 h23 v24 h-23Z" fill="#000"/>
+  <path d="M2 86 H382" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 9"/>
+  <path d="M2 174 H382" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 9"/>
+  <path d="M2 262 H382" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 9"/>
+  <path d="M28 122 L30.1 127.1 L35.6 127.5 L31.4 131.1 L32.7 136.5 L28 133.6 L23.3 136.5 L24.6 131.1 L20.4 127.5 L25.9 127.1Z" fill="#000"/>
+  <path d="M50 122 L52.1 127.1 L57.6 127.5 L53.4 131.1 L54.7 136.5 L50 133.6 L45.3 136.5 L46.6 131.1 L42.4 127.5 L47.9 127.1Z" fill="#000"/>
+  <path d="M72 122 L74.1 127.1 L79.6 127.5 L75.4 131.1 L76.7 136.5 L72 133.6 L67.3 136.5 L68.6 131.1 L64.4 127.5 L69.9 127.1Z" fill="#000"/>
+  <path d="M312 122 L314.1 127.1 L319.6 127.5 L315.4 131.1 L316.7 136.5 L312 133.6 L307.3 136.5 L308.6 131.1 L304.4 127.5 L309.9 127.1Z" fill="#000"/>
+  <path d="M334 122 L336.1 127.1 L341.6 127.5 L337.4 131.1 L338.7 136.5 L334 133.6 L329.3 136.5 L330.6 131.1 L326.4 127.5 L331.9 127.1Z" fill="#000"/>
+  <path d="M356 122 L358.1 127.1 L363.6 127.5 L359.4 131.1 L360.7 136.5 L356 133.6 L351.3 136.5 L352.6 131.1 L348.4 127.5 L353.9 127.1Z" fill="#000"/>
+  <rect ip:field="text" ip:label="Text" ip:default="happy days" ip:font="script" ip:size="32" ip:min="14" ip:lines="1" x="94" y="104" width="196" height="52" fill="none"/>
+</svg>

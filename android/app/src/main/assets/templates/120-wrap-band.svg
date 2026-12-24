@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Wrap-around band" ip:category="labels seals">
+     ip:name="Wrap-around band" ip:category="labels seals"
+     ip:tags="strip belly band around tira banda alrededor faja sobre">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M0 6 H384 M0 414 H384" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="10 8"/>
   <path d="M24 6 V414 M360 6 V414" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

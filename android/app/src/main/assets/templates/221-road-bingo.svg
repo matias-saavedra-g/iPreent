@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
+     ip:name="Road trip bingo" ip:category="games"
+     ip:tags="car travel holiday kids game auto viaje vacaciones niños juego trip">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="384" rx="18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(62 48)"><path d="M-34 10 V-2 Q-34 -8 -26 -9 L-14 -24 H12 L24 -9 Q34 -8 34 0 V10Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M-22 -9 H20 M0 -23 V-9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><circle cx="-17" cy="11" r="9" fill="#000"/><circle cx="17" cy="11" r="9" fill="#000"/><circle cx="-17" cy="11" r="3" fill="#fff"/><circle cx="17" cy="11" r="3" fill="#fff"/></g>
+  <rect x="20" y="92" width="345" height="288" rx="8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M135 92 V380 M250 92 V380 M20 188 H365 M20 284 H365" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="77" cy="114" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="192" cy="114" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="307" cy="114" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="77" cy="210" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="192" cy="236" r="40" fill="#000"/>
+  <circle cx="192" cy="236" r="34" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 7"/>
+  <circle cx="307" cy="210" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="77" cy="306" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="192" cy="306" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="307" cy="306" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Road trip bingo" ip:size="36" ip:min="15" ip:lines="1" x="106" y="18" width="256" height="58" fill="none"/>
+  <rect ip:field="s1" ip:label="Square 1" ip:default="Red car" ip:size="24" ip:min="12" ip:lines="2" x="28" y="130" width="99" height="50" fill="none"/>
+  <rect ip:field="s2" ip:label="Square 2" ip:default="Cow" ip:size="24" ip:min="12" ip:lines="2" x="143" y="130" width="99" height="50" fill="none"/>
+  <rect ip:field="s3" ip:label="Square 3" ip:default="Bridge" ip:size="24" ip:min="12" ip:lines="2" x="258" y="130" width="99" height="50" fill="none"/>
+  <rect ip:field="s4" ip:label="Square 4" ip:default="Train" ip:size="24" ip:min="12" ip:lines="2" x="28" y="226" width="99" height="50" fill="none"/>
+  <rect ip:field="s5" ip:label="Square 5" ip:default="FREE" ip:size="20" ip:min="9" ip:lines="1" ip:color="white" x="162" y="220" width="60" height="32" fill="none"/>
+  <rect ip:field="s6" ip:label="Square 6" ip:default="Dog" ip:size="24" ip:min="12" ip:lines="2" x="258" y="226" width="99" height="50" fill="none"/>
+  <rect ip:field="s7" ip:label="Square 7" ip:default="Truck" ip:size="24" ip:min="12" ip:lines="2" x="28" y="322" width="99" height="50" fill="none"/>
+  <rect ip:field="s8" ip:label="Square 8" ip:default="River" ip:size="24" ip:min="12" ip:lines="2" x="143" y="322" width="99" height="50" fill="none"/>
+  <rect ip:field="s9" ip:label="Square 9" ip:default="Flag" ip:size="24" ip:min="12" ip:lines="2" x="258" y="322" width="99" height="50" fill="none"/>
+</svg>

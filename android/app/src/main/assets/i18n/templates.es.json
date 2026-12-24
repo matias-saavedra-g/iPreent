@@ -300,5 +300,211 @@
     "place": {"label": "Lugar", "default": "POCIONES"}}},
   "stag-stamp": {"name": "Estampilla de ciervo guardián", "fields": {
     "value": {"label": "Valor", "default": "Siempre"},
-    "place": {"label": "Lugar", "default": "CORREO DEL BOSQUE"}}}
+    "place": {"label": "Lugar", "default": "CORREO DEL BOSQUE"}}},
+  "freezer-label": {"name": "Etiqueta de congelador", "fields": {
+    "title": {"label": "Título", "default": "CONGELADOR"},
+    "what": {"label": "Qué es", "default": "Guiso de lentejas"},
+    "frozen": {"label": "Congelado el", "default": "Congelado\n23 dic"},
+    "useby": {"label": "Consumir antes", "default": "Consumir\n23 mar"}}},
+  "leftovers": {"name": "Etiqueta de sobras", "fields": {
+    "title": {"label": "Título", "default": "¡Cómeme primero!"},
+    "what": {"label": "Qué es", "default": "Pollo asado"},
+    "made": {"label": "Hecho el", "default": "Hecho: mar 22"},
+    "eatby": {"label": "Comer antes de", "default": "Comer: vie 25"}}},
+  "spice-labels": {"name": "Dos etiquetas de especias", "fields": {
+    "s1": {"label": "Especia 1", "default": "Orégano"},
+    "n1": {"label": "Nota 1", "default": "Diciembre 2026"},
+    "s2": {"label": "Especia 2", "default": "Anís estrella"},
+    "n2": {"label": "Nota 2", "default": "Diciembre 2026"}}},
+  "moving-box": {"name": "Caja de mudanza", "fields": {
+    "room": {"label": "Habitación", "default": "COCINA"},
+    "items": {"label": "Contenido (uno por línea)", "default": "Platos y tazas\nManteles\nCafetera"},
+    "number": {"label": "Número de caja", "default": "Caja 3 de 12"}}},
+  "fragile": {"name": "Frágil, este lado arriba", "fields": {
+    "title": {"label": "Título", "default": "FRÁGIL"},
+    "note": {"label": "Nota", "default": "Este lado hacia arriba"}}},
+  "cable-flag": {"name": "Banderita para cables", "fields": {
+    "front": {"label": "Frente", "default": "Tele"},
+    "back": {"label": "Reverso", "default": "Tele"}}},
+  "plant-marker": {"name": "Cartelito de planta", "fields": {
+    "name": {"label": "Nombre", "default": "Albahaca"},
+    "sown": {"label": "Sembrada el", "default": "Sembrada el 23 dic"},
+    "water": {"label": "Riego", "default": "Cada 2 días"},
+    "light": {"label": "Luz", "default": "Sol en la mañana"}}},
+  "wifi-card": {"name": "Tarjeta de Wi-Fi", "fields": {
+    "title": {"label": "Título", "default": "Nuestro Wi-Fi"},
+    "network": {"label": "Red", "default": "Red: Casa Soleada"},
+    "password": {"label": "Clave", "default": "Clave: ballena42"}}},
+  "habit-tracker": {"name": "Registro de hábitos", "fields": {
+    "title": {"label": "Título", "default": "Mi semana"},
+    "habit1": {"label": "Hábito 1", "default": "Agua"},
+    "habit2": {"label": "Hábito 2", "default": "Leer"},
+    "habit3": {"label": "Hábito 3", "default": "Caminar"},
+    "habit4": {"label": "Hábito 4", "default": "Estirar"},
+    "habit5": {"label": "Hábito 5", "default": "Dormir bien"}}},
+  "mood-tracker": {"name": "Registro de ánimo", "fields": {
+    "title": {"label": "Título", "default": "¿Cómo estuvo mi día?"}}},
+  "month-tracker": {"name": "Registro del mes", "fields": {
+    "title": {"label": "Título", "default": "Enero: ejercicio"}}},
+  "deco-strips": {"name": "Tiras decorativas", "fields": {
+    "text": {"label": "Texto", "default": "días felices"}}},
+  "my-day": {"name": "Mi día", "fields": {
+    "title": {"label": "Título", "default": "Miércoles 23"},
+    "todo": {"label": "Tres cosas (una por línea)", "default": "Terminar la carta\nLlamar a la abuela\nSalir a caminar"},
+    "thanks_title": {"label": "Encabezado", "default": "Hoy agradezco"},
+    "thanks": {"label": "Agradezco", "default": "El olor a café y la carta de una amiga"}}},
+  "water-tracker": {"name": "Registro de agua", "fields": {
+    "title": {"label": "Título", "default": "Agua de hoy"},
+    "note": {"label": "Nota", "default": "Pinta un vaso cada vez que tomes"}}},
+  "bookplate": {"name": "Ex libris", "fields": {
+    "title": {"label": "Título", "default": "Este libro es de"},
+    "name": {"label": "Nombre", "default": "Antonia"},
+    "note": {"label": "Nota", "default": "¡Devuélvelo, por favor!"}}},
+  "if-found": {"name": "Si lo encuentras", "fields": {
+    "title": {"label": "Título", "default": "¿Me perdí?"},
+    "text": {"label": "Texto", "default": "Si me encuentras, por favor llama a"},
+    "contact": {"label": "Contacto", "default": "Yuliana · 9 1234 5678"}}},
+  "great-job": {"name": "¡Muy bien!", "fields": {
+    "title": {"label": "Título", "default": "¡Muy bien!"},
+    "name": {"label": "Nombre", "default": "Súper Tomás"}}},
+  "reward-card": {"name": "Tarjeta de premios", "fields": {
+    "title": {"label": "Título", "default": "Estrellas de Mateo"},
+    "prize": {"label": "Premio", "default": "10 estrellas = un helado"}}},
+  "exercise-book": {"name": "Etiqueta de cuaderno", "fields": {
+    "subject": {"label": "Asignatura", "default": "Ciencias"},
+    "name": {"label": "Nombre", "default": "Nombre: Emilia Rojas"},
+    "class": {"label": "Curso", "default": "Curso: 4° B"},
+    "teacher": {"label": "Profe", "default": "Profe: Sra. Lara"}}},
+  "handmade-by": {"name": "Hecho a mano por", "fields": {
+    "title": {"label": "Título", "default": "Hecho con cariño por"},
+    "name": {"label": "Nombre", "default": "Abuela Inés"},
+    "note": {"label": "Nota", "default": "pieza única"}}},
+  "homemade-treats": {"name": "Delicias caseras", "fields": {
+    "name": {"label": "Nombre", "default": "Galletas de avena"},
+    "by": {"label": "Hecho por", "default": "Horneadas por la abuela"},
+    "heading": {"label": "Encabezado", "default": "INGREDIENTES"},
+    "ingredients": {"label": "Ingredientes", "default": "Avena, harina, mantequilla, azúcar rubia, huevo, canela.\nPuede tener nueces."},
+    "date": {"label": "Fecha", "default": "Consumir antes del 6 de enero"}}},
+  "jar-mix": {"name": "Mezcla en frasco", "fields": {
+    "name": {"label": "Nombre", "default": "Mezcla para brownies"},
+    "for": {"label": "Para", "default": "Para Camila"},
+    "inside": {"label": "En el frasco", "default": "En el frasco: harina, cacao, azúcar, chips de chocolate, sal"},
+    "how": {"label": "Preparación", "default": "Agrega 2 huevos y 100 g de mantequilla derretida. Mezcla y hornea 25 min a 180 °C."}}},
+  "soap-candle": {"name": "Etiqueta de vela o jabón", "fields": {
+    "name": {"label": "Nombre", "default": "Lavanda y limón"},
+    "kind": {"label": "Qué es", "default": "Vela de soya · 200 g"},
+    "by": {"label": "Hecho por", "default": "Hecha por Ana"}}},
+  "while-out": {"name": "Mientras no estabas", "fields": {
+    "box1": {"label": "Casilla 1", "default": "Llamó"},
+    "box2": {"label": "Casilla 2", "default": "Vino"},
+    "box3": {"label": "Casilla 3", "default": "Llamar"},
+    "box4": {"label": "Casilla 4", "default": "Urgente"},
+    "title": {"label": "Título", "default": "Mientras no estabas"},
+    "for": {"label": "Para", "default": "Para: Papá"},
+    "time": {"label": "Hora", "default": "16:30"},
+    "from": {"label": "De", "default": "Llamó la tía Rosa"},
+    "message": {"label": "Mensaje", "default": "Encontró tu bufanda azul. Llámala después de comer."}}},
+  "lunch-note": {"name": "Nota para la colación", "fields": {
+    "message": {"label": "Mensaje", "default": "¡Que tengas un día delicioso!"},
+    "from": {"label": "De", "default": "Te quiere, tu mamá"}}},
+  "week-plan": {"name": "Plan de la semana", "fields": {
+    "title": {"label": "Título", "default": "Menú de la semana"},
+    "day1": {"label": "Lunes", "default": "Lun: lentejas"},
+    "day2": {"label": "Martes", "default": "Mar: tallarines"},
+    "day3": {"label": "Miércoles", "default": "Mié: pescado"},
+    "day4": {"label": "Jueves", "default": "Jue: cazuela"},
+    "day5": {"label": "Viernes", "default": "Vie: pizza"},
+    "day6": {"label": "Sábado", "default": "Sáb: asado"},
+    "day7": {"label": "Domingo", "default": "Dom: sobras"}}},
+  "chore-chart": {"name": "Tabla de tareas", "fields": {
+    "title": {"label": "Título", "default": "¿Quién ayuda hoy?"},
+    "chore1": {"label": "Tarea 1", "default": "Loza"},
+    "chore2": {"label": "Tarea 2", "default": "Basura"},
+    "chore3": {"label": "Tarea 3", "default": "Hacer camas"},
+    "chore4": {"label": "Tarea 4", "default": "Comida gato"},
+    "chore5": {"label": "Tarea 5", "default": "Regar"}}},
+  "important-flag": {"name": "Banderita importante", "fields": {
+    "text": {"label": "Texto", "default": "¡Importante!"}}},
+  "emergency-numbers": {"name": "Números de emergencia", "fields": {
+    "title": {"label": "Título", "default": "En una emergencia"},
+    "numbers": {"label": "Números (uno por línea)", "default": "Ambulancia: ____\nBomberos: ____\nMamá: 9 1234 5678\nVecina: 9 8765 4321"},
+    "address": {"label": "Dirección", "default": "Vivimos en Los Naranjos 12"}}},
+  "good-for": {"name": "Vale por", "fields": {
+    "title": {"label": "Título", "default": "Vale por"},
+    "what": {"label": "Qué es", "default": "un desayuno en la cama"},
+    "from": {"label": "De", "default": "De Pablo · no vence"}}},
+  "love-coupons": {"name": "Tres vales de amor", "fields": {
+    "c1": {"label": "Vale 1", "default": "Un abrazo muy largo"},
+    "c2": {"label": "Vale 2", "default": "Tú eliges la película"},
+    "c3": {"label": "Vale 3", "default": "Una cena hecha por mí"}}},
+  "movie-ticket": {"name": "Entrada noche de película", "fields": {
+    "title": {"label": "Título", "default": "Noche de película"},
+    "film": {"label": "Película", "default": "La de los dragones"},
+    "when": {"label": "Cuándo", "default": "Viernes 20:00 · Sillón 1"},
+    "admit": {"label": "Talón", "default": "PASE\nVIP"}}},
+  "raffle-ticket": {"name": "Número de rifa", "fields": {
+    "stub": {"label": "Número del talón", "default": "Nº 042"},
+    "name": {"label": "Línea del nombre", "default": "Nombre:"},
+    "phone": {"label": "Línea del teléfono", "default": "Teléfono:"},
+    "title": {"label": "Título", "default": "RIFA"},
+    "prize": {"label": "Premio", "default": "Premio: una torta de chocolate"},
+    "number": {"label": "Número", "default": "Nº 042"}}},
+  "admit-one": {"name": "Entrada general", "fields": {
+    "title": {"label": "Título", "default": "ENTRADA"},
+    "event": {"label": "Evento", "default": "Teatro del living"},
+    "when": {"label": "Cuándo", "default": "Sábado 18:00"}}},
+  "recipe-card": {"name": "Tarjeta de receta", "fields": {
+    "name": {"label": "Nombre", "default": "Panqueques"},
+    "info": {"label": "Porciones y tiempo", "default": "4 porciones · 20 min"},
+    "ingredients": {"label": "Ingredientes (uno por línea)", "default": "2 huevos\n1 taza de harina\n1 taza de leche\nPizca de sal"},
+    "steps": {"label": "Pasos", "default": "1. Mezclar todo hasta que quede liso.\n2. Reposar 10 minutos.\n3. Cocinar en sartén caliente, un minuto por lado.\n4. Comérselos todos."}}},
+  "bookmark": {"name": "Marcapáginas", "fields": {
+    "quote": {"label": "Frase", "default": "Solo un capítulo más..."},
+    "name": {"label": "Nombre", "default": "Valentina está leyendo"},
+    "note": {"label": "Nota", "default": "¡No dobles las esquinas!"}}},
+  "reading-log": {"name": "Marcapáginas de lecturas", "fields": {
+    "title": {"label": "Título", "default": "Libros que leí"}}},
+  "invitation": {"name": "Invitación a fiesta", "fields": {
+    "title": {"label": "Título", "default": "¡Te invito!"},
+    "event": {"label": "Evento", "default": "Juliette cumple 7 años"},
+    "when": {"label": "Cuándo", "default": "Sábado 9 de enero, 16:00"},
+    "where": {"label": "Dónde", "default": "Los Naranjos 12"},
+    "note": {"label": "Nota", "default": "¡Trae traje de baño!"}}},
+  "seed-packet": {"name": "Sobre de semillas", "fields": {
+    "name": {"label": "Nombre", "default": "Girasol"},
+    "sow": {"label": "Siembra", "default": "Sembrar: sept-nov, a 2 cm"},
+    "from": {"label": "Origen", "default": "Del jardín del abuelo, 2026"}}},
+  "tic-tac-toe": {"name": "Gato (tres en raya)", "fields": {
+    "title": {"label": "Título", "default": "Gato"}}},
+  "road-bingo": {"name": "Bingo de viaje", "fields": {
+    "title": {"label": "Título", "default": "Bingo de viaje"},
+    "s1": {"label": "Casilla 1", "default": "Auto rojo"},
+    "s2": {"label": "Casilla 2", "default": "Vaca"},
+    "s3": {"label": "Casilla 3", "default": "Puente"},
+    "s4": {"label": "Casilla 4", "default": "Tren"},
+    "s5": {"label": "Casilla 5", "default": "LIBRE"},
+    "s6": {"label": "Casilla 6", "default": "Perro"},
+    "s7": {"label": "Casilla 7", "default": "Camión"},
+    "s8": {"label": "Casilla 8", "default": "Río"},
+    "s9": {"label": "Casilla 9", "default": "Bandera"}}},
+  "color-me": {"name": "Tira para colorear", "fields": {
+    "title": {"label": "Título", "default": "¡Píntame!"},
+    "name": {"label": "Nombre", "default": "Por: ________"}}},
+  "treasure-hunt": {"name": "Búsqueda del tesoro", "fields": {
+    "title": {"label": "Título", "default": "Búsqueda del tesoro"},
+    "items": {"label": "Buscar (uno por línea)", "default": "Algo rojo\nUna piedra redonda\nTres hojas\nUna pluma"},
+    "prize": {"label": "Premio", "default": "El tesoro está bajo el sillón"}}},
+  "fortune-message": {"name": "Mensaje de la fortuna", "fields": {
+    "message": {"label": "Mensaje", "default": "Una carta te traerá buenas noticias"},
+    "numbers": {"label": "Números de la suerte", "default": "Números de la suerte: 7 · 12 · 25"}}},
+  "secret-code": {"name": "Mensaje en clave", "fields": {
+    "title": {"label": "Título", "default": "Ultra secreto"},
+    "message": {"label": "Mensaje en números", "default": "8-15-12-1"},
+    "hint": {"label": "Pista", "default": "Cada número es una letra"}}},
+  "categories-game": {"name": "Bachillerato", "fields": {
+    "title": {"label": "Título", "default": "Bachillerato"},
+    "c1": {"label": "Columna 1", "default": "Nombre"},
+    "c2": {"label": "Columna 2", "default": "Animal"},
+    "c3": {"label": "Columna 3", "default": "Comida"},
+    "c4": {"label": "Columna 4", "default": "Lugar"}}}
 }

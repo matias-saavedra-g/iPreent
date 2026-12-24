@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Christmas stocking" ip:category="christmas" ip:season="11-01..12-26">
+     ip:name="Christmas stocking" ip:category="christmas" ip:season="11-01..12-26"
+     ip:tags="sock xmas gifts bota calcetín navidad regalos christmas navideño">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M112 98 L112 296 Q112 384 196 384 L300 384 Q356 384 356 336 Q356 290 300 290 L252 290 L252 98" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M298 292 Q282 338 300 382" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 7"/>

@@ -41,7 +41,7 @@ FACES = {
 }
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=128)       # the template gallery alone uses about 90 of them
 def _font(size, kind="sans"):
     for name in FACES[kind] + FACES["sans"]:
         try:

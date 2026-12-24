@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 260" width="384" height="260"
-     ip:name="Christmas gift tag" ip:category="christmas" ip:season="11-01..12-26">
+     ip:name="Christmas gift tag" ip:category="christmas" ip:season="11-01..12-26"
+     ip:tags="gift present xmas label regalo navidad etiqueta navideña">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M84 18 L358 18 Q370 18 370 30 L370 230 Q370 242 358 242 L84 242 L18 130 Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M92 32 L356 32 L356 228 L92 228 L36 130 Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 7"/>

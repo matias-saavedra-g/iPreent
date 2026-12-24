@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 300" width="384" height="300"
+     ip:name="Two spice labels" ip:category="labels food"
+     ip:tags="herbs jar kitchen pantry seasoning hierbas frasco cocina despensa condimentos aliños etiquetas especias">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="12" y="10" width="360" height="124" rx="20" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="20" y="18" width="344" height="108" rx="14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M100 32 V112" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <rect x="12" y="166" width="360" height="124" rx="20" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="20" y="174" width="344" height="108" rx="14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M100 188 V268" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <path d="M4 150 H380" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <g transform="translate(60 72)"><path d="M0 34 Q4 0 0 -36" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M0 22 Q6.8 7.7 22.5 9 Q15.8 23.3 0 22Z" fill="#000"/><path d="M0 22 Q-15.8 23.3 -22.5 9 Q-6.8 7.7 0 22Z" fill="#000"/><path d="M0 4 Q5.5 -10.8 21.3 -10.9 Q15.8 3.9 0 4Z" fill="#000"/><path d="M0 4 Q-15.8 3.9 -21.3 -10.9 Q-5.5 -10.8 0 4Z" fill="#000"/><path d="M0 -14 Q4.2 -29.3 19.9 -30.7 Q15.7 -15.5 0 -14Z" fill="#000"/><path d="M0 -14 Q-15.7 -15.5 -19.9 -30.7 Q-4.2 -29.3 0 -14Z" fill="#000"/><path d="M0 -26 Q-7 -36 0 -46 Q7 -36 0 -26Z" fill="#000"/></g>
+  <g transform="translate(60 228)"><path d="M0 0 Q17 -8 34 0 Q17 8 0 0Z" fill="#000"/><path d="M0 0 Q17.7 6.4 24 24 Q6.4 17.7 0 0Z" fill="#000"/><path d="M0 0 Q8 17 0 34 Q-8 17 0 0Z" fill="#000"/><path d="M0 0 Q-6.4 17.7 -24 24 Q-17.7 6.4 0 0Z" fill="#000"/><path d="M0 0 Q-17 8 -34 0 Q-17 -8 0 0Z" fill="#000"/><path d="M0 0 Q-17.7 -6.4 -24 -24 Q-6.4 -17.7 0 0Z" fill="#000"/><path d="M0 0 Q-8 -17 -0 -34 Q8 -17 0 0Z" fill="#000"/><path d="M0 0 Q6.4 -17.7 24 -24 Q17.7 -6.4 0 0Z" fill="#000"/><circle cx="0" cy="0" r="7" fill="#fff"/><circle cx="0" cy="0" r="7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <rect ip:field="s1" ip:label="Spice 1" ip:default="Oregano" ip:font="script" ip:size="46" ip:min="16" ip:lines="1" x="112" y="24" width="244" height="58" fill="none"/>
+  <rect ip:field="n1" ip:label="Note 1" ip:default="December 2026" ip:size="22" ip:min="12" ip:lines="1" x="112" y="84" width="244" height="34" fill="none"/>
+  <rect ip:field="s2" ip:label="Spice 2" ip:default="Star anise" ip:font="script" ip:size="46" ip:min="16" ip:lines="1" x="112" y="180" width="244" height="58" fill="none"/>
+  <rect ip:field="n2" ip:label="Note 2" ip:default="December 2026" ip:size="22" ip:min="12" ip:lines="1" x="112" y="240" width="244" height="34" fill="none"/>
+</svg>

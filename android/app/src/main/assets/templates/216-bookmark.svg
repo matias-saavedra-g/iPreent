@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 820" width="384" height="820"
+     ip:name="Bookmark" ip:category="journal love"
+     ip:tags="book reading page cat novel libro leer página gato novela señalador marcapáginas">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="10" y="10" width="364" height="800" rx="28" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M42 24 H342 A18 18 0 0 1 360 42 V778 A18 18 0 0 1 342 796 H42 A18 18 0 0 1 24 778 V42 A18 18 0 0 1 42 24Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 9"/>
+  <circle cx="192" cy="64" r="17" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(192 424) scale(1.22)"><rect x="-84" y="40" width="168" height="30" rx="4" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="-70" y="10" width="140" height="30" rx="4" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="-78" y="-20" width="150" height="30" rx="4" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-64 40 V70 M-54 40 V70 M56 40 V70 M-52 10 V40 M50 10 V40 M42 10 V40 M-60 -20 V10 M-50 -20 V10 M52 -20 V10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><g transform="translate(0 -22)"><path d="M-40 0 Q-54 -58 -30 -84 L-32 -116 L-10 -100 Q0 -103 10 -100 L32 -116 L30 -84 Q54 -58 40 0Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="-15.8" cy="-72" r="4.2" fill="#000"/><circle cx="15.8" cy="-72" r="4.2" fill="#000"/><path d="M-7.4 -68.8 Q0 -60.5 7.4 -68.8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><ellipse cx="-27.3" cy="-63.6" rx="5.2" ry="3.2" fill="none" stroke="#000" stroke-width="2"/><ellipse cx="27.3" cy="-63.6" rx="5.2" ry="3.2" fill="none" stroke="#000" stroke-width="2"/><path d="M40 -6 Q72 -14 62 -46" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g></g>
+  <path d="M66 276 Q68.8 287.2 80 290 Q68.8 292.8 66 304 Q63.2 292.8 52 290 Q63.2 287.2 66 276Z" fill="#000"/>
+  <path d="M318 262 Q321.6 276.4 336 280 Q321.6 283.6 318 298 Q314.4 283.6 300 280 Q314.4 276.4 318 262Z" fill="#000"/>
+  <path d="M84 350 Q86 358 94 360 Q86 362 84 370 Q82 362 74 360 Q82 358 84 350Z" fill="#000"/>
+  <path d="M312 341 Q314.2 349.8 323 352 Q314.2 354.2 312 363 Q309.8 354.2 301 352 Q309.8 349.8 312 341Z" fill="#000"/>
+  <path d="M192 720.4 C186.4 707.6 172 710.8 172 724.4 C172 735.6 184 741.2 192 749.2 C200 741.2 212 735.6 212 724.4 C212 710.8 197.6 707.6 192 720.4Z" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M80 662.5 H304" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="quote" ip:label="Quote" ip:default="Just one more chapter..." ip:font="script" ip:size="48" ip:min="18" x="44" y="96" width="296" height="130" fill="none"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Valentina is reading" ip:size="42" ip:min="16" x="44" y="530" width="296" height="120" fill="none"/>
+  <rect ip:field="note" ip:label="Note" ip:default="Do not fold the corners!" ip:size="22" ip:min="11" ip:lines="1" x="44" y="668" width="296" height="34" fill="none"/>
+</svg>

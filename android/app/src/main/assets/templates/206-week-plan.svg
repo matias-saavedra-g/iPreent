@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 410" width="384" height="410"
+     ip:name="Week plan" ip:category="lists food journal"
+     ip:tags="menu meals dinner planner cooking weekly menú comidas cena almuerzo cocinar semanal semana">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="394" rx="18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(54 46) scale(0.95)"><path d="M-14 -26 V-10 Q-14 0 -6 0 Q2 0 2 -10 V-26 M-6 -26 V28" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M18 28 V-26 Q30 -14 26 6 H18" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></g>
+  <path d="M8 82 H376" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M22 127 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>
+  <path d="M22 172 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>
+  <path d="M22 217 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>
+  <path d="M22 262 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>
+  <path d="M22 307 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>
+  <path d="M22 352 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>
+  <rect ip:field="title" ip:label="Title" ip:default="This week's menu" ip:font="script" ip:size="38" ip:min="15" ip:lines="1" x="92" y="16" width="268" height="60" fill="none"/>
+  <rect ip:field="day1" ip:label="Monday" ip:default="Mon: lentils" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="85" width="328" height="40" fill="none"/>
+  <rect ip:field="day2" ip:label="Tuesday" ip:default="Tue: pasta" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="130" width="328" height="40" fill="none"/>
+  <rect ip:field="day3" ip:label="Wednesday" ip:default="Wed: fish" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="175" width="328" height="40" fill="none"/>
+  <rect ip:field="day4" ip:label="Thursday" ip:default="Thu: soup" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="220" width="328" height="40" fill="none"/>
+  <rect ip:field="day5" ip:label="Friday" ip:default="Fri: pizza" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="265" width="328" height="40" fill="none"/>
+  <rect ip:field="day6" ip:label="Saturday" ip:default="Sat: barbecue" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="310" width="328" height="40" fill="none"/>
+  <rect ip:field="day7" ip:label="Sunday" ip:default="Sun: leftovers" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="28" y="355" width="328" height="40" fill="none"/>
+</svg>

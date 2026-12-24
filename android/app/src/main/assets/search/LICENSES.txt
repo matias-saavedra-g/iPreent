@@ -1,0 +1,6 @@
+words.bin is made by tools/build_search_words.py from:
+
+- potion-multilingual-128M by The Minish Lab, https://huggingface.co/minishlab/potion-multilingual-128M
+  (MIT licence), itself distilled from BAAI's bge-m3 (MIT licence). The vectors were averaged per word, reduced
+  to 64 numbers and rounded to 8 bits.
+- Which words are in it: counts over sentences from Tatoeba, https://tatoeba.org (CC BY 2.0 FR).

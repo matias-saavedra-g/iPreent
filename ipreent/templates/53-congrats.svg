@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 330" width="384" height="330"
-     ip:name="Confetti" ip:category="party">
+     ip:name="Confetti" ip:category="party"
+     ip:tags="congratulations confetti graduation achievement felicitaciones confeti graduación logro">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M50 30 L55.1 41 L67.1 42.4 L58.2 50.7 L60.6 62.6 L50 56.6 L39.4 62.6 L41.8 50.7 L32.9 42.4 L44.9 41Z" fill="#000"/>
   <path d="M330 26 Q333.1 36.9 344 40 Q333.1 43.1 330 54 Q326.9 43.1 316 40 Q326.9 36.9 330 26Z" fill="#000"/>

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Floral monogram" ip:category="frames seals">
+     ip:name="Floral monogram" ip:category="frames seals"
+     ip:tags="flowers initial wedding flores inicial boda matrimonio monograma">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="1 9"/>
   <circle cx="192" cy="160" r="112" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>

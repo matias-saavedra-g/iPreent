@@ -2,6 +2,28 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
+## v0.13.0
+**Search in Templates**, by name or by what you mean, in English and Spanish: "boda" finds the monograms, "gatito" the
+cat stamp. It forgives typos, shows results as you type and works without internet.
+- **Android**: a search field above the gallery, a *Recent* chip (the last 12 you printed), and a *Similar* section for
+  designs that don't have your word but are close in meaning. The gallery is also lighter on modest phones.
+- **Windows**: a search box (Ctrl+F; Enter picks the first), a list of categories with how many designs each has,
+  *Recent*, and *Show all*, a full page of thumbnails. *Add SVG…* and the folder are now in the *Mine* button. The gallery
+  opens without the wait: thumbnails are drawn in the background as they come into view. Designs with many text boxes
+  scroll.
+- **Command line**: `ipreent template --search wedding`. **HTTP API**: `GET /templates?q=wedding`.
+
+**46 new templates** (174 in total), made for sticker and pastel paper, with three new categories: *Journal*,
+*Coupons & tickets* and *Games*.
+- Home labels: freezer, leftovers, spices, moving box, fragile, cables, plants, seeds, Wi-Fi card.
+- Journal: habit, mood, month and water trackers, my day, decorative strips, bookmark, reading log.
+- Books and school: bookplate, exercise book, if found, great job, reward card.
+- Homemade gifts: handmade by, homemade treats, mix in a jar, candle or soap, recipe card.
+- Notes and plans: while you were out, lunch box note, important flag, emergency numbers, week plan, chore chart.
+- Coupons and tickets: good for..., love coupons, movie night, raffle, admit one, party invitation.
+- Games: tic-tac-toe, road trip bingo, colouring strip, treasure hunt, fortune message, secret code, categories game.
+- For your own SVGs: `ip:tags` adds words to find them by.
+
 ## v0.12.0
 **81 new templates for letters**, made for self-adhesive paper. Each takes your own text, in English and Spanish.
 - **Envelope seals** (*Sellos de sobre*): 47 seals for the back flap. Wax-style seals, monograms, laurel and flower

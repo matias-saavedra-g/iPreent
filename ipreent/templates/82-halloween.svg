@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Halloween" ip:category="holidays" ip:season="10-10..10-31">
+     ip:name="Halloween" ip:category="holidays" ip:season="10-10..10-31"
+     ip:tags="pumpkin ghost scary witch calabaza fantasma miedo bruja">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M190 70 Q186 46 200 30" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
   <ellipse cx="146" cy="150" rx="62" ry="80" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

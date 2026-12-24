@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 300" width="384" height="300"
-     ip:name="Ribbon" ip:category="frames" ip:stretch="185">
+     ip:name="Ribbon" ip:category="frames" ip:stretch="185"
+     ip:tags="banner bow title lazo cinta título">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M4 40 L54 40 L54 104 L4 104 L22 72 Z" fill="#000"/>
   <path d="M380 40 L330 40 L330 104 L380 104 L362 72 Z" fill="#000"/>

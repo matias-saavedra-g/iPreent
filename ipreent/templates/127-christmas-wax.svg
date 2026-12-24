@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Christmas wax seal" ip:category="christmas seals" ip:season="11-01..12-26">
+     ip:name="Christmas wax seal" ip:category="christmas seals" ip:season="11-01..12-26"
+     ip:tags="wax holly lacre acebo seal sello navideño">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M333.1 165 C334 188.7 328.9 217.7 321.1 234.9 C313.3 252.1 302.9 256.3 286.3 268.4 C269.6 280.5 243.2 302.4 221.4 307.5 C199.6 312.7 176.4 305.8 155.4 299.4 C134.5 293 110.5 281.2 95.9 269.2 C81.3 257.2 77.2 245 67.7 227.4 C58.3 209.9 39.4 186.5 39.1 163.8 C38.9 141 57.4 110 66.2 91 C75.1 71.9 76 62.1 92.2 49.4 C108.4 36.8 140.7 19.6 163.3 15.1 C185.8 10.6 208.3 17.1 227.3 22.4 C246.2 27.7 262.3 35.3 277 46.9 C291.7 58.6 306.2 72.7 315.6 92.4 C325 112.1 332.2 141.2 333.1 165Z" fill="#000"/>
   <circle cx="192" cy="160" r="121" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>

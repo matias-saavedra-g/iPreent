@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 440" width="384" height="440"
-     ip:name="Christmas tree" ip:category="christmas" ip:season="11-01..12-26">
+     ip:name="Christmas tree" ip:category="christmas" ip:season="11-01..12-26"
+     ip:tags="pine xmas star pino navidad estrella árbol">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <rect x="174" y="276" width="36" height="40" rx="4" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M192 165 L324 285 Q291 297 258 285 Q225 297 192 285 Q159 297 126 285 Q93 297 60 285 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

@@ -271,6 +271,15 @@
 
     <!-- Templates -->
     <string name="templates_all">All</string>
+    <string name="templates_recent">Recent</string>
+    <string name="templates_search">Search templates</string>
+    <string name="templates_search_hint">Wedding, gift, school…</string>
+    <string name="templates_search_clear">Clear search</string>
+    <string name="templates_similar">Similar</string>
+    <string name="templates_only_similar">No template has the words “%1$s”. These are the most similar.</string>
+    <string name="templates_none">Nothing found for “%1$s”</string>
+    <string name="templates_none_hint">Try another word, like “heart”, “party” or “list”.</string>
+    <string name="templates_loading">Loading templates</string>
     <string name="category_love">Love</string>
     <string name="category_frames">Frames</string>
     <string name="category_lists">Lists</string>
@@ -278,6 +287,9 @@
     <string name="category_party">Party</string>
     <string name="category_food">Food</string>
     <string name="category_labels">Labels</string>
+    <string name="category_journal">Journal</string>
+    <string name="category_coupons">Coupons &amp; tickets</string>
+    <string name="category_games">Games</string>
     <string name="category_seals">Envelope seals</string>
     <string name="category_stamps">Stamps</string>
     <string name="category_christmas">Christmas</string>

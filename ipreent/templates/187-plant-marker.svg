@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 280" width="384" height="280"
+     ip:name="Plant marker" ip:category="labels"
+     ip:tags="garden pot herbs watering sprout seeds jardín maceta huerta riego brote macetero cartelito planta">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="264" rx="24" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(70 92) scale(0.98)"><path d="M-34 6 H34 L26 52 H-26Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="-40" y="-8" width="80" height="16" rx="5" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M0 -8 V-44" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M0 -22 Q8.9 -44.1 32.8 -44.9 Q23.8 -22.8 0 -22Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M0 -22 Q-23.8 -22.8 -32.8 -44.9 Q-8.9 -44.1 0 -22Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M0 -42 Q-10 -56 0 -70 Q10 -56 0 -42Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></g>
+  <path d="M24 158.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <path d="M44 176 Q57 192 53 199 Q44 207 35 199 Q31 192 44 176Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="44" cy="236" r="8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M57.0 236.0 L62.0 236.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M53.2 245.2 L56.7 248.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M44.0 249.0 L44.0 254.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M34.8 245.2 L31.3 248.7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M31.0 236.0 L26.0 236.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M34.8 226.8 L31.3 223.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M44.0 223.0 L44.0 218.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M53.2 226.8 L56.7 223.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Basil" ip:font="script" ip:size="52" ip:min="18" ip:lines="1" x="124" y="24" width="236" height="76" fill="none"/>
+  <rect ip:field="sown" ip:label="Sown on" ip:default="Sown 23 December" ip:size="24" ip:min="12" ip:lines="1" x="124" y="102" width="236" height="40" fill="none"/>
+  <rect ip:field="water" ip:label="Water" ip:default="Every 2 days" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="76" y="170" width="284" height="42" fill="none"/>
+  <rect ip:field="light" ip:label="Light" ip:default="Sun in the morning" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="76" y="216" width="284" height="42" fill="none"/>
+</svg>

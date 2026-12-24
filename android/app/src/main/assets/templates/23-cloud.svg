@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 300" width="384" height="300"
-     ip:name="Cloud" ip:category="frames">
+     ip:name="Cloud" ip:category="frames"
+     ip:tags="sky weather dream cielo sueño clima nube">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M78 230 C30 230 24 168 70 160 C60 110 120 88 150 116 C166 64 248 60 262 112 C300 88 352 120 334 166 C374 176 362 234 316 230 Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M192 258.3 C190.3 252.4 181 251.9 181 259 C181 265.1 187.1 268.4 192 272.2 C196.9 268.4 203 265.1 203 259 C203 251.9 193.7 252.4 192 258.3Z" fill="#000"/>

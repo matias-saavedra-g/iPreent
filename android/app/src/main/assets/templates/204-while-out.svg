@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 390" width="384" height="390"
+     ip:name="While you were out" ip:category="notes" ip:stretch="364"
+     ip:tags="phone call message office missed teléfono llamada recado oficina">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="374" rx="14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M8 22 Q8 8 22 8 H362 Q376 8 376 22 V70 H8Z" fill="#000"/>
+  <g transform="translate(44 39)"><g transform="rotate(-40)"><path d="M-20 4 Q-20 -12 0 -12 Q20 -12 20 4" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><rect x="-26" y="0" width="13" height="11" rx="3" fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/><rect x="13" y="0" width="13" height="11" rx="3" fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/></g></g>
+  <path d="M24 122.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M24 176.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M24 272.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="28" y="190" width="24" height="24" rx="5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="198" y="190" width="24" height="24" rx="5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="28" y="230" width="24" height="24" rx="5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="198" y="230" width="24" height="24" rx="5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect ip:field="box1" ip:label="Box 1" ip:default="Phoned" ip:size="23" ip:min="12" ip:lines="1" ip:align="left" x="60" y="184" width="130" height="36" fill="none"/>
+  <rect ip:field="box2" ip:label="Box 2" ip:default="Came by" ip:size="23" ip:min="12" ip:lines="1" ip:align="left" x="230" y="184" width="130" height="36" fill="none"/>
+  <rect ip:field="box3" ip:label="Box 3" ip:default="Call back" ip:size="23" ip:min="12" ip:lines="1" ip:align="left" x="60" y="224" width="130" height="36" fill="none"/>
+  <rect ip:field="box4" ip:label="Box 4" ip:default="Urgent" ip:size="23" ip:min="12" ip:lines="1" ip:align="left" x="230" y="224" width="130" height="36" fill="none"/>
+  <rect ip:field="title" ip:label="Title" ip:default="While you were out" ip:size="30" ip:min="14" ip:lines="1" ip:color="white" x="74" y="14" width="292" height="50" fill="none"/>
+  <rect ip:field="for" ip:label="For" ip:default="For: Dad" ip:size="28" ip:min="14" ip:lines="1" ip:align="left" x="24" y="78" width="200" height="42" fill="none"/>
+  <rect ip:field="time" ip:label="Time" ip:default="16:30" ip:size="28" ip:min="14" ip:lines="1" ip:align="right" x="234" y="78" width="126" height="42" fill="none"/>
+  <rect ip:field="from" ip:label="From" ip:default="Aunt Rosa called" ip:size="30" ip:min="14" ip:lines="1" ip:align="left" x="24" y="128" width="336" height="46" fill="none"/>
+  <rect ip:field="message" ip:label="Message" ip:default="She found your blue scarf. Call her after dinner." ip:size="24" ip:min="16" x="28" y="280" width="328" height="92" fill="none"/>
+</svg>

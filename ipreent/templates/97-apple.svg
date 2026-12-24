@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Apple" ip:category="food">
+     ip:name="Apple" ip:category="food"
+     ip:tags="fruit healthy manzana fruta saludable">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M192 86 C160 62 100 70 100 142 C100 200 140 252 170 252 C180 252 186 246 192 246 C198 246 204 252 214 252 C244 252 284 200 284 142 C284 70 224 62 192 86 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M192 86 Q190 62 200 40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>

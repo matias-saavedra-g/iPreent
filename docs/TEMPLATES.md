@@ -1,24 +1,73 @@
 # Templates
 
-Ready-made designs (hearts, frames, lists, notes, party cards, food, labels, envelope seals, stamps, Christmas and other
-holidays) that you fill in with your own text and print. Same collection and same look in all three apps:
+174 ready-made designs (hearts, frames, lists, notes, journal stickers, party cards, food, labels, coupons and tickets,
+games, envelope seals, stamps, Christmas and other holidays) that you fill in with your own text and print. Same
+collection and same look in all three apps:
 
-- **Android**: Create › **Templates**: category chips, a grid of thumbnails, tap one to fill in its text boxes
-  over the exact preview, then Print. *Your own SVG* adds any SVG file to **Mine**.
-- **Windows**: **Templates** mode: chips and a strip of thumbnails above the text boxes; the centre shows the
-  exact preview. *Add SVG…* (or drop an `.svg` on the window) adds your own; *Folder* opens where they live.
-- **Command line**: `ipreent template` lists them; `ipreent template big-heart "Te quiero"` prints one;
+- **Android**: Create › **Templates**: a search field, category chips (*Recent* among them), a grid of thumbnails; tap
+  one to fill in its text boxes over the exact preview, then Print. *Your own SVG* adds any SVG file to **Mine**.
+- **Windows**: **Templates** mode: a search box (Ctrl+F), a list of categories with how many designs each has, and a
+  strip of thumbnails above the text boxes; the centre shows the exact preview. *Show all* turns the strip into a full
+  page, until you choose a template or press Esc. The *Mine* button has *Add SVG…* (or drop an `.svg` on the window) and
+  opens the folder where your own designs live.
+- **Command line**: `ipreent template` lists them; `ipreent template --search wedding` finds some;
+  `ipreent template big-heart "Te quiero"` prints one;
   `--set KEY=TEXT` fills a box by name, `--fields` shows a template's boxes, `--preview out.png` saves a picture.
   `\n` in a text is a new line. Any `.svg` path works as the name.
-- **HTTP API** (Windows app): `GET /templates`; `POST /template` with
+- **HTTP API** (Windows app): `GET /templates`, or `GET /templates?q=wedding` to search; `POST /template` with
   `{"name": "birthday", "values": {"name": "Yuliana"}}`.
 
 **Seasons**: templates with an `ip:season` (Christmas from 1 November to 26 December, New Year from 15 December to
 6 January, Fiestas Patrias in September, ...) come first in the Android and Windows galleries while in season, and
-so does their category chip. The command line keeps file order, so `ipreent template 3` always means the same one.
+so does their category. The command line keeps file order, so `ipreent template 3` always means the same one.
+
+**Recent** (Android and Windows) holds the last 12 templates you printed.
 
 What you type is remembered per template (Windows: registry; Android: SharedPreferences `templates`).
 *Example text* puts the template's sample text back.
+
+## Search
+Type what you are looking for, in English or Spanish: `wedding` or `boda` finds the heart garland and the monograms,
+though neither word is in their names. It works without internet, in the three apps:
+- **Android** and **Windows**: results change as you type and cover the whole collection, whatever category was chosen.
+  In Windows, Enter picks the first one; Android puts the ones found by meaning under *Similar*.
+- **Command line**: `ipreent template --search "road trip"`; add `--category games` to stay in one category. The numbers
+  shown are the ones `ipreent template N` takes. A name that doesn't exist also gets suggestions this way.
+- **HTTP API**: `GET /templates?q=wedding` answers the same objects as `GET /templates`, best first, each with
+  `"similar"`: `true` if it was found by meaning only.
+
+Two things are compared, for each word typed (little words such as "the" or "de" are skipped, and accents don't matter):
+1. **Letters**: the same word, its beginning, a longer form of it, or a typo (words of 5 letters or more, first letter
+   right).
+2. **Meaning**: how close the word is to the template's words, using a table of 38,162 everyday English and Spanish words
+   with 64 numbers each (`words.bin`, 2.8 MB). Words used alike have numbers alike, in both languages.
+
+A template's words are its name, id, categories and `ip:tags`; the example text doesn't count. The built-in ones have their
+names in both languages among the tags, so each can be found by either name. Templates that have your
+words come first; the *similar* ones follow, 24 at most.
+
+What it can't do: it compares word by word, so it doesn't understand a sentence ("something without hearts" finds
+hearts). A word missing from the table is only searched by its letters. Only the letters a-z (with or without accents)
+and digits count, so words in other alphabets find nothing.
+
+Code: `ipreent/search.py` ↔ `android/.../Search.kt`, same rules and same numbers (`tests/search_cases.json` holds the
+shared cases). The table is made by `tools/build_search_words.py`, which says what to download; it is stored twice, the
+same bytes, in `ipreent/search/` and `android/app/src/main/assets/search/`. Run it again when new designs bring words the
+table lacks. If the file is missing, searching by letters still works.
+
+## Labels, journal, coupons and games
+For sticker and pastel rolls (files 181-226):
+- **Home** (*Labels*): freezer, leftovers, two spice jars, moving box, fragile, cable flag, plant marker, seed packet,
+  Wi-Fi card.
+- **Journal**: habit, mood, month and water trackers, my day, decorative strips, bookmark, reading log.
+- **Books and school**: bookplate, exercise book, if found please return, great job, reward card.
+- **Homemade gifts**: handmade by, homemade treats, mix in a jar, candle or soap, recipe card.
+- **Notes and plans**: while you were out, lunch box note, important flag, emergency numbers, week plan, chore chart.
+- **Coupons & tickets**: good for..., three love coupons, movie night, raffle, admit one, party invitation.
+- **Games**: tic-tac-toe, road trip bingo, colouring strip, treasure hunt, fortune message, secret code, categories game.
+
+The Wi-Fi card is text to read and type, not a QR code. Thermal prints fade and the sticker's glue may not like cold or
+damp, so try one before labelling a whole freezer, and don't use them for anything that must last for years.
 
 ## Envelope seals and stamps
 Made for self-adhesive paper. Two different things, each with its own chip:
@@ -81,8 +130,9 @@ extra attributes. Then add the iPreent namespace and mark the text boxes with in
 | On the root `<svg>` | |
 |---|---|
 | `ip:name` | Name in the gallery (default: from the file name). |
-| `ip:category` | `love`, `frames`, `lists`, `notes`, `party`, `food`, `labels`, `seals`, `stamps`, `christmas` or `holidays` (your own files always show under Mine). Several, separated by spaces, put it under each: `christmas seals`. The first is the main one: only its chip moves to the front in season. |
-| `ip:season` | Optional: `MM-DD..MM-DD`, inclusive, may wrap past New Year (`12-15..01-06`). In season, the template and its chip come first in the galleries. |
+| `ip:category` | `love`, `frames`, `lists`, `notes`, `journal`, `party`, `food`, `labels`, `coupons`, `games`, `seals`, `stamps`, `christmas` or `holidays` (your own files always show under Mine). Several, separated by spaces, put it under each: `christmas seals`. The first is the main one: only that category moves to the front in season. |
+| `ip:tags` | Optional: words people may search for that aren't in the name, separated by spaces, in any language written with Latin letters: `garden pot jardín maceta`. Nobody sees them. |
+| `ip:season` | Optional: `MM-DD..MM-DD`, inclusive, may wrap past New Year (`12-15..01-06`). In season, the template and its category come first in the galleries. |
 | `ip:stretch` | Optional: y of the row to repeat when a box crossing it needs more room. Pick a row where only straight vertical lines cross (sides of a frame), not a curve. |
 
 | On a text box (any element with `x`, `y`, `width`, `height`, usually `<rect fill="none">`) | |
@@ -102,7 +152,7 @@ Tips for thermal paper: strokes of 3 units or more; outlines instead of large bl
 heat, print slower and can curl the paper); no grey (it prints as solid black or nothing).
 
 Put the file in the config folder's `templates` (Windows `%APPDATA%\ipreent\templates`, Linux
-`~/.config/ipreent/templates`, macOS `~/Library/Application Support/ipreent/templates`), use *Add SVG…* in the
+`~/.config/ipreent/templates`, macOS `~/Library/Application Support/ipreent/templates`), use *Mine* › *Add SVG…* in the
 Windows app, or *Your own SVG* on Android. An SVG without text boxes prints as a picture.
 
 ## Why it looks like this (research, 2026-11-06)
@@ -146,4 +196,16 @@ Windows app, or *Your own SVG* on Android. An SVG without text boxes prints as a
   ([UPrinting](https://www.uprinting.com/envelope-seals.html)); 37 mm is the 1.5 inch one and fits 48 mm of print head.
   Buyers complain that long text can't be read at that size, so most seals carry one short line. The wizard set is
   inspired by the genre: original drawings, no names, logos or quotes from any book or film.
+- **Labels, journal, coupons and games (2026-12-23)**: ideas from two open-source projects, OwnYourNiimbot (570 label
+  designs, 11 stars) and Printr (56 receipt blocks, 119 stars), from label and craft sites (mostly read as search
+  summaries) and from Reddit through Gemini, which couldn't open the threads: no votes or dates, so those are unranked and
+  unchecked. Only ideas were taken; every design was drawn from scratch. No sudoku, mazes or word searches: a fixed
+  design would print the same puzzle every time.
+- **Search by meaning (2026-12-23)**: with this many designs, scrolling through categories is slow. The table comes from
+  [potion-multilingual-128M](https://huggingface.co/minishlab/potion-multilingual-128M) (MIT, 512 MB), which already gives
+  each word fixed numbers; keeping everyday words and 64 numbers takes it to 2.8 MB, with no AI library. The words
+  were chosen by how often they appear in [Tatoeba](https://tatoeba.org) sentences (CC BY 2.0 FR). Google's on-device
+  alternative, [ML Kit GenAI Embeddings](https://developers.google.com/ml-kit/genai/embedding/android) (page updated
+  2026-12-15), is a preview: only certain high-end phones, a Google account in a developer preview, and usage quotas.
+  Measurements are in JOURNAL.md.
 - **Art**: all designs were drawn for iPreent (MIT, like the code), so there are no third-party artwork licences.

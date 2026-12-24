@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 290" width="384" height="290"
+     ip:name="Reward card" ip:category="coupons journal"
+     ip:tags="stars kids points behaviour prize chart estrellas niños puntos conducta premio recompensa tarjeta premios">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="274" rx="22" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M32 18 H352 A14 14 0 0 1 366 32 V258 A14 14 0 0 1 352 272 H32 A14 14 0 0 1 18 258 V32 A14 14 0 0 1 32 18Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 9"/>
+  <path d="M60 99 L68.5 116.3 L87.6 119 L73.8 132.5 L77 151.5 L60 142.5 L43 151.5 L46.2 132.5 L32.4 119 L51.5 116.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M126 99 L134.5 116.3 L153.6 119 L139.8 132.5 L143 151.5 L126 142.5 L109 151.5 L112.2 132.5 L98.4 119 L117.5 116.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M192 99 L200.5 116.3 L219.6 119 L205.8 132.5 L209 151.5 L192 142.5 L175 151.5 L178.2 132.5 L164.4 119 L183.5 116.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M258 99 L266.5 116.3 L285.6 119 L271.8 132.5 L275 151.5 L258 142.5 L241 151.5 L244.2 132.5 L230.4 119 L249.5 116.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M324 99 L332.5 116.3 L351.6 119 L337.8 132.5 L341 151.5 L324 142.5 L307 151.5 L310.2 132.5 L296.4 119 L315.5 116.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M60 165 L68.5 182.3 L87.6 185 L73.8 198.5 L77 217.5 L60 208.5 L43 217.5 L46.2 198.5 L32.4 185 L51.5 182.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M126 165 L134.5 182.3 L153.6 185 L139.8 198.5 L143 217.5 L126 208.5 L109 217.5 L112.2 198.5 L98.4 185 L117.5 182.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M192 165 L200.5 182.3 L219.6 185 L205.8 198.5 L209 217.5 L192 208.5 L175 217.5 L178.2 198.5 L164.4 185 L183.5 182.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M258 165 L266.5 182.3 L285.6 185 L271.8 198.5 L275 217.5 L258 208.5 L241 217.5 L244.2 198.5 L230.4 185 L249.5 182.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M324 165 L332.5 182.3 L351.6 185 L337.8 198.5 L341 217.5 L324 208.5 L307 217.5 L310.2 198.5 L296.4 185 L315.5 182.3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Mateo's stars" ip:font="script" ip:size="38" ip:min="15" ip:lines="1" x="32" y="26" width="320" height="58" fill="none"/>
+  <rect ip:field="prize" ip:label="Prize" ip:default="10 stars = an ice cream" ip:size="25" ip:min="12" ip:lines="1" x="32" y="228" width="320" height="36" fill="none"/>
+</svg>

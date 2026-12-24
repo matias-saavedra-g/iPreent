@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 330" width="384" height="330"
-     ip:name="Big heart" ip:category="love">
+     ip:name="Big heart" ip:category="love"
+     ip:tags="heart love romantic partner corazón amor pareja grande">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M192 113.9 C167.2 26.4 27 18.2 27 125.5 C27 216.2 117.8 265.7 192 323.4 C266.2 265.7 357 216.2 357 125.5 C357 18.2 216.8 26.4 192 113.9Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
   <path d="M192 118.7 C169.3 38.6 41 31.1 41 129.2 C41 212.3 124 257.6 192 310.4 C259.9 257.6 343 212.3 343 129.2 C343 31.1 214.7 38.6 192 118.7Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 9"/>

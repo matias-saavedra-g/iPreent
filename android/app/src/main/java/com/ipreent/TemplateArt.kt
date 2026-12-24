@@ -1,6 +1,7 @@
 package com.ipreent
 
 import android.content.Context
+import android.content.res.AssetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -20,30 +21,42 @@ import java.io.File
  * Font License, in assets/fonts) and Android's own fallback fonts for emoji. Python twin: templates.render.
  */
 object TemplateArt {
-    private var fonts: Map<String, Typeface> = emptyMap()
-    private var builtin: List<Templates.Template>? = null
-    private lateinit var mineDir: File
+    private lateinit var assets: AssetManager
+    private lateinit var filesDir: File
+    private val mineDir by lazy { File(filesDir, "templates") }
 
+    /** Only remembers where things are; fonts, SVGs and vectors are read the first time they are needed. */
     fun init(ctx: Context) {
-        if (fonts.isNotEmpty()) return
-        val a = ctx.assets
-        assets = a
-        fonts = mapOf(
-            "round" to runCatching { Typeface.createFromAsset(a, "fonts/Fredoka-SemiBold.ttf") }.getOrDefault(Typeface.DEFAULT_BOLD),
-            "script" to runCatching { Typeface.createFromAsset(a, "fonts/Pacifico-Regular.ttf") }.getOrDefault(Typeface.DEFAULT_BOLD),
+        val app = ctx.applicationContext ?: ctx
+        assets = app.assets
+        filesDir = app.filesDir
+    }
+
+    private val fonts: Map<String, Typeface> by lazy {
+        mapOf(
+            "round" to runCatching { Typeface.createFromAsset(assets, "fonts/Fredoka-SemiBold.ttf") }.getOrDefault(Typeface.DEFAULT_BOLD),
+            "script" to runCatching { Typeface.createFromAsset(assets, "fonts/Pacifico-Regular.ttf") }.getOrDefault(Typeface.DEFAULT_BOLD),
             "sans" to Typeface.DEFAULT, "bold" to Typeface.DEFAULT_BOLD,
         )
-        mineDir = File(ctx.filesDir, "templates")
-        builtin = Templates.fileOrder((a.list("templates") ?: emptyArray()).filter { it.endsWith(".svg") }).map { name ->
-            Templates.parse(a.open("templates/$name").bufferedReader().use { it.readText() }, Templates.idOf(name))
+    }
+
+    /** Every built-in SVG, parsed: up to a second on a slow phone, so never first touched from the main thread. */
+    private val builtin: List<Templates.Template> by lazy {
+        Templates.fileOrder((assets.list("templates") ?: emptyArray()).filter { it.endsWith(".svg") }).map { name ->
+            Templates.parse(assets.open("templates/$name").bufferedReader().use { it.readText() }, Templates.idOf(name))
         }
     }
 
-    private lateinit var assets: android.content.res.AssetManager
-    private val translations = HashMap<String, Map<String, Templates.Translation>>()
+    /** Word vectors for searching by meaning (2.8 MB, read on the first search); null if missing or damaged. */
+    val vectors: Search.Vectors? by lazy {
+        runCatching { Search.Vectors(assets.open("search/words.bin").use { it.readBytes() }) }.getOrNull()
+    }
+
+    private val translated = HashMap<String, List<Templates.Template>>()
+    @Volatile private var last: Pair<String, List<Templates.Template>>? = null
 
     /** Translated names, labels and example texts for [lang] (assets/i18n/templates.<lang>.json); empty if there is none. */
-    private fun translation(lang: String): Map<String, Templates.Translation> = translations.getOrPut(lang) {
+    private fun translation(lang: String): Map<String, Templates.Translation> =
         runCatching {
             val root = JSONObject(assets.open("i18n/templates.$lang.json").bufferedReader().use { it.readText() })
             root.keys().asSequence().associateWith { id ->
@@ -56,13 +69,17 @@ object TemplateArt {
                     }.orEmpty())
             }
         }.getOrDefault(emptyMap())
+
+    /** Built-in templates (in [lang] when translated), then the user's own SVGs (Mine). Reads files: not for the main thread. */
+    fun all(lang: String = "en"): List<Templates.Template> {
+        val ours = synchronized(translated) {
+            translated.getOrPut(lang) { translation(lang).let { tr -> builtin.map { Templates.localize(it, tr[it.id]) } } }
+        }
+        return (ours + mine()).also { last = lang to it }
     }
 
-    /** Built-in templates (in [lang] when translated), then the user's own SVGs (Mine). */
-    fun all(lang: String = "en"): List<Templates.Template> {
-        val tr = translation(lang)
-        return (builtin ?: emptyList()).map { Templates.localize(it, tr[it.id]) } + mine()
-    }
+    /** What [all] last returned for [lang], at once; null if it hasn't been read yet. */
+    fun ready(lang: String): List<Templates.Template>? = last?.takeIf { it.first == lang }?.second
 
     private fun mine(): List<Templates.Template> =
         (mineDir.listFiles { f -> f.name.endsWith(".svg", ignoreCase = true) } ?: emptyArray()).sortedBy { it.name }.mapNotNull { f ->

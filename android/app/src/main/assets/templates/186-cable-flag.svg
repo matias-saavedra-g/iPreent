@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 120" width="384" height="120"
+     ip:name="Cable flag" ip:category="labels"
+     ip:tags="wire charger plug electronics cord cable cargador enchufe electrónica banderita cables">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="6" y="8" width="372" height="104" rx="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M158 10 V110 M226 10 V110" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <g transform="translate(192 56) scale(0.8)"><rect x="-20" y="-14" width="40" height="30" rx="8" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-10 -14 V-30 M10 -14 V-30 M0 16 V34" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></g>
+  <rect ip:field="front" ip:label="Front" ip:default="TV" ip:size="42" ip:min="14" ip:lines="2" x="14" y="16" width="136" height="88" fill="none"/>
+  <rect ip:field="back" ip:label="Back" ip:default="TV" ip:size="42" ip:min="14" ip:lines="2" x="234" y="16" width="136" height="88" fill="none"/>
+</svg>

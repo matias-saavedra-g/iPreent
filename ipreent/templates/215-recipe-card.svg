@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 500" width="384" height="500"
+     ip:name="Recipe card" ip:category="food notes" ip:stretch="264"
+     ip:tags="cooking kitchen ingredients dish baking cocinar cocina ingredientes plato tarjeta receta">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="484" rx="16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(70 64) scale(0.88)"><path d="M-34 -8 H34 V18 Q34 32 20 32 H-20 Q-34 32 -34 18Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-42 -8 H42 M-34 4 H-46 M34 4 H46" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-14 -20 q-8 -8 0 -16 M4 -20 q-8 -8 0 -16 M22 -20 q-8 -8 0 -16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <path d="M22 118 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M22 274.5 H362" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Pancakes" ip:font="script" ip:size="42" ip:min="16" ip:lines="1" ip:align="left" x="122" y="14" width="242" height="60" fill="none"/>
+  <rect ip:field="info" ip:label="Serves and time" ip:default="Serves 4 · 20 min" ip:size="21" ip:min="11" ip:lines="1" ip:align="left" x="122" y="82" width="242" height="28" fill="none"/>
+  <rect ip:field="ingredients" ip:label="Ingredients (one per line)" ip:default="2 eggs&#10;1 cup flour&#10;1 cup milk&#10;Pinch of salt" ip:size="25" ip:min="20" ip:valign="top" ip:list="dot" x="28" y="130" width="328" height="135" fill="none"/>
+  <rect ip:field="steps" ip:label="Steps" ip:default="1. Mix everything until smooth.&#10;2. Rest for 10 minutes.&#10;3. Cook on a hot pan, one minute each side.&#10;4. Eat them all." ip:size="23" ip:min="14" ip:align="left" ip:valign="top" x="28" y="286" width="328" height="190" fill="none"/>
+</svg>

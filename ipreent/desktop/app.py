@@ -15,11 +15,11 @@ from pathlib import Path
 from PIL import Image
 from PySide6.QtCore import (QAbstractAnimation, QAbstractNativeEventFilter, QBuffer, QEasingCurve,
                             QIODevice, QLibraryInfo, QPoint, QPointF, QProcess, QRectF, QSettings, QSize, Qt, QTimer,
-                            QTranslator, QUrl, QVariantAnimation)
+                            QTranslator, QUrl, QVariantAnimation, Signal)
 from PySide6.QtGui import (QAction, QActionGroup, QBrush, QColor, QDesktopServices, QFont, QFontDatabase,
                            QGuiApplication, QIcon, QImage, QKeySequence, QPainter, QPixmap, QShortcut)
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox, QDialog,
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog,
                                QDialogButtonBox, QDoubleSpinBox, QFileDialog, QFormLayout, QFrame, QHBoxLayout,
                                QHeaderView, QInputDialog, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QMainWindow, QMenu, QMessageBox, QPlainTextEdit,
@@ -27,12 +27,13 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QC
                                QSystemTrayIcon, QTableWidget, QTableWidgetItem, QToolButton,
                                QVBoxLayout, QWidget)
 
-from .. import api, busy, config, convert, features, imaging, protocol, receipt, ruler, templates
+from .. import api, busy, config, convert, features, imaging, protocol, receipt, ruler, search, templates
 from ..cli import ENERGY_PRESETS
 from ..models import details, lookup
 from .. import i18n
 from ..i18n import tr, trn
 from . import spool
+from .gallery import ANY_HEIGHT, TemplateGallery, thumb_qimage
 from .server import Server
 from .worker import Worker
 
@@ -72,9 +73,7 @@ QPushButton#print { background: palette(accent); color: palette(button-text); bo
                     border-radius: 4px; font-size: 14px; font-weight: 600; min-height: 40px; }
 QPushButton#print:hover { background: palette(highlight); }
 QPushButton#print:disabled { background: palette(midlight); color: palette(placeholder-text); }
-QScrollArea#paperArea, QScrollArea#paperArea > QWidget > QWidget { background: transparent; border: none; }
-QPushButton#chip { border: 1px solid palette(mid); border-radius: 13px; padding: 3px 12px; background: transparent; }
-QPushButton#chip:checked { background: palette(accent); color: palette(button-text); border-color: palette(accent); }
+QScrollArea#paperArea, QWidget#paperView, QWidget#paperHolder { background: transparent; border: none; }
 QListWidget#gallery { background: transparent; border: none; }
 QListWidget#gallery::item { border-radius: 6px; padding: 4px; }
 QListWidget#gallery::item:selected { background: palette(midlight); color: palette(text);
@@ -277,6 +276,16 @@ class PrinterDialog(QDialog):
 
 # ---- main window -----------------------------------------------------------------------------
 
+class WidthPage(QWidget):
+    """Says when its width changes: texts wrap differently, so it needs another height."""
+    width_changed = Signal()
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if e.size().width() != e.oldSize().width():
+            self.width_changed.emit()
+
+
 class MainWindow(QMainWindow):
     def __init__(self, worker, settings):
         super().__init__()
@@ -307,6 +316,7 @@ class MainWindow(QMainWindow):
             self.setAttribute(Qt.WA_TranslucentBackground)
 
         QShortcut(QKeySequence.Paste, self, activated=self.paste)
+        QShortcut(QKeySequence.Find, self, activated=self.focus_template_search)
         QShortcut(QKeySequence("Ctrl+P"), self, activated=self.print_now)
         QShortcut(QKeySequence.Open, self, activated=self.open_files)
 
@@ -529,14 +539,17 @@ class MainWindow(QMainWindow):
         lay.addWidget(self.editors)
 
         self.paper = QLabel(alignment=Qt.AlignHCenter | Qt.AlignTop)
-        self.paper.setStyleSheet("background: white; color: #555; padding: 12px 8px 20px 8px; "
+        self.paper.setStyleSheet("background: white; color: #555; padding: 12px 5px 20px 5px; "
                                  "border: 1px solid rgba(0,0,0,0.12); border-radius: 2px;")
         area = QScrollArea(objectName="paperArea", widgetResizable=True)
-        holder = QWidget()
+        area.viewport().setObjectName("paperView")     # by name: a rule for every child would undress the scroll bars
+        holder = QWidget(objectName="paperHolder")
         hl = QVBoxLayout(holder)
+        hl.setContentsMargins(0, 9, 0, 9)              # 48 mm paper fits across a 1000-pixel window
         hl.addWidget(self.paper, 0, Qt.AlignHCenter | Qt.AlignTop)
         hl.addStretch(1)
         area.setWidget(holder)
+        self.paper_area = area
         lay.addWidget(area, 1)
         self.caption = QLabel(alignment=Qt.AlignCenter)
         self.caption.setStyleSheet("font-family: Consolas, monospace; font-size: 11px")
@@ -677,7 +690,7 @@ class MainWindow(QMainWindow):
             return None
         return r
 
-    # -- templates: a strip of thumbnails (filter chips above), the chosen one's text boxes below --
+    # -- templates: search and categories, a strip of thumbnails (gallery.py), the chosen one's text boxes --
 
     def _template_editor(self):
         try:
@@ -686,114 +699,178 @@ class MainWindow(QMainWindow):
             self.tpl_values = {}
         self.tpl_current = None
         self.tpl_loaded = False
-        w = QWidget()
+        w = self.tpl_page = WidthPage()
+        w.width_changed.connect(self.fit_editor, Qt.QueuedConnection)
         v = QVBoxLayout(w)
         v.setContentsMargins(0, 0, 0, 0)
-        # The chips scroll sideways when the window is narrow, so they don't set its minimum width.
-        chip_box = QWidget()
-        chips = QHBoxLayout(chip_box)
-        chips.setContentsMargins(0, 0, 0, 0)
-        chips.setSpacing(6)
-        self.tpl_chips = QButtonGroup(w)
-        # Chips of the categories in season (Christmas in November and December, ...) come first.
-        today = time.localtime()
-        order = templates.category_order(templates.builtin(), today.tm_mon, today.tm_mday)
-        for key in ["all", *order, *(k for k in templates.CATEGORIES if k not in order)]:
-            label = tr("All") if key == "all" else templates.category_name(key)
-            b = QPushButton(label, objectName="chip", checkable=True, cursor=Qt.PointingHandCursor)
-            b.setProperty("category", key)
-            b.setChecked(key == "all")
-            self.tpl_chips.addButton(b)
-            chips.addWidget(b)
-        self.tpl_chips.buttonClicked.connect(self.filter_templates)
-        chips.addStretch(1)
-        chip_scroll = QScrollArea(widgetResizable=True, frameShape=QFrame.NoFrame)
-        chip_scroll.setWidget(chip_box)
-        chip_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        chip_scroll.setFixedHeight(chip_box.sizeHint().height() + chip_scroll.horizontalScrollBar().sizeHint().height() + 2)
+        # One row: search, category, the whole collection as a grid, your own files.
+        self.tpl_items, self.tpl_index = [], None
+        self.tpl_recent = [x for x in str(self.settings.value("template_recent") or "").split(",") if x]
+        self.tpl_search = QLineEdit(placeholderText=tr("Search: wedding, gift, school…"), clearButtonEnabled=True)
+        self.tpl_search.setMinimumWidth(110)
+        self.tpl_search.setToolTip(tr("Finds templates by their words and by what they mean, in English or Spanish (Ctrl+F)"))
+        self.tpl_typing = QTimer(self, interval=120, singleShot=True)
+        self.tpl_typing.timeout.connect(self.search_templates)
+        self.tpl_search.textChanged.connect(self.tpl_typing.start)
+        self.tpl_search.returnPressed.connect(self.choose_first_template)
+        self.tpl_category = QComboBox(toolTip=tr("Category"), sizeAdjustPolicy=QComboBox.AdjustToContents)
+        self.tpl_category.setMinimumWidth(80)               # may shrink, so it doesn't set the window's minimum width
+        self.tpl_category.setMaxVisibleItems(20)
+        self.tpl_category.currentIndexChanged.connect(self.category_chosen)
+        self.tpl_expand = QPushButton(tr("Show all"), checkable=True, toolTip=tr("See the templates as a full page"))
+        self.tpl_expand.toggled.connect(self.expand_templates)
+        # One button for both, so the search box keeps its room in a small window.
+        own = QPushButton(tr("Mine"), toolTip=tr("Add your own SVG files as templates, or open their folder"))
+        menu = QMenu(own)
+        menu.addAction(tr("Add SVG…"), lambda: self.add_template_files())
+        menu.addAction(tr("Open the folder with your own templates"), self.open_template_folder)
+        own.setMenu(menu)
         top = QHBoxLayout()
-        top.addWidget(chip_scroll, 1)
-        add = QPushButton(tr("Add SVG…"), toolTip=tr("Use your own SVG file as a template (it goes to Mine)"))
-        add.clicked.connect(self.add_template_files)
-        folder = QPushButton(tr("Folder"), toolTip=tr("Open the folder with your own templates"))
-        folder.clicked.connect(self.open_template_folder)
-        top.addWidget(add, 0, Qt.AlignTop)
-        top.addWidget(folder, 0, Qt.AlignTop)
+        top.addWidget(self.tpl_search, 1)
+        for b in (self.tpl_category, self.tpl_expand, own):
+            top.addWidget(b)
         v.addLayout(top)
-        self.gallery = QListWidget(objectName="gallery", viewMode=QListWidget.IconMode, flow=QListWidget.LeftToRight,
-                                   movement=QListWidget.Static, wrapping=False, uniformItemSizes=True)
-        self.gallery.setIconSize(QSize(96, 96))
-        self.gallery.setGridSize(QSize(118, 128))
-        self.gallery.setFixedHeight(150)
-        self.gallery.setHorizontalScrollMode(QAbstractItemView.ScrollPerPixel)
+        self.tpl_status = QLabel(objectName="subtle", wordWrap=True, visible=False)
+        v.addWidget(self.tpl_status)
+        self.gallery = TemplateGallery()
         self.gallery.currentItemChanged.connect(self.template_chosen)
-        v.addWidget(self.gallery)
-        self.tpl_form_box = QWidget()
+        self.gallery.itemClicked.connect(lambda _: self.tpl_expand.setChecked(False))
+        self.gallery.itemActivated.connect(lambda _: self.tpl_expand.setChecked(False))
+        v.addWidget(self.gallery, 1)
+        QShortcut(QKeySequence(Qt.Key_Escape), w, context=Qt.WidgetWithChildrenShortcut,
+                  activated=lambda: self.tpl_expand.setChecked(False))
+        self.tpl_form_box = QWidget(objectName="paperHolder")
         self.tpl_form = QFormLayout(self.tpl_form_box)
         self.tpl_form.setContentsMargins(0, 4, 0, 0)
-        v.addWidget(self.tpl_form_box)
-        bottom = QHBoxLayout()
+        # Designs with many boxes (a week plan, a bingo) scroll here instead of squeezing the preview out.
+        self.tpl_form_area = QScrollArea(objectName="paperArea", widgetResizable=True, frameShape=QFrame.NoFrame)
+        self.tpl_form_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.tpl_form_area.viewport().setObjectName("paperView")
+        self.tpl_form_area.setWidget(self.tpl_form_box)
+        v.addWidget(self.tpl_form_area)
+        self.tpl_bottom = QWidget()
+        bottom = QHBoxLayout(self.tpl_bottom)
+        bottom.setContentsMargins(0, 0, 0, 0)
         self.tpl_note = QLabel(objectName="subtle", wordWrap=True)
         reset = QPushButton(tr("Example text"), toolTip=tr("Put the template's example text back"))
         reset.clicked.connect(self.reset_template_text)
         bottom.addWidget(self.tpl_note, 1)
         bottom.addWidget(reset)
-        v.addLayout(bottom)
+        v.addWidget(self.tpl_bottom)
         return w
 
     def load_templates(self, select=None):
-        """Thumbnails for the gallery, made the first time Templates is opened (and after adding files)."""
-        QApplication.setOverrideCursor(Qt.WaitCursor)
-        try:
-            self.gallery.blockSignals(True)
-            self.gallery.clear()
-            want = select or self.settings.value("template_id") or ""
-            pick = None
-            today = time.localtime()
-            for t in templates.gallery_order(templates.all_templates(), today.tm_mon, today.tm_mday):
-                try:
-                    pix = QPixmap.fromImage(self.thumb_qimage(templates.thumbnail(t, 192)))
-                except templates.TemplateError:
-                    continue
-                it = QListWidgetItem(QIcon(pix), t.name)
-                it.setData(Qt.UserRole, t)
-                it.setToolTip(f"{t.name} · {', '.join(map(templates.category_name, t.categories))}")
-                self.gallery.addItem(it)
-                if pick is None or t.id == want:
-                    pick = it
-            self.tpl_loaded = True
-            has_mine = any(self.gallery.item(i).data(Qt.UserRole).category == "mine" for i in range(self.gallery.count()))
-            for chip in self.tpl_chips.buttons():
-                if chip.property("category") == "mine":
-                    chip.setVisible(has_mine)
-                    if chip.isChecked() and not has_mine:
-                        self.tpl_chips.buttons()[0].setChecked(True)
-            self.filter_templates()
-            self.gallery.blockSignals(False)
-            if pick is not None:
-                self.gallery.setCurrentItem(pick)
-                self.gallery.scrollToItem(pick)
-        finally:
-            QApplication.restoreOverrideCursor()
+        """Reads the collection the first time Templates is opened (and after adding files)."""
+        today = time.localtime()
+        self.tpl_items = templates.gallery_order(templates.all_templates(), today.tm_mon, today.tm_mday)
+        self.tpl_index = None
+        self.tpl_loaded = True
+        want = select or self.settings.value("template_id") or ""
+        chosen = next((t for t in self.tpl_items if t.id == want), self.tpl_items[0] if self.tpl_items else None)
+        self.clear_template_search()
+        self.fill_categories("mine" if select else "all")
+        self.gallery.show_templates(self.templates_in(self.tpl_category.currentData()), chosen and chosen.id)
+        self.show_template(chosen)
 
-    @staticmethod
-    def thumb_qimage(img):
-        """A thumbnail on a square white card, so tall and short designs line up in the strip."""
-        side = max(img.width, img.height) + 8
-        card = Image.new("L", (side, side), 255)
-        card.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
-        data = card.tobytes()
-        return QImage(data, side, side, side, QImage.Format_Grayscale8).copy()
+    def fill_categories(self, select=None):
+        """The category list with how many templates each has: recent ones, those in season, then the rest."""
+        select = select or self.tpl_category.currentData()
+        today = time.localtime()
+        keys = ["all", *(["recent"] if self.templates_in("recent") else []),
+                *templates.category_order(self.tpl_items, today.tm_mon, today.tm_mday)]
+        self.tpl_category.blockSignals(True)
+        self.tpl_category.clear()
+        for key in keys:
+            label = tr("All") if key == "all" else tr("Recent") if key == "recent" else templates.category_name(key)
+            self.tpl_category.addItem(f"{label} ({len(self.templates_in(key))})", key)
+        self.tpl_category.setCurrentIndex(max(0, self.tpl_category.findData(select)))
+        self.tpl_category.blockSignals(False)
 
-    def filter_templates(self, *_):
-        b = self.tpl_chips.checkedButton()
-        cat = b.property("category") if b else "all"
-        for i in range(self.gallery.count()):
-            it = self.gallery.item(i)
-            it.setHidden(cat != "all" and cat not in it.data(Qt.UserRole).categories)
+    def templates_in(self, key):
+        if key == "recent":
+            by_id = {t.id: t for t in self.tpl_items}
+            return [by_id[i] for i in self.tpl_recent if i in by_id]
+        return [t for t in self.tpl_items if key == "all" or key in t.categories]
+
+    def category_chosen(self, *_):
+        self.clear_template_search()
+        self.search_templates()
+
+    def clear_template_search(self):
+        """Empties the search box without searching again."""
+        self.tpl_search.clear()              # its signals stay on: they also hide the box's own clear button
+        self.tpl_typing.stop()
+        self.tpl_status.hide()
+
+    def search_templates(self):
+        """What the gallery shows: search results over the whole collection, or the chosen category."""
+        text = self.tpl_search.text().strip()
+        note = ""
+        if text:
+            if self.tpl_index is None:
+                self.tpl_index = search.Index(self.tpl_items, templates.category_name)
+            hits = self.tpl_index.search(text)
+            items = [h.template for h in hits]
+            self.tpl_category.blockSignals(True)
+            self.tpl_category.setCurrentIndex(0)
+            self.tpl_category.blockSignals(False)
+            if not hits:
+                note = tr("Nothing found for “{0}”. Try another word, or pick a category.", text)
+            elif hits[0].similar:
+                note = tr("No template has the words “{0}”. These are the most similar:", text)
+        else:
+            items = self.templates_in(self.tpl_category.currentData() or "all")
+        self.tpl_status.setText(note)
+        self.tpl_status.setVisible(bool(note))
+        self.gallery.show_templates(items, self.tpl_current and self.tpl_current.id)
+        self.fit_editor()
+
+    def focus_template_search(self):
+        if self.mode() == "template":
+            self.tpl_search.setFocus()
+            self.tpl_search.selectAll()
+
+    def choose_first_template(self):
+        self.tpl_typing.stop()
+        self.search_templates()
+        if self.tpl_search.text().strip() and self.gallery.count():
+            self.gallery.setCurrentRow(0)
+            self.tpl_expand.setChecked(False)
+
+    def expand_templates(self, on):
+        """The gallery as a full page (choosing a template goes back to its boxes and the preview)."""
+        for w in (self.tpl_form_area, self.tpl_bottom, self.paper_area, self.caption):
+            w.setVisible(not on)
+        self.gallery.set_expanded(on)
+        self.fit_editor()
+
+    def fit_editor(self):
+        """The editor takes what it needs and the preview gets the rest."""
+        mode = self.mode()
+        if mode != "template":
+            height = {"receipt": 280, "ruler": 440}.get(mode, 200)
+        elif self.tpl_expand.isChecked():
+            height = ANY_HEIGHT
+        else:
+            self.tpl_page.layout().invalidate()
+            height = self.tpl_page.layout().totalHeightForWidth(self.tpl_page.width())    # notes may take two lines
+            if height <= 0:
+                height = self.tpl_page.sizeHint().height()
+        self.editors.setMaximumHeight(height)
+
+    def template_printed(self, t):
+        """Remembers the last templates printed, for the Recent category."""
+        self.tpl_recent = [t.id, *(i for i in self.tpl_recent if i != t.id)][:12]
+        self.settings.setValue("template_recent", ",".join(self.tpl_recent))
+        self.fill_categories()
+        if self.tpl_category.currentData() == "recent":
+            self.search_templates()
 
     def template_chosen(self, item, _prev=None):
-        t = item.data(Qt.UserRole) if item else None
+        if item is not None:
+            self.show_template(item.data(Qt.UserRole))
+
+    def show_template(self, t):
         self.tpl_current = t
         while self.tpl_form.rowCount():
             self.tpl_form.removeRow(0)
@@ -805,12 +882,18 @@ class MainWindow(QMainWindow):
             text = values.get(f.key, f.default)
             if f.multiline:
                 e = QPlainTextEdit(text, placeholderText=f.default)
-                e.setFixedHeight(84 if f.list != "none" else 58)
+                e.setFixedHeight(84 if f.list != "none" else 46 if f.lines == 2 else 58)
                 e.textChanged.connect(lambda e=e, k=f.key: self.template_text(k, e.toPlainText()))
             else:
                 e = QLineEdit(text, placeholderText=f.default)
                 e.textChanged.connect(lambda v, k=f.key: self.template_text(k, v))
             self.tpl_form.addRow(f.label, e)
+            for box in (self.tpl_form.labelForField(e), e):    # a layout doesn't count new widgets until they show
+                box.ensurePolished()
+                box.show()
+        self.tpl_form.invalidate()
+        self.tpl_form_area.setFixedHeight(min(190, self.tpl_form.sizeHint().height() + 4))
+        self.tpl_form_area.verticalScrollBar().setValue(0)
         notes = []
         if not t.fields:
             notes.append(tr("No text boxes: prints the picture as it is."))
@@ -819,6 +902,7 @@ class MainWindow(QMainWindow):
         if t.stretch is not None:
             notes.append(tr("Grows longer when the text needs room."))
         self.tpl_note.setText(" ".join(notes) or tr("Text shrinks to fit the design."))
+        self.fit_editor()
         self.schedule()
 
     def template_text(self, key, text):
@@ -829,7 +913,7 @@ class MainWindow(QMainWindow):
     def reset_template_text(self):
         if self.tpl_current is not None:
             self.tpl_values.pop(self.tpl_current.id, None)
-            self.template_chosen(self.gallery.currentItem())
+            self.show_template(self.tpl_current)
 
     def open_template_folder(self):
         d = templates.user_dir()
@@ -852,8 +936,7 @@ class MainWindow(QMainWindow):
                 QMessageBox.warning(self, APP, tr("Can't use {0} as a template:\n{1}", Path(p).name, e))
         if added:
             self.set_mode("template")
-            mine = next(b for b in self.tpl_chips.buttons() if b.property("category") == "mine")
-            mine.setChecked(True)
+            self.tpl_expand.setChecked(False)
             self.load_templates(select=added)
 
     # -- measurements: a strip of thumbnails (measuring templates, then drilling guides), the chosen one's sizes below --
@@ -974,7 +1057,7 @@ class MainWindow(QMainWindow):
                     img.putdata([0 if px else 255 for row in rs for px in row])
                     img.thumbnail((192, 192))
                     name = tr(self.MEASURE_NAMES[kind])
-                    it = QListWidgetItem(QIcon(QPixmap.fromImage(self.thumb_qimage(img))), name)
+                    it = QListWidgetItem(QIcon(QPixmap.fromImage(thumb_qimage(img))), name)
                     it.setData(Qt.UserRole, kind)
                     it.setToolTip(f"{name} · {where}")
                     self.measure_strip.addItem(it)
@@ -1246,9 +1329,10 @@ class MainWindow(QMainWindow):
     def mode_changed(self, row):
         key = self.mode()
         self.editors.setCurrentIndex(self.editor_of[key])
-        self.editors.setMaximumHeight({"receipt": 280, "template": 420, "ruler": 440}.get(key, 200))
+        self.tpl_expand.setChecked(False)
         if key == "template" and not self.tpl_loaded:
             self.load_templates()
+        self.fit_editor()
         if key == "ruler" and not self.measure_loaded:
             self.load_measure_strip()
         for widget, modes in self.mode_rows.items():
@@ -1468,6 +1552,7 @@ class MainWindow(QMainWindow):
             label = self.r_total.text().replace(tr("Total"), tr("Receipt"))
         if mode == "template" and self.tpl_current is not None:
             label = self.tpl_current.name
+            self.template_printed(self.tpl_current)
         if mode == "ruler":
             label = self.ruler_label()
         if not self.confirm_busy(label):

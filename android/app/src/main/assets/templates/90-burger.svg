@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Burger" ip:category="food">
+     ip:name="Burger" ip:category="food"
+     ip:tags="hamburger fast food lunch hamburguesa comida rápida almuerzo">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M92 204 L292 204 Q292 240 262 240 L122 240 Q92 240 92 204 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <rect x="86" y="160" width="212" height="42" rx="21" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>

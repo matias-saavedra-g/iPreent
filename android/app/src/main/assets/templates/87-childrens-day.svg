@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Children's Day" ip:category="holidays" ip:season="07-25..08-14">
+     ip:name="Children's Day" ip:category="holidays" ip:season="07-25..08-14"
+     ip:tags="kids toys play niños juguetes jugar children día niño">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M120 154 Q140 210 192 250 M192 134 Q180 200 192 250 M264 160 Q246 210 192 250" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
   <ellipse cx="120" cy="100" rx="44" ry="54" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

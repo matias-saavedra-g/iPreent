@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 330" width="384" height="330"
-     ip:name="Reminder" ip:category="notes" ip:stretch="250">
+     ip:name="Reminder" ip:category="notes" ip:stretch="250"
+     ip:tags="remember alert important bell hurry urgent recordar aviso importante campana urgente apurado recordatorio">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <circle cx="192" cy="78" r="46" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M192 50 L192 80 L212 92" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

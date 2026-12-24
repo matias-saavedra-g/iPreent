@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Ghost seal" ip:category="holidays seals" ip:season="10-10..10-31">
+     ip:name="Ghost seal" ip:category="holidays seals" ip:season="10-10..10-31"
+     ip:tags="halloween scary boo halloween miedo sello fantasma">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M333 160 A23.8 23.8 0 0 1 326.1 203.6 A23.8 23.8 0 0 1 306.1 242.9 A23.8 23.8 0 0 1 274.9 274.1 A23.8 23.8 0 0 1 235.6 294.1 A23.8 23.8 0 0 1 192 301 A23.8 23.8 0 0 1 148.4 294.1 A23.8 23.8 0 0 1 109.1 274.1 A23.8 23.8 0 0 1 77.9 242.9 A23.8 23.8 0 0 1 57.9 203.6 A23.8 23.8 0 0 1 51 160 A23.8 23.8 0 0 1 57.9 116.4 A23.8 23.8 0 0 1 77.9 77.1 A23.8 23.8 0 0 1 109.1 45.9 A23.8 23.8 0 0 1 148.4 25.9 A23.8 23.8 0 0 1 192 19 A23.8 23.8 0 0 1 235.6 25.9 A23.8 23.8 0 0 1 274.9 45.9 A23.8 23.8 0 0 1 306.1 77.1 A23.8 23.8 0 0 1 326.1 116.4 A23.8 23.8 0 0 1 333 160Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <circle cx="192" cy="160" r="128" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 8"/>

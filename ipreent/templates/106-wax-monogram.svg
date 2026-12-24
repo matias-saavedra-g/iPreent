@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Wax monogram" ip:category="frames seals">
+     ip:name="Wax monogram" ip:category="frames seals"
+     ip:tags="wax initial letter elegant lacre inicial letra monograma">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M334.5 171.5 C333.3 192.4 325.5 210.1 317.2 225.9 C308.9 241.7 298.5 252.4 284.6 266.2 C270.7 280 254.7 302 233.9 308.5 C213.1 315.1 182 311.3 159.9 305.6 C137.7 299.9 117.5 289.7 100.9 274.5 C84.3 259.3 68.6 232.3 60.3 214.3 C52 196.3 50.6 184.8 51.2 166.5 C51.7 148.2 53.8 125.5 63.5 104.5 C73.3 83.4 95 54 109.4 40 C123.8 26.1 129.2 23.7 150.2 20.9 C171.3 18.1 213.8 18.2 235.8 23.4 C257.7 28.6 267.1 39.1 281.9 52 C296.7 64.8 315.8 80.8 324.5 100.7 C333.3 120.6 335.7 150.7 334.5 171.5Z" fill="#000"/>
   <circle cx="192" cy="160" r="121" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>

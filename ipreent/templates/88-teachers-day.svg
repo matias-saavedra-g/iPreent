@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Teachers' Day" ip:category="holidays" ip:season="10-01..10-16">
+     ip:name="Teachers' Day" ip:category="holidays" ip:season="10-01..10-16"
+     ip:tags="teacher school apple thanks profesora escuela colegio manzana día profesor">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M122 92 C92 70 46 88 50 140 C54 196 92 232 122 218 C152 232 190 196 194 140 C198 88 152 70 122 92 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M122 92 Q118 66 130 48" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>

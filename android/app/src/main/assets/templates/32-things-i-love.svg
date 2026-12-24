@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 290" width="384" height="290"
-     ip:name="Things I love" ip:category="lists" ip:stretch="210">
+     ip:name="Things I love" ip:category="lists" ip:stretch="210"
+     ip:tags="favourites hearts gratitude favoritos corazones gratitud cosas amo">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M52 41.1 C47.2 24.2 20 22.6 20 43.4 C20 61 37.6 70.6 52 81.8 C66.4 70.6 84 61 84 43.4 C84 22.6 56.8 24.2 52 41.1Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M52 46.9 C49.8 39 37 38.2 37 48 C37 56.2 45.2 60.7 52 66 C58.8 60.7 67 56.2 67 48 C67 38.2 54.2 39 52 46.9Z" fill="#000"/>

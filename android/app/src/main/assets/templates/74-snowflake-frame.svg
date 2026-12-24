@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 380" width="384" height="380"
-     ip:name="Snowflake frame" ip:category="christmas" ip:season="11-01..12-26" ip:stretch="250">
+     ip:name="Snowflake frame" ip:category="christmas" ip:season="11-01..12-26" ip:stretch="250"
+     ip:tags="snow winter border cold nieve invierno frío borde marco copos">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <rect x="14" y="14" width="356" height="352" rx="18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <rect x="28" y="28" width="328" height="324" rx="10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>

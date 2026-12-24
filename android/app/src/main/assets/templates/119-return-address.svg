@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 220" width="384" height="220"
-     ip:name="Return address" ip:category="labels">
+     ip:name="Return address" ip:category="labels"
+     ip:tags="sender address mail home dirección remitente correo casa">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M14 34 Q14 14 34 14 H350 Q370 14 370 34 V186 Q370 206 350 206 H34 Q14 206 14 186Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <rect x="25" y="25" width="334" height="170" rx="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 8"/>

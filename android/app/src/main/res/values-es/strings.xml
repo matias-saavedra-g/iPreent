@@ -266,6 +266,15 @@
 
     <!-- Plantillas -->
     <string name="templates_all">Todas</string>
+    <string name="templates_recent">Recientes</string>
+    <string name="templates_search">Buscar plantillas</string>
+    <string name="templates_search_hint">Matrimonio, regalo, colegio…</string>
+    <string name="templates_search_clear">Borrar búsqueda</string>
+    <string name="templates_similar">Parecidas</string>
+    <string name="templates_only_similar">Ninguna plantilla tiene las palabras “%1$s”. Estas son las más parecidas.</string>
+    <string name="templates_none">No hay nada para “%1$s”</string>
+    <string name="templates_none_hint">Prueba con otra palabra, como “corazón”, “fiesta” o “lista”.</string>
+    <string name="templates_loading">Cargando plantillas</string>
     <string name="category_love">Amor</string>
     <string name="category_frames">Marcos</string>
     <string name="category_lists">Listas</string>
@@ -273,6 +282,9 @@
     <string name="category_party">Fiesta</string>
     <string name="category_food">Comida</string>
     <string name="category_labels">Etiquetas</string>
+    <string name="category_journal">Diario</string>
+    <string name="category_coupons">Vales y entradas</string>
+    <string name="category_games">Juegos</string>
     <string name="category_seals">Sellos de sobre</string>
     <string name="category_stamps">Estampillas</string>
     <string name="category_christmas">Navidad</string>

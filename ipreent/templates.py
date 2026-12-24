@@ -40,8 +40,9 @@ SVG_NS = "http://www.w3.org/2000/svg"
 HERE = Path(__file__).parent / "templates"
 
 # Gallery categories, in the order the filter chips show them. "mine" = the user's own SVG files.
-CATEGORIES = {"love": "Love", "frames": "Frames", "lists": "Lists", "notes": "Notes", "party": "Party",
-              "food": "Food", "labels": "Labels", "seals": "Envelope seals", "stamps": "Stamps", "christmas": "Christmas", "holidays": "Holidays", "mine": "Mine"}
+CATEGORIES = {"love": "Love", "frames": "Frames", "lists": "Lists", "notes": "Notes", "journal": "Journal", "party": "Party",
+              "food": "Food", "labels": "Labels", "coupons": "Coupons & tickets", "games": "Games", "seals": "Envelope seals",
+              "stamps": "Stamps", "christmas": "Christmas", "holidays": "Holidays", "mine": "Mine"}
 
 
 def category_name(key):
@@ -95,6 +96,7 @@ class Template:
     path: str = ""
     season: tuple | None = None   # ((month, day), (month, day)), inclusive; may wrap past New Year
     also: tuple = ()              # further categories: `ip:category="christmas seals"` is Christmas, also Envelope seals
+    tags: str = ""                # words people may search for, in any language (search.py)
 
     @property
     def categories(self):
@@ -179,7 +181,7 @@ def parse(svg, id="template", path=""):
     return Template(id=id, name=_ip(root, "name") or id.replace("-", " ").capitalize(),
                     category=cats[0], also=tuple(cats[1:]),
                     width=w, height=h, stretch=stretch, fields=tuple(f for f in fields if f.w > 0 and f.h > 0),
-                    svg=svg, path=path, season=_season(_ip(root, "season")))
+                    svg=svg, path=path, season=_season(_ip(root, "season")), tags=_ip(root, "tags", ""))
 
 
 def _id(path):
@@ -247,6 +249,12 @@ def category_order(items, month, day):
     return sorted(used, key=lambda k: k not in hot)
 
 
+def search(query, items=None):
+    """Templates for what somebody types ("wedding", "gatito"), best first: search.Hit (template, score, similar)."""
+    from . import search as engine
+    return engine.Index(all_templates() if items is None else items, category_name).search(query)
+
+
 def find(name, files=True):
     """A template by id (`big-heart`), by number in the gallery (`3`), or (files=True) an SVG file path."""
     p = Path(name)
@@ -258,7 +266,7 @@ def find(name, files=True):
     for t in items:
         if t.id == name.lower():
             return t
-    close = [t.id for t in items if name.lower() in t.id]
+    close = [t.id for t in items if name.lower() in t.id] or [h.template.id for h in search(name, items)]
     hint = tr(" Did you mean {0}?", ', '.join(close[:3])) if close else ""
     raise TemplateError(tr("no template called {0!r}.{1} See the list with: ipreent template", name, hint))
 

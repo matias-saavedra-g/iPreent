@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Wax heart seal" ip:category="love seals">
+     ip:name="Wax heart seal" ip:category="love seals"
+     ip:tags="wax heart love letter lacre corazón amor carta seal sello">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M335.1 161.1 C333.9 183.1 328.5 207.3 321.6 225.3 C314.6 243.3 311.1 256.9 293.4 269 C275.6 281.1 236.2 292.6 215 297.9 C193.9 303.3 186.4 304 166.6 301.2 C146.8 298.4 115 293.6 96.4 281.1 C77.9 268.7 64.2 245.2 55.4 226.5 C46.5 207.8 42.1 192.4 43.2 169.1 C44.4 145.8 51.9 108.2 62.2 86.9 C72.5 65.5 90.8 52.7 105.1 41 C119.3 29.4 127.3 21.8 147.7 17.2 C168.2 12.6 207.1 9.7 227.9 13.5 C248.7 17.4 255.5 27.1 272.3 40.4 C289.2 53.7 318.5 73.1 329 93.2 C339.4 113.4 336.4 139.1 335.1 161.1Z" fill="#000"/>
   <circle cx="192" cy="160" r="121" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>

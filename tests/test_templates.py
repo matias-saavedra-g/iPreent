@@ -145,7 +145,7 @@ def test_builtin_collection_is_complete_and_sane():
 
 def test_seals_and_stamps_cover_every_theme():
     items = t.builtin()
-    themes = set(t.CATEGORIES) - {"mine", "seals", "stamps"}
+    themes = set(t.CATEGORIES) - {"mine", "seals", "stamps", "journal", "coupons", "games"}   # those are for the page
     for kind in ("seals", "stamps"):
         got = [x for x in items if kind in x.categories]
         assert len(got) >= 25
@@ -161,7 +161,7 @@ def test_builtin_order_follows_the_file_numbers():
 
 
 def test_example_texts_stay_readable_in_every_language(monkeypatch):
-    # Seals and stamps are small: their example texts must fit their boxes, in English and Spanish.
+    # Every example text must fit its box, in English and Spanish.
     pytest.importorskip("resvg_py")
     from ipreent import i18n
     for lang in ("en", "es"):
@@ -169,8 +169,6 @@ def test_example_texts_stay_readable_in_every_language(monkeypatch):
         i18n.reload()
         t.builtin.cache_clear()
         for x in t.builtin():
-            if not {"seals", "stamps"} & set(x.categories):
-                continue
             for f in x.fields:
                 got = t.fit(f.default, f.w, f.h, f.size, f.min, lambda s, size, font=f.font: t.measure(s, size, font), f.list, f.lines)
                 assert got.fits, (lang, x.id, f.key)

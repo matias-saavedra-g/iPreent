@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
+     ip:name="Great job!" ip:category="labels journal"
+     ip:tags="reward sticker star teacher praise kids congratulations premio estrella profesora felicitar niños felicitaciones">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M192 8 L207.7 21 L225.8 11.8 L238.2 28 L258 23.1 L266.4 41.6 L286.8 41.2 L290.9 61.1 L310.8 65.2 L310.4 85.6 L328.9 94 L324 113.8 L340.2 126.2 L331 144.3 L344 160 L331 175.7 L340.2 193.8 L324 206.2 L328.9 226 L310.4 234.4 L310.8 254.8 L290.9 258.9 L286.8 278.8 L266.4 278.4 L258 296.9 L238.2 292 L225.8 308.2 L207.7 299 L192 312 L176.3 299 L158.2 308.2 L145.8 292 L126 296.9 L117.6 278.4 L97.2 278.8 L93.1 258.9 L73.2 254.8 L73.6 234.4 L55.1 226 L60 206.2 L43.8 193.8 L53 175.7 L40 160 L53 144.3 L43.8 126.2 L60 113.8 L55.1 94 L73.6 85.6 L73.2 65.2 L93.1 61.1 L97.2 41.2 L117.6 41.6 L126 23.1 L145.8 28 L158.2 11.8 L176.3 21Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="192" cy="160" r="130" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M192 50 L211 85.9 L251 92.8 L222.7 122 L228.4 162.2 L192 144.2 L155.6 162.2 L161.3 122 L133 92.8 L173 85.9Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="180" cy="110" r="3.2" fill="#000"/>
+  <circle cx="204" cy="110" r="3.2" fill="#000"/>
+  <path d="M186.4 112.4 Q192 118.8 197.6 112.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+  <ellipse cx="171.2" cy="116.4" rx="4" ry="2.4" fill="none" stroke="#000" stroke-width="2"/>
+  <ellipse cx="212.8" cy="116.4" rx="4" ry="2.4" fill="none" stroke="#000" stroke-width="2"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Great job!" ip:font="script" ip:size="42" ip:min="16" ip:lines="1" x="84" y="174" width="216" height="58" fill="none"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Super Tomas" ip:size="24" ip:min="12" ip:lines="1" x="104" y="232" width="176" height="36" fill="none"/>
+</svg>

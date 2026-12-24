@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Salad bowl" ip:category="food">
+     ip:name="Salad bowl" ip:category="food"
+     ip:tags="healthy vegetables lunch ensalada verduras saludable almuerzo">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M88 152 Q94 112 124 124 Q130 90 164 104 Q178 74 204 100 Q228 76 242 108 Q274 94 278 126 Q302 118 296 152" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <circle cx="140" cy="134" r="15" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>

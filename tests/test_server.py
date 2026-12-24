@@ -114,3 +114,16 @@ def test_templates_list_and_print(server, tmp_path):
     svg = tmp_path / "x.svg"
     svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>')
     assert call(port, "/template", json.dumps({"name": str(svg)}).encode())[0] == 404   # no file paths
+
+
+def test_templates_search(server):
+    s, _ = server
+    assert s.start("127.0.0.1", 0, "tok")
+    port = s.httpd.server_address[1]
+    code, hits = call(port, "/templates?q=gatito")
+    assert code == 200 and (hits[0]["id"], hits[0]["similar"]) == ("cat-stamp", False) and hits[0]["fields"]
+    assert hits[-1]["similar"] is True
+    assert call(port, "/templates?q=cumplea%C3%B1os")[1][0]["id"] == "birthday"
+    assert call(port, "/templates?q=xqzwvk") == (200, [])
+    everything = call(port, "/templates")[1]
+    assert call(port, "/templates?q=%20")[1] == everything and "similar" not in everything[0]

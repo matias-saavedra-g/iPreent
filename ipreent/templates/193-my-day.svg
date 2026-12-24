@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 430" width="384" height="430"
+     ip:name="My day" ip:category="journal lists" ip:stretch="280"
+     ip:tags="diary planner gratitude weather daily journal tasks diario agenda gratitud clima pendientes tareas día">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="414" rx="18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="62" cy="104" r="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M79.0 104.0 L84.0 104.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M74.0 116.0 L77.6 119.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M62.0 121.0 L62.0 126.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M50.0 116.0 L46.4 119.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M45.0 104.0 L40.0 104.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M50.0 92.0 L46.4 88.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M62.0 87.0 L62.0 82.0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M74.0 92.0 L77.6 88.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M132 115 Q122 114 125 105 Q130 97 138 100 Q146 87 158 96 Q174 96 172 108 Q172 115 164 115Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M220 107 Q210 106 213 97 Q218 89 226 92 Q234 79 246 88 Q262 88 260 100 Q260 107 252 107Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M224 114 l-4 10 M238 114 l-4 10 M252 114 l-4 10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M322 104 L322 84 M322 93 L317.4 89.1 M322 93 L326.6 89.1 M322 88 L318.9 85.4 M322 88 L325.1 85.4 M322 104 L339.3 94 M331.5 98.5 L332.6 92.6 M331.5 98.5 L337.2 100.6 M335.9 96 L336.6 92.1 M335.9 96 L339.6 97.4 M322 104 L339.3 114 M331.5 109.5 L337.2 107.4 M331.5 109.5 L332.6 115.4 M335.9 112 L339.6 110.6 M335.9 112 L336.6 115.9 M322 104 L322 124 M322 115 L326.6 118.9 M322 115 L317.4 118.9 M322 120 L325.1 122.6 M322 120 L318.9 122.6 M322 104 L304.7 114 M312.5 109.5 L311.4 115.4 M312.5 109.5 L306.8 107.4 M308.1 112 L307.4 115.9 M308.1 112 L304.4 110.6 M322 104 L304.7 94 M312.5 98.5 L306.8 100.6 M312.5 98.5 L311.4 92.6 M308.1 96 L304.4 97.4 M308.1 96 L307.4 92.1" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M24 142.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <path d="M24 286.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="2 9"/>
+  <path d="M44 305.8 C40.4 297.4 31 299.5 31 308.4 C31 315.6 38.8 319.3 44 324.5 C49.2 319.3 57 315.6 57 308.4 C57 299.5 47.6 297.4 44 305.8Z" fill="#000"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Wednesday 23" ip:font="script" ip:size="40" ip:min="16" ip:lines="1" x="24" y="16" width="336" height="58" fill="none"/>
+  <rect ip:field="todo" ip:label="Top three (one per line)" ip:default="Finish the letter&#10;Call Grandma&#10;Go for a walk" ip:size="27" ip:min="18" ip:valign="top" ip:list="check" x="28" y="152" width="328" height="131" fill="none"/>
+  <rect ip:field="thanks_title" ip:label="Heading" ip:default="Today I'm grateful for" ip:size="26" ip:min="13" ip:lines="1" ip:align="left" x="68" y="292" width="292" height="40" fill="none"/>
+  <rect ip:field="thanks" ip:label="Grateful for" ip:default="The smell of coffee and a letter from a friend" ip:size="26" ip:min="14" ip:lines="2" x="28" y="336" width="328" height="74" fill="none"/>
+</svg>

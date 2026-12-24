@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 230" width="384" height="230"
+     ip:name="Raffle ticket" ip:category="coupons party"
+     ip:tags="lottery number prize draw fundraising sorteo número premio bingo boleto rifa">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="214" rx="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M132 12 V218" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="3 10"/>
+  <path d="M20 134.5 H120" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M20 196.5 H120" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M144 20 H364 V74 H144Z" fill="#000"/>
+  <rect ip:field="stub" ip:label="Number on the stub" ip:default="Nº 042" ip:size="30" ip:min="14" ip:lines="1" x="16" y="18" width="110" height="50" fill="none"/>
+  <rect ip:field="name" ip:label="Name line" ip:default="Name:" ip:size="20" ip:min="11" ip:lines="1" ip:align="left" x="20" y="76" width="100" height="30" fill="none"/>
+  <rect ip:field="phone" ip:label="Phone line" ip:default="Phone:" ip:size="20" ip:min="11" ip:lines="1" ip:align="left" x="20" y="138" width="100" height="30" fill="none"/>
+  <rect ip:field="title" ip:label="Title" ip:default="RAFFLE" ip:size="40" ip:min="16" ip:lines="1" ip:color="white" x="150" y="22" width="208" height="50" fill="none"/>
+  <rect ip:field="prize" ip:label="Prize" ip:default="Prize: a chocolate cake" ip:size="27" ip:min="13" ip:lines="2" x="146" y="80" width="216" height="70" fill="none"/>
+  <rect ip:field="number" ip:label="Number" ip:default="Nº 042" ip:size="48" ip:min="18" ip:lines="1" x="146" y="150" width="216" height="58" fill="none"/>
+</svg>

@@ -10,6 +10,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.LruCache
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -33,11 +34,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -62,10 +66,18 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -232,8 +244,10 @@ private fun App(shared: MutableState<Sources.Loaded?>) {
         shared.value = null
     }
 
+    var template by remember { mutableStateOf<Pair<Job, String>?>(null) }      // the last job made from a template, and its id
     fun submit(job: Job, save: Boolean = true) {
         if (save) tool?.let { Usage.record(ctx, it) }
+        template?.let { (j, id) -> if (j === job) RecentTemplates.add(ctx, id) }
         scope.launch { fly.go() }
         scope.launch {
             try { Printers.enqueue(job, saveToHistory = save).await(); snack.showSnackbar(ctx.getString(R.string.snack_printed, job.title)) }
@@ -298,7 +312,7 @@ private fun App(shared: MutableState<Sources.Loaded?>) {
                                 Tool.BANNER -> BannerTab(print)
                                 Tool.CODE -> CodeTab(print)
                                 Tool.RECEIPT -> ReceiptTab(print)
-                                Tool.TEMPLATE -> TemplatesTab(print)
+                                Tool.TEMPLATE -> TemplatesTab { job, id -> template = job to id; print(job) }
                                 Tool.RULER -> RulerTab(print)
                             }
                         }
@@ -1243,34 +1257,104 @@ private fun ReceiptTab(print: (Job) -> Unit) {
     }
 }
 
-/** Templates: a gallery (category chips + thumbnails + "your own SVG"), then the chosen one's text boxes over
- *  an exact preview. Back from the editor returns to the gallery. */
+/** Templates: a gallery (search, category chips, thumbnails, "your own SVG"), then the chosen one's text boxes over
+ *  an exact preview. Back from the editor returns to the gallery as you left it. */
 @Composable
-private fun TemplatesTab(print: (Job) -> Unit) {
+private fun TemplatesTab(print: (Job, String) -> Unit) {
     val ctx = LocalContext.current
     val lang = Lang.code(ctx)
-    var all by remember { mutableStateOf(TemplateArt.all(lang)) }
+    val scope = rememberCoroutineScope()
+    var all by remember { mutableStateOf(TemplateArt.ready(lang)) }      // null while the SVGs are being read
+    LaunchedEffect(lang) { all = withContext(Dispatchers.IO) { TemplateArt.all(lang) } }
     var chosenId by rememberSaveable { mutableStateOf<String?>(null) }
-    val chosen = all.firstOrNull { it.id == chosenId }
-    if (chosen == null) TemplateGallery(all, pick = { chosenId = it.id }, imported = { all = TemplateArt.all(lang); chosenId = it.id })
-    else {
+    // The gallery's state lives here so it is still there after visiting the editor.
+    var category by rememberSaveable { mutableStateOf("all") }
+    var query by rememberSaveable { mutableStateOf("") }
+    var searched by rememberSaveable { mutableStateOf("") }
+    var found by remember { mutableStateOf<Results?>(null) }
+    val grid = rememberLazyGridState()
+    val typed = query.trim()
+    LaunchedEffect(typed, all) {      // a new letter cancels the search before it
+        val items = all ?: return@LaunchedEffect
+        found = if (typed.isEmpty()) null else {
+            delay(150)
+            Results(typed, TemplateSearch.search(ctx, lang, items, typed))
+        }
+        if (searched != typed) { searched = typed; grid.requestScrollToItem(0) }
+    }
+    val chosen = all?.firstOrNull { it.id == chosenId }
+    if (chosen == null) {
+        BackHandler(query.isNotEmpty()) { query = "" }
+        // After a rotation the same search runs again: blank cards meanwhile, not the whole gallery (it would lose your place).
+        val again = typed.isNotEmpty() && found == null && searched == typed
+        TemplateGallery(all.takeUnless { again }, grid, category, { category = it; grid.requestScrollToItem(0) }, query, { query = it },
+            found.takeIf { typed.isNotEmpty() }, pick = { chosenId = it.id },
+            imported = { t -> all = withContext(Dispatchers.IO) { TemplateArt.all(lang) }; chosenId = t.id })
+    } else {
         BackHandler { chosenId = null }
-        TemplateEditor(chosen, print, removed = { TemplateArt.delete(chosen); all = TemplateArt.all(lang); chosenId = null })
+        TemplateEditor(chosen, print, removed = {
+            scope.launch {
+                all = withContext(Dispatchers.IO) { TemplateArt.delete(chosen); TemplateArt.all(lang) }
+                chosenId = null
+            }
+        })
     }
 }
 
-/** Gallery thumbnails, made once per run (each takes a few milliseconds). */
+/** The last templates printed, newest first (SharedPreferences "recent_templates"). */
+private object RecentTemplates {
+    private const val MOST = 12
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("recent_templates", Context.MODE_PRIVATE)
+    fun ids(ctx: Context): List<String> = prefs(ctx).getString("ids", "")!!.split('\n').filter { it.isNotEmpty() }
+    fun add(ctx: Context, id: String) {
+        prefs(ctx).edit().putString("ids", (listOf(id) + (ids(ctx) - id)).take(MOST).joinToString("\n")).apply()
+    }
+}
+
+/** What a search found: [hits] has the templates with the typed words first, then the similar ones. */
+private class Results(val query: String, hits: List<Search.Hit>) {
+    val exact = hits.filter { !it.similar }.map { it.template }
+    val similar = hits.filter { it.similar }.map { it.template }
+}
+
+/** One search at a time, off the main thread. The index and the word vectors are made on the first one. */
+private object TemplateSearch {
+    private val worker = Dispatchers.Default.limitedParallelism(1)
+    private var made: Triple<String, List<Templates.Template>, Search.Index>? = null
+
+    suspend fun search(ctx: Context, lang: String, items: List<Templates.Template>, query: String): List<Search.Hit> = withContext(worker) {
+        val index = made?.takeIf { it.first == lang && it.second == items }?.third
+            ?: Search.Index(items, TemplateArt.vectors) { ctx.getString(categoryRes(it)) }.also { made = Triple(lang, items, it) }
+        index.search(query)
+    }
+}
+
+/** Gallery thumbnails. They take a few milliseconds each, so the latest ones are kept, up to 1/16 of the app's memory. */
 private object Thumbs {
-    private val cache = HashMap<String, Bitmap>()
-    @Synchronized fun get(t: Templates.Template): Bitmap? = cache.getOrPut(t.category + "/" + t.id + "/" + t.fields.joinToString("|") { it.default }) {
-        runCatching { TemplateArt.render(t, null, 240) }.getOrNull() ?: return null
+    private val cache = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 16).coerceAtMost(12L shl 20).toInt()) {
+        override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+    }
+    /** Two at a time: the ones scrolled past are cancelled while they wait, before any drawing. */
+    private val worker = Dispatchers.Default.limitedParallelism(2)
+
+    private fun key(t: Templates.Template) = "${t.category}/${t.id}/${t.svg.hashCode()}/" + t.fields.joinToString("|") { it.default }
+    fun ready(t: Templates.Template): Bitmap? = cache.get(key(t))
+    suspend fun get(t: Templates.Template): Bitmap? = ready(t) ?: withContext(worker) {
+        runCatching {
+            val full = TemplateArt.render(t, null, 240)
+            // Black on white needs no alpha: half the memory.
+            (full.copy(Bitmap.Config.RGB_565, false) ?: full).also { if (it !== full) full.recycle() }
+        }.getOrNull()?.also { cache.put(key(t), it) }
     }
 }
 
 @Composable
-private fun TemplateGallery(all: List<Templates.Template>, pick: (Templates.Template) -> Unit, imported: (Templates.Template) -> Unit) {
+private fun TemplateGallery(
+    all: List<Templates.Template>?, grid: LazyGridState, category: String, setCategory: (String) -> Unit,
+    query: String, setQuery: (String) -> Unit, found: Results?,
+    pick: (Templates.Template) -> Unit, imported: suspend (Templates.Template) -> Unit,
+) {
     val ctx = LocalContext.current
-    var category by rememberSaveable { mutableStateOf("all") }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -1284,37 +1368,60 @@ private fun TemplateGallery(all: List<Templates.Template>, pick: (Templates.Temp
     }
     // In-season templates (Christmas in November and December, ...) and their chip come first.
     val today = remember { java.time.LocalDate.now() }
-    val ordered = remember(all, today) { Templates.galleryOrder(all, today.monthValue, today.dayOfMonth) }
-    val cats = listOf("all" to stringResource(R.string.templates_all)) +
-        Templates.categoryOrder(all, today.monthValue, today.dayOfMonth).map { it to categoryLabel(it) }
-    val shown = ordered.filter { category == "all" || category in it.categories }
+    val items = all.orEmpty()
+    val ordered = remember(items, today) { Templates.galleryOrder(items, today.monthValue, today.dayOfMonth) }
+    val recent = remember(items) { items.associateBy { it.id }.let { byId -> RecentTemplates.ids(ctx).mapNotNull(byId::get) } }
+    val cats = remember(items, today, recent) {
+        listOf("all") + (if (recent.isEmpty()) emptyList() else listOf("recent")) +
+            Templates.categoryOrder(items, today.monthValue, today.dayOfMonth)
+    }
+    val current = if (all == null || category in cats) category else "all"
+    val shown = remember(ordered, recent, current) {
+        when (current) {
+            "all" -> ordered
+            "recent" -> recent
+            else -> ordered.filter { current in it.categories }
+        }
+    }
+    val searching = query.isNotBlank()
     Column(Modifier.fillMaxSize()) {
-        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(cats, key = { it.first }) { (key, label) -> FilterChip(category == key, { category = key }, { Text(label) }) }
+        SearchField(query, setQuery)
+        if (!searching) LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(cats, key = { it }) { key -> FilterChip(current == key, { setCategory(key) }, { Text(stringResource(categoryRes(key))) }) }
         }
         error?.let { Text(it, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-        LazyVerticalGrid(GridCells.Adaptive(150.dp), contentPadding = PaddingValues(16.dp),
+        if (all == null) {
+            GalleryPlaceholder()
+            return@Column
+        }
+        LazyVerticalGrid(GridCells.Adaptive(150.dp), state = grid, contentPadding = PaddingValues(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(shown, key = { it.category + "/" + it.id }) { t ->
-                val thumb by produceState<Bitmap?>(null, t) { value = withContext(Dispatchers.Default) { Thumbs.get(t) } }
-                Card(onClick = { pick(t) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                    Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp).clip(MaterialTheme.shapes.small).background(Color.White),
-                        contentAlignment = Alignment.Center) {
-                        thumb?.let { Image(it.asImageBitmap(), t.name, Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit) }
-                            ?: CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+            fun cells(list: List<Templates.Template>) =
+                items(list, key = { it.category + "/" + it.id }, contentType = { "template" }) { t -> TemplateCard(t, pick) }
+            // Until the first results are in, the gallery stays as it was.
+            if (searching && found != null) {
+                if (found.exact.isEmpty() && found.similar.isEmpty())
+                    item(key = "none", span = { GridItemSpan(maxLineSpan) }, contentType = "none") { NothingFound(found.query) { setQuery("") } }
+                cells(found.exact)
+                if (found.similar.isNotEmpty()) item(key = "similar", span = { GridItemSpan(maxLineSpan) }, contentType = "heading") {
+                    Column(Modifier.padding(top = if (found.exact.isEmpty()) 0.dp else 8.dp)) {
+                        Text(stringResource(R.string.templates_similar), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        if (found.exact.isEmpty()) Text(stringResource(R.string.templates_only_similar, found.query),
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(t.name, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp), style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
+                cells(found.similar)
+                return@LazyVerticalGrid
             }
-            if (category == "all" || category == "mine") item(key = "add") {
+            cells(shown)
+            if (current == "all" || current == "mine") item(key = "add", contentType = "add") {
                 OutlinedCard(onClick = { open.launch(arrayOf("image/svg+xml")) }) {
                     Column(Modifier.fillMaxWidth().aspectRatio(0.86f).padding(12.dp), verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Default.Add, null, tint = MaterialTheme.colorScheme.primary)
                         Text(stringResource(R.string.templates_own_svg), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
                         Text(stringResource(R.string.templates_own_svg_hint), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                     }
                 }
             }
@@ -1322,8 +1429,71 @@ private fun TemplateGallery(all: List<Templates.Template>, pick: (Templates.Temp
     }
 }
 
+/** Finds templates by their words and by meaning, over the whole collection. */
 @Composable
-private fun categoryLabel(key: String) = stringResource(when (key) {
+private fun SearchField(query: String, setQuery: (String) -> Unit) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    val label = stringResource(R.string.templates_search)
+    TextField(
+        query, setQuery,
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp).semantics { contentDescription = label },
+        placeholder = { Text(stringResource(R.string.templates_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        leadingIcon = { Icon(Icons.Default.Search, null) },
+        trailingIcon = if (query.isEmpty()) null else ({
+            IconButton({ setQuery("") }) { Icon(Icons.Default.Close, stringResource(R.string.templates_search_clear)) }
+        }),
+        singleLine = true, shape = CircleShape,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        // Only hide it: without focus here, a hardware keyboard's Enter would go on to press the back arrow.
+        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+        ),
+    )
+}
+
+@Composable
+private fun TemplateCard(t: Templates.Template, pick: (Templates.Template) -> Unit) {
+    var thumb by remember(t) { mutableStateOf(Thumbs.ready(t)?.asImageBitmap()) }
+    LaunchedEffect(t) { if (thumb == null) thumb = Thumbs.get(t)?.asImageBitmap() }
+    Card(onClick = { pick(t) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        // Blank paper until the thumbnail is drawn: nothing moving, nothing to animate.
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp).clip(MaterialTheme.shapes.small).background(Color.White)) {
+            thumb?.let { Image(it, t.name, Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit) }
+        }
+        Text(t.name, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp), style = MaterialTheme.typography.titleSmall,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** Empty cards shaped like the gallery's while the templates are read for the first time. */
+@Composable
+private fun GalleryPlaceholder() {
+    val loading = stringResource(R.string.templates_loading)
+    LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.semantics { contentDescription = loading }, contentPadding = PaddingValues(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp), userScrollEnabled = false) {
+        items(8) {
+            Box(Modifier.fillMaxWidth().aspectRatio(0.86f).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh))
+        }
+    }
+}
+
+@Composable
+private fun NothingFound(query: String, clear: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(stringResource(R.string.templates_none, query), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.templates_none_hint), Modifier.padding(top = 4.dp, bottom = 16.dp), textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FilledTonalButton(clear) { Text(stringResource(R.string.templates_search_clear)) }
+    }
+}
+
+@StringRes
+private fun categoryRes(key: String) = when (key) {
+    "all" -> R.string.templates_all
+    "recent" -> R.string.templates_recent
     "love" -> R.string.category_love
     "frames" -> R.string.category_frames
     "lists" -> R.string.category_lists
@@ -1331,15 +1501,18 @@ private fun categoryLabel(key: String) = stringResource(when (key) {
     "party" -> R.string.category_party
     "food" -> R.string.category_food
     "labels" -> R.string.category_labels
+    "journal" -> R.string.category_journal
+    "coupons" -> R.string.category_coupons
+    "games" -> R.string.category_games
     "seals" -> R.string.category_seals
     "stamps" -> R.string.category_stamps
     "christmas" -> R.string.category_christmas
     "holidays" -> R.string.category_holidays
     else -> R.string.category_mine
-})
+}
 
 @Composable
-private fun TemplateEditor(t: Templates.Template, print: (Job) -> Unit, removed: () -> Unit) {
+private fun TemplateEditor(t: Templates.Template, print: (Job, String) -> Unit, removed: () -> Unit) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("templates", Context.MODE_PRIVATE) }
     // What you typed is kept per template (SharedPreferences "templates": id -> JSON of box -> text).
@@ -1377,7 +1550,7 @@ private fun TemplateEditor(t: Templates.Template, print: (Job) -> Unit, removed:
             Preview(rows?.let { Imaging.preview(it, Printers.width) })
         }
         val first = t.fields.firstNotNullOfOrNull { f -> values[f.key]?.lineSequence()?.firstOrNull { it.isNotBlank() } }
-        PrintBar(rows?.size) { n -> rows?.let { print(Job(listOfNotNull(t.name, first).joinToString(": "), it, Printers.width, Protocol.MODE_TEXT, n)) } }
+        PrintBar(rows?.size) { n -> rows?.let { print(Job(listOfNotNull(t.name, first).joinToString(": "), it, Printers.width, Protocol.MODE_TEXT, n), t.id) } }
     }
 }
 

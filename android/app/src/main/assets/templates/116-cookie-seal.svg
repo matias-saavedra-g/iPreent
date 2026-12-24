@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Cookie seal" ip:category="food seals">
+     ip:name="Cookie seal" ip:category="food seals"
+     ip:tags="biscuit sweet baking galleta dulce hornear sello">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M331.1 109.4 A148 148 0 1 1 242.6 20.9 A26 26 0 0 0 255.6 58.2 A26 26 0 0 0 288.2 95.1 A26 26 0 0 0 331.1 109.4Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <circle cx="82" cy="132" r="10" fill="#000"/>

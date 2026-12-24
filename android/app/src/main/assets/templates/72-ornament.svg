@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Christmas ornament" ip:category="christmas" ip:season="11-01..12-26">
+     ip:name="Christmas ornament" ip:category="christmas" ip:season="11-01..12-26"
+     ip:tags="bauble ball xmas decoration esfera bola navidad decoración christmas adorno navideño">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <defs><clipPath id="ball"><circle cx="192" cy="236" r="146"/></clipPath></defs>
   <circle cx="192" cy="236" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>

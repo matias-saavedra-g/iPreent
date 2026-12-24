@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 250" width="384" height="250"
+     ip:name="Movie night ticket" ip:category="coupons party"
+     ip:tags="cinema film popcorn night cine cabritas película entrada noche">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M8 8 H376 V105 A20 20 0 0 0 376 145 V242 H8 V145 A20 20 0 0 0 8 105Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M282 18 V232" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="3 10"/>
+  <rect x="34" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="34" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="58" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="58" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="82" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="82" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="106" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="106" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="130" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="130" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="154" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="154" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="178" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="178" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="202" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="202" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="226" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="226" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="250" y="22" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <rect x="250" y="219" width="12" height="9" rx="2" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <path d="M44 160.5 H262" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g transform="translate(319 88) scale(0.68)"><circle cx="-28" cy="-34" r="15" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><circle cx="28" cy="-34" r="15" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><circle cx="-12" cy="-48" r="15" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><circle cx="14" cy="-48" r="15" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><circle cx="0" cy="-32" r="15" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M-40 -26 H40 L30 50 H-30Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-24 -24 H-10 L-8 48 H-19Z" fill="#000"/><path d="M24 -24 H10 L8 48 H19Z" fill="#000"/></g>
+  <rect ip:field="title" ip:label="Title" ip:default="Movie night" ip:font="script" ip:size="42" ip:min="15" ip:lines="1" x="34" y="38" width="238" height="58" fill="none"/>
+  <rect ip:field="film" ip:label="Film" ip:default="The one with the dragons" ip:size="26" ip:min="13" ip:lines="2" x="34" y="98" width="238" height="56" fill="none"/>
+  <rect ip:field="when" ip:label="When" ip:default="Friday 20:00 · Sofa 1" ip:size="23" ip:min="11" ip:lines="1" x="34" y="166" width="238" height="42" fill="none"/>
+  <rect ip:field="admit" ip:label="Stub" ip:default="ADMIT&#10;ONE" ip:size="25" ip:min="9" ip:lines="2" x="290" y="150" width="68" height="66" fill="none"/>
+</svg>

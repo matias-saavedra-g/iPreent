@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 420" width="384" height="420"
-     ip:name="Mother's Day" ip:category="holidays" ip:season="04-25..05-15">
+     ip:name="Mother's Day" ip:category="holidays" ip:season="04-25..05-15"
+     ip:tags="mum mom flowers grandmother mamá madre flores abuela mother día">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M150 112 Q170 200 186 268 M232 98 Q214 200 198 268 M192 160 L192 270" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M188 220 C150 210 136 186 140 172 C160 176 184 196 188 220 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>

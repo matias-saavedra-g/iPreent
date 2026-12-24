@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 360" width="384" height="360"
+     ip:name="Moving box" ip:category="labels lists" ip:stretch="280"
+     ip:tags="move house room contents storage packing mudanza casa pieza contenido bodega embalar caja">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="344" rx="10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M8 18 Q8 8 18 8 H366 Q376 8 376 18 V98 H8Z" fill="#000"/>
+  <g transform="translate(62 52) scale(0.86)"><path d="M-40 -14 L0 -30 L40 -14 V26 L0 42 L-40 26Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-40 -14 L0 2 L40 -14 M0 2 V42" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M-20 -22 L20 -6 V8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <path d="M24 300.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="room" ip:label="Room" ip:default="KITCHEN" ip:size="56" ip:min="20" ip:lines="1" ip:color="white" x="116" y="16" width="248" height="74" fill="none"/>
+  <rect ip:field="items" ip:label="Contents (one per line)" ip:default="Plates and cups&#10;Tablecloths&#10;Coffee pot" ip:size="32" ip:min="20" ip:align="left" ip:list="dot" x="32" y="112" width="320" height="174" fill="none"/>
+  <rect ip:field="number" ip:label="Box number" ip:default="Box 3 of 12" ip:size="28" ip:min="14" ip:lines="1" x="24" y="304" width="336" height="44" fill="none"/>
+</svg>

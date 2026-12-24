@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
-     ip:name="Father's Day" ip:category="holidays" ip:season="06-01..06-21">
+     ip:name="Father's Day" ip:category="holidays" ip:season="06-01..06-21"
+     ip:tags="dad tie moustache grandfather papá padre corbata bigote abuelo father día">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <defs><clipPath id="tie"><path d="M180 142 L204 142 L228 252 L192 290 L156 252 Z"/></clipPath></defs>
   <path d="M100 36 L192 112 L284 36" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

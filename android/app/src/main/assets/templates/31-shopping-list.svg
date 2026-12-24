@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 290" width="384" height="290"
-     ip:name="Shopping list" ip:category="lists" ip:stretch="210">
+     ip:name="Shopping list" ip:category="lists" ip:stretch="210"
+     ip:tags="groceries supermarket buy market supermercado comprar feria almacén lista compras">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M18 30 L32 30 L42 68 L80 68 L88 40 L36 40" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <circle cx="47" cy="80" r="6" fill="#000"/><circle cx="75" cy="80" r="6" fill="#000"/>

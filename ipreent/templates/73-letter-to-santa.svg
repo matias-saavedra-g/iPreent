@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 430" width="384" height="430"
-     ip:name="Letter to Santa" ip:category="christmas" ip:season="11-01..12-26" ip:stretch="300">
+     ip:name="Letter to Santa" ip:category="christmas" ip:season="11-01..12-26" ip:stretch="300"
+     ip:tags="wish list kids xmas father christmas deseos niños papá noel navidad carta viejito pascuero">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M30 92 Q52 20 104 18 Q128 18 134 52" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M30 92 Q52 20 104 18 Q122 18 132 40 L104 92 Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

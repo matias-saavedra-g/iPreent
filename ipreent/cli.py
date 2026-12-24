@@ -294,9 +294,27 @@ def _template_list(category=None):
         print(label)
         for n, t in group:
             boxes = ", ".join(f.key for f in t.fields) or tr("no text")
-            print(f"  {n:>2}  {t.id:<{wid}} {t.name:<{wname}} {boxes}")
+            print(f"  {n:>3}  {t.id:<{wid}} {t.name:<{wname}} {boxes}")
         print()
     print(tr("Your own SVG files in {0} show up under Mine (format: docs/TEMPLATES.md).", templates.user_dir()))
+
+
+def _template_search(query, category=None):
+    """`template --search`: the templates with those words, then the ones that mean something similar."""
+    items = templates.all_templates()
+    numbers = {id(t): n for n, t in enumerate(items, 1)}       # an SVG of yours may have a built-in template's name
+    hits = templates.search(query, [t for t in items if not category or category in t.categories])
+    if not hits:
+        sys.exit(tr("Nothing found for “{0}”. See them all with: ipreent template", query))
+    wid = max(len(h.template.id) for h in hits)
+    wname = max(len(h.template.name) for h in hits)
+    for similar in (False, True):
+        group = [h.template for h in hits if h.similar == similar]
+        if group and similar:
+            print(tr("Similar:"))
+        for t in group:
+            cats = ", ".join(map(templates.category_name, t.categories))
+            print(f"  {numbers[id(t)]:>3}  {t.id:<{wid}}  {t.name:<{wname}}  {cats}")
 
 
 def _template_fields(t):
@@ -311,6 +329,10 @@ def _template_fields(t):
 
 
 async def cmd_template(args):
+    query = " ".join(args.search or ()).strip()
+    if query:
+        _template_search(query, args.category)
+        return
     if not args.name:
         _template_list(args.category)
         return
@@ -810,6 +832,7 @@ def main(argv=None):
                     "NAME, lists\nthe templates. Your own SVG files work too (see docs/TEMPLATES.md)."),
         epilog=tr("examples:\n"
                "  ipreent template                                  # the collection\n"
+               "  ipreent template --search wedding                 # find one by what it means\n"
                "  ipreent template big-heart \"Te quiero mucho\"\n"
                "  ipreent template birthday --set name=Yuliana --preview cake.png\n"
                "  ipreent template to-do \"Hoy\" \"Leche\\nPan\\nCafé\"         # \\n = new line\n"
@@ -820,6 +843,7 @@ def main(argv=None):
     s.add_argument("-s", "--set", action="append", metavar="KEY=TEXT", help=tr("text for one box by name (repeatable)"))
     s.add_argument("--fields", action="store_true", help=tr("show the template's text boxes and stop"))
     s.add_argument("--category", choices=list(templates.CATEGORIES), help=tr("list only this category"))
+    s.add_argument("--search", nargs="+", metavar="WORDS", help=tr("find templates by their words or by what they mean, in English or Spanish"))
     s.add_argument("--preview", metavar="PNG", help=tr("save a picture instead of printing"))
     s.add_argument("-n", "--copies", type=int, default=1)
     s.add_argument("--feed", type=int, help=tr("blank lines after the print (default ~96)"))

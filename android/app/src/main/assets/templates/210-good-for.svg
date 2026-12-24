@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 270" width="384" height="270"
+     ip:name="Good-for coupon" ip:category="coupons love"
+     ip:tags="voucher gift favour promise cupón regalo favor promesa coupon vale">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <path d="M26 28 H358 A14 14 0 0 1 372 42 V244 A14 14 0 0 1 358 258 H26 A14 14 0 0 1 12 244 V42 A14 14 0 0 1 26 28Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" stroke-dasharray="16 10"/>
+  <g transform="translate(54 28) scale(0.8)"><rect x="-36" y="-26" width="72" height="52" rx="0" fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.1"/><circle cx="-20" cy="14" r="9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="-20" cy="-14" r="9" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M-13 9 L26 -16 M-13 -9 L26 16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+  <path d="M50 70 L53.7 78.9 L63.3 79.7 L56 85.9 L58.2 95.3 L50 90.3 L41.8 95.3 L44 85.9 L36.7 79.7 L46.3 78.9Z" fill="#000"/>
+  <path d="M334 70 L337.7 78.9 L347.3 79.7 L340 85.9 L342.2 95.3 L334 90.3 L325.8 95.3 L328 85.9 L320.7 79.7 L330.3 78.9Z" fill="#000"/>
+  <path d="M60 208 H324" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 9"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Good for" ip:font="script" ip:size="40" ip:min="16" ip:lines="1" x="76" y="54" width="232" height="54" fill="none"/>
+  <rect ip:field="what" ip:label="What" ip:default="one breakfast in bed" ip:size="42" ip:min="17" ip:lines="2" x="34" y="110" width="316" height="90" fill="none"/>
+  <rect ip:field="from" ip:label="From" ip:default="From Pablo · never expires" ip:size="22" ip:min="11" ip:lines="1" x="34" y="214" width="316" height="34" fill="none"/>
+</svg>

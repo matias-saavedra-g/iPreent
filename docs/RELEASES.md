@@ -35,7 +35,8 @@ version that already exists replaces its files but leaves its tag. **Never move 
 
 ## Android APK
 - Code: `android/` (Kotlin + Jetpack Compose, Material 3). minSdk 26 (Android 8), target/compile 35. Libraries:
-  ZXing (codes), AndroidSVG 1.4 (template art). The template SVGs and fonts are copies in `app/src/main/assets`.
+  ZXing (codes), AndroidSVG 1.4 (template art). The template SVGs, the fonts and the
+  search word table (`search/words.bin`, 2.8 MB) are copies in `app/src/main/assets`.
 - CI: `./gradlew --no-daemon testDebugUnitTest assembleRelease` (R8 minify on), then
   `apksigner verify --print-certs` must show the release certificate SHA-256 in `RELEASE_CERT_SHA256`.
 - Signing: secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (`ipreent`),
@@ -58,8 +59,8 @@ version that already exists replaces its files but leaves its tag. **Never move 
 - Code: `ipreent/desktop/` (PySide6) on top of the shared `ipreent/` package.
 - Build: `pip install -e ".[desktop]" pyinstaller` then `python tools/build_windows.py` → `dist/iPreent.exe`
   (PyInstaller `--onefile --windowed`; `--debug` builds a console version that shows tracebacks). It renders the
-  `.ico` from `assets/brand/*.svg`, bundles `models.json`, `ipreent/desktop/icons`, `ipreent/templates` and
-  `ipreent/fonts`, collects `resvg_py` (draws the template SVGs), `bleak` + `winrt`,
+  `.ico` from `assets/brand/*.svg`, bundles `models.json`, `ipreent/desktop/icons`, `ipreent/templates`,
+  `ipreent/fonts`, `ipreent/search` (word table) and `ipreent/locales`, collects `resvg_py` (draws the template SVGs), `bleak` + `winrt`,
   and leaves out unused Qt modules. **Only builds on Windows** (WinRT Bluetooth, `winreg`), hence the Windows runner.
 - Not code-signed: SmartScreen may warn on first start ("More info → Run anyway").
 - No installer and no updater: the user downloads the new exe and replaces the old one. Settings live in the

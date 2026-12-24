@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 350" width="384" height="350"
+     ip:name="Treasure hunt" ip:category="games lists" ip:stretch="286"
+     ip:tags="scavenger search kids map pirate búsqueda pistas niños mapa pirata tesoro">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="8" y="8" width="368" height="334" rx="18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g transform="translate(62 54) scale(0.98)"><path d="M-38 -24 L-13 -32 L13 -24 L38 -32 V24 L13 32 L-13 24 L-38 32Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/><path d="M-13 -32 V24 M13 -24 V32" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M-28 10 Q-18 -8 -6 6 T14 0" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" stroke-dasharray="5 6"/><path d="M20 -14 l10 10 m0 -10 l-10 10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/></g>
+  <path d="M24 98.5 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M24 292 H360" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="2 9"/>
+  <rect ip:field="title" ip:label="Title" ip:default="Treasure hunt" ip:font="script" ip:size="38" ip:min="15" ip:lines="2" x="112" y="18" width="250" height="70" fill="none"/>
+  <rect ip:field="items" ip:label="Find (one per line)" ip:default="Something red&#10;A round stone&#10;Three leaves&#10;A feather" ip:size="31" ip:min="22" ip:list="check" x="32" y="110" width="320" height="178" fill="none"/>
+  <rect ip:field="prize" ip:label="Prize" ip:default="The treasure is under the sofa" ip:size="23" ip:min="12" ip:lines="1" x="24" y="296" width="336" height="40" fill="none"/>
+</svg>

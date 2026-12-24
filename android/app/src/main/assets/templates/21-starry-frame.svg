@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Starry frame" ip:category="frames" ip:stretch="200">
+     ip:name="Starry frame" ip:category="frames" ip:stretch="200"
+     ip:tags="stars night border estrellas noche borde marco">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <rect x="34" y="34" width="316" height="252" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <rect x="46" y="46" width="292" height="228" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>

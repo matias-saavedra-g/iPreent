@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Laurel monogram" ip:category="frames seals">
+     ip:name="Laurel monogram" ip:category="frames seals"
+     ip:tags="initial letter elegant wedding inicial letra elegante boda matrimonio monograma laureles">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M150.8 262 Q136.8 272.5 121 265.1 Q134.9 254.6 150.8 262Z" fill="#000"/>

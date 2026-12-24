@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 400" width="384" height="400"
+     ip:name="Homemade treats" ip:category="labels food" ip:stretch="332"
+     ip:tags="cookies baking ingredients gift biscuits grandmother bakery galletas hornear repostería regalo abuela pastelería delicias caseras">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <rect x="12" y="12" width="360" height="376" rx="30" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="22.5" y="22.5" width="340" height="356" rx="22" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="148" cy="76" r="30" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="136" cy="65.5" r="4.8" fill="#000"/>
+  <circle cx="157" cy="62.5" r="3.9" fill="#000"/>
+  <circle cx="149.5" cy="77.5" r="5.1" fill="#000"/>
+  <circle cx="134.5" cy="86.5" r="3.9" fill="#000"/>
+  <circle cx="161.5" cy="85" r="4.5" fill="#000"/>
+  <circle cx="148" cy="94" r="3" fill="#000"/>
+  <circle cx="236" cy="76" r="30" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="224" cy="65.5" r="4.8" fill="#000"/>
+  <circle cx="245" cy="62.5" r="3.9" fill="#000"/>
+  <circle cx="237.5" cy="77.5" r="5.1" fill="#000"/>
+  <circle cx="222.5" cy="86.5" r="3.9" fill="#000"/>
+  <circle cx="249.5" cy="85" r="4.5" fill="#000"/>
+  <circle cx="236" cy="94" r="3" fill="#000"/>
+  <circle cx="192" cy="70" r="36" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="177.6" cy="57.4" r="5.8" fill="#000"/>
+  <circle cx="202.8" cy="53.8" r="4.7" fill="#000"/>
+  <circle cx="193.8" cy="71.8" r="6.1" fill="#000"/>
+  <circle cx="175.8" cy="82.6" r="4.7" fill="#000"/>
+  <circle cx="208.2" cy="80.8" r="5.4" fill="#000"/>
+  <circle cx="192" cy="91.6" r="3.6" fill="#000"/>
+  <path d="M46 218 H338 V250 H46Z" fill="#000"/>
+  <path d="M60 336.5 H324" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Oat cookies" ip:font="script" ip:size="46" ip:min="16" ip:lines="1" x="36" y="112" width="312" height="64" fill="none"/>
+  <rect ip:field="by" ip:label="Made by" ip:default="Baked by Grandma" ip:size="24" ip:min="12" ip:lines="1" x="50" y="176" width="284" height="34" fill="none"/>
+  <rect ip:field="heading" ip:label="Heading" ip:default="INGREDIENTS" ip:size="21" ip:min="11" ip:lines="1" ip:color="white" x="56" y="220" width="272" height="28" fill="none"/>
+  <rect ip:field="ingredients" ip:label="Ingredients" ip:default="Oats, flour, butter, brown sugar, egg, cinnamon.&#10;May contain nuts." ip:size="20" ip:min="14" x="40" y="254" width="304" height="79" fill="none"/>
+  <rect ip:field="date" ip:label="Date" ip:default="Best before 6 January" ip:size="20" ip:min="11" ip:lines="1" x="50" y="340" width="284" height="30" fill="none"/>
+</svg>

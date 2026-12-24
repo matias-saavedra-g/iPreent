@@ -630,9 +630,50 @@ Robolectric test (home, busy home, tool screen, printer sheet, busy dialog, queu
   tape and lamination. Best borrowed ideas from GitHub: phomymo's batch print from a list ({{fields}} + CSV), snd's
   tabletop-game cards.
 - USPS rules refuse mail with stickers that look like stamps, so docs and changelog call them play stamps.
+- **46 more templates** (181- to 226-, 174 in total) for sticker and pastel paper: home labels, journal stickers, books and
+  school, homemade gifts, notes, coupons and tickets, games. New categories `journal`, `coupons`, `games`. Added at the end,
+  so CLI numbers did not move.
+- Research for them: GitHub (OwnYourNiimbot, 570 label designs, 11 stars; Printr, 56 receipt blocks, 119 stars), label and
+  craft sites read mostly as search summaries, and Reddit through Gemini, which could not open the threads (no votes or
+  dates: **unranked and unchecked**). Ideas only; every design was drawn from scratch. Left out: sudoku, mazes and word
+  searches, because a fixed design would always print the same puzzle.
+- **Search by meaning**, offline, in the three programs (`search.py` ↔ `Search.kt`). Letters (same word, prefix, longer form,
+  typo) plus word vectors in `search/words.bin`: 38,162 everyday English and Spanish words, 64 numbers each, 2.8 MB, made by
+  `tools/build_search_words.py` from potion-multilingual-128M (MIT, 512 MB) and Tatoeba word counts (CC BY 2.0 FR). New
+  attribute `ip:tags` for words people may look for.
+- Measured on a PC with 84 test searches in English and Spanish, written before seeing any result:
+
+  | | right template first | in the first six |
+  |---|---|---|
+  | letters only | 49 of 84 | 51 of 84 |
+  | letters + meaning | 63 of 84 | 71 of 84 |
+
+  Some search words were then added to the templates because of the misses, so **later numbers on that list are not a fair
+  test**. A second list of 59 searches, also written before seeing any result, showed that a template couldn't be found by
+  its name in the other language (154 of 174 Spanish names in the English app). With both names among the search words, a right
+  template is in the first six in 53 instead of 46 of 59 (app in English) and 54 instead of 53 (in Spanish). About 6 ms per search on that PC. Not measured on a phone.
+- Decision: no on-device Google model. ML Kit's GenAI Embeddings API (EmbeddingGemma through AICore; 1.0.0-alpha2,
+  [page](https://developers.google.com/ml-kit/genai/embedding/android) last updated 2026-12-15) is a preview: only certain
+  high-end phones, the user's Google account has to join the AICore Developer Preview, and there are usage quotas. Worth
+  another look when it is stable. The Android app has no internet permission and stays that way.
+- Windows gallery moved to `desktop/gallery.py`: search box, category drop-down with counts instead of chips, *Recent*,
+  *Show all*, and a *Mine* menu for your own SVGs. Thumbnails are drawn one at a time on a background thread, only when in view, instead of all of them on first opening.
+- Checked: pytest 118 passed (only `test_system_language_is_used_unless_a_choice_was_made` fails on Windows, as before);
+  Android unit tests all passed, release APK 4.8 MB; Kotlin and Python gave the same results for 600 random searches; a trial
+  portable exe contains `words.bin` and the 174 templates; the Windows gallery on a real desktop, dark and light: longest
+  event-loop block 34 ms. PC and Android draw the 46 designs with 2 % of the dots different on average, 4.2 % at most.
+- **On a phone** (Galaxy S24 FE, Android 17, debug build under another application id, next to the released app): search in
+  both languages with a typo, similar only, nothing found, Back, rotation, editor and dark mode work. Fast scrolling through
+  the whole gallery: half the frames within 7 ms, 95 % within 13 ms, 254 MB in use afterwards (debug build).
+- Found there: Enter on a **hardware keyboard** left Templates. `clearFocus()` in the search field's action moved the focus to
+  the back arrow, which got the same key press. The action now only hides the keyboard.
 
 ### Open
 - [ ] Print a seal, a wax seal and a stamp on sticker and on pastel paper: darkness, streaks in the wax ones, legibility of
   the mini stamps' text (about 2.5 mm).
 - [ ] Ideas not built: paper colour in the preview, several copies side by side to save paper, one seal per name from a list,
-  journaling set (mood/habit trackers, washi strips), colour-coded notes.
+  colour-coded notes. (The journaling set was built the same day, see above.)
+- [ ] Print the new designs (181-226) on sticker and pastel paper: none has been printed yet. Look at small text, and at
+  whether the labels hold in the freezer and on spice jars.
+- [ ] Try the new Android gallery on a modest phone (it runs well on a Galaxy S24 FE), and *Recent* after a real print.
+- [ ] Look at ML Kit GenAI Embeddings again when it leaves preview.

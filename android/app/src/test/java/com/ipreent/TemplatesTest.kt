@@ -112,6 +112,19 @@ class TemplatesTest {
         assertEquals(listOf("christmas", "love", "notes", "seals", "stamps"), Templates.categoryOrder(items, 12, 1))
     }
 
+    @Test fun tagsAreReadAsWritten() {
+        fun tp(attrs: String) = Templates.parse("""<svg xmlns="http://www.w3.org/2000/svg" """ +
+            """xmlns:ip="urn:ipreent:template" viewBox="0 0 384 100" $attrs/>""", "x")
+        assertEquals("cat gato moño", tp("ip:tags=\"cat gato moño\"").tags)
+        assertEquals("", tp("").tags)
+    }
+
+    @Test fun categoriesInGalleryOrder() {
+        assertEquals(listOf("love", "frames", "lists", "notes", "journal", "party", "food", "labels", "coupons", "games", "seals",
+            "stamps", "christmas", "holidays", "mine"), Templates.CATEGORIES.keys.toList())
+        assertEquals("Coupons & tickets", Templates.CATEGORIES["coupons"])
+    }
+
     @Test fun builtInFilesAreOrderedByNumber() {
         assertEquals(listOf("10-a.svg", "99-b.svg", "100-c.svg", "101-a.svg"),
             Templates.fileOrder(listOf("100-c.svg", "101-a.svg", "10-a.svg", "99-b.svg")))
@@ -125,6 +138,7 @@ class TemplatesTest {
         for (t in all) {
             assertEquals(t.id, 384.0, t.width, 0.0)
             assertTrue(t.id, t.fields.isNotEmpty() && t.category != "mine")
+            assertTrue(t.id, t.tags.isNotBlank())
             if (t.category == "christmas" || t.category == "holidays") assertTrue(t.id, t.season != null)
         }
         assertTrue(all.count { it.category == "christmas" } >= 6)

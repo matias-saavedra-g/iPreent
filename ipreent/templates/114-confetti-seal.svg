@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 320" width="384" height="320"
-     ip:name="Confetti seal" ip:category="party seals">
+     ip:name="Confetti seal" ip:category="party seals"
+     ip:tags="party celebrate congratulations fiesta celebrar felicitaciones sello confeti">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <circle cx="192" cy="160" r="150" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path d="M314 149 L316.9 156 L324.5 156.6 L318.7 161.5 L320.5 168.9 L314 164.9 L307.5 168.9 L309.3 161.5 L303.5 156.6 L311.1 156Z" fill="#000"/>

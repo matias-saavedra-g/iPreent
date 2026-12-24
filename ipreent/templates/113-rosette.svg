@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 344" width="384" height="344"
-     ip:name="Award rosette" ip:category="party seals">
+     ip:name="Award rosette" ip:category="party seals"
+     ip:tags="award medal ribbon winner prize premio medalla cinta ganador escarapela">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <path d="M130 218 L104 330 L140 310 L162 336 L186 232Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
   <path d="M254 218 L280 330 L244 310 L222 336 L198 232Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>

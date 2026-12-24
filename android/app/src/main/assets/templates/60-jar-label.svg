@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 260" width="384" height="260"
-     ip:name="Jar label" ip:category="labels">
+     ip:name="Jar label" ip:category="labels"
+     ip:tags="jam preserve kitchen homemade jelly sauce mermelada conserva cocina casero salsa etiqueta frasco">
   <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
   <ellipse cx="192" cy="130" rx="176" ry="112" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <ellipse cx="192" cy="130" rx="162" ry="98" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="2 8"/>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ip="urn:ipreent:template" viewBox="0 0 384 300" width="384" height="300"
+     ip:name="Candle or soap label" ip:category="labels"
+     ip:tags="scent bath handmade product shop aroma baño artesanal producto tienda label etiqueta vela jabón">
+  <!-- iPreent template (MIT). Art first, then the text boxes (invisible rectangles). -->
+  <ellipse cx="192" cy="150" rx="182" ry="142" fill="none" stroke="#000" stroke-width="5"/>
+  <ellipse cx="192" cy="150" rx="170" ry="130" fill="none" stroke="#000" stroke-width="2.5"/>
+  <g transform="translate(192 84) scale(0.88)"><rect x="-32" y="-4" width="64" height="56" rx="8" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M0 -4 V-16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M0 -58 Q16 -36 9 -24 Q0 -14 -9 -24 Q-16 -36 0 -58Z" fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-32 14 Q-16 22 0 14 T32 14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></g>
+  <path d="M140 96 Q123.8 106.4 106.1 99 Q122.3 88.5 140 96Z" fill="#000"/>
+  <path d="M140 96 Q120.9 98.6 108.1 84.4 Q127.1 81.7 140 96Z" fill="#000"/>
+  <path d="M140 96 Q121.6 90.3 116 72 Q134.3 77.6 140 96Z" fill="#000"/>
+  <path d="M244 96 Q249.7 77.6 268 72 Q262.4 90.3 244 96Z" fill="#000"/>
+  <path d="M244 96 Q256.9 81.7 275.9 84.4 Q263.1 98.6 244 96Z" fill="#000"/>
+  <path d="M244 96 Q261.7 88.5 277.9 99 Q260.2 106.4 244 96Z" fill="#000"/>
+  <path d="M110 204.5 H274" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect ip:field="name" ip:label="Name" ip:default="Lavender &amp; lemon" ip:font="script" ip:size="42" ip:min="16" ip:lines="1" x="46" y="136" width="292" height="62" fill="none"/>
+  <rect ip:field="kind" ip:label="What it is" ip:default="Soy candle · 200 g" ip:size="22" ip:min="12" ip:lines="1" x="84" y="208" width="216" height="34" fill="none"/>
+  <rect ip:field="by" ip:label="Made by" ip:default="Handmade by Ana" ip:size="18" ip:min="10" ip:lines="1" x="114" y="242" width="156" height="26" fill="none"/>
+</svg>
