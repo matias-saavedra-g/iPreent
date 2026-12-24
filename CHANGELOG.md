@@ -2,7 +2,7 @@
 
 Each `## vX.Y.Z` section becomes the notes of that GitHub Release.
 
-## Unreleased
+## v0.14.0
 **QR codes and barcodes for everything**: choose what the code is for, fill in the fields, and the app writes it the way
 phones and scanners expect. In the phone app, Windows, the command line and the HTTP API, in English and Spanish.
 - **14 kinds of QR code**: link, text, Wi-Fi, contact, WhatsApp, phone call, SMS, email, location, calendar event, social

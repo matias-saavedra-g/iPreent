@@ -702,8 +702,9 @@ Robolectric test (home, busy home, tool screen, printer sheet, busy dialog, queu
   Windows editor and Android screen looked at as pictures. Trial portable exe built (82 MB; not started) and release APK 4.8 MB.
 
 ### Open
-- [ ] **Nothing printed yet.** Print and scan with an iPhone and an Android phone: Wi-Fi, contact, event (the least sure), location with
-  `geo:`, an EAN-13, a Code 128 at 0.25 mm and one along the paper.
+- [x] Print and scan: the user printed codes and reports that they scan well (kinds and phones not noted). v0.14.0 released after that.
+- [ ] If not covered by those prints: event and `geo:` location on both an iPhone and an Android phone, a Code 128 at 0.25 mm and one
+  along the paper.
 - [ ] ZXing for Java 3.6.0 came out on 2026-12-19: look at it when it has settled, it may take emoji.
 - [ ] The Chilean interoperable payment QR, when its format is published.
 - [ ] Ideas not built: a numbered batch of labels (BOX-001 to BOX-050) or from a CSV, a code inside a template (Wi-Fi card).
